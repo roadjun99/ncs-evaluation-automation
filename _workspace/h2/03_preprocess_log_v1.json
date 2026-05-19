@@ -1,0 +1,215 @@
+{
+  "produced_at": "2026-05-19",
+  "produced_by": "preprocessing-analyst (Step 3 Producer v1)",
+  "inputs": {
+    "satisfaction_csv": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\02_dummy_satisfaction_v3.csv",
+    "achievement_csv": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\02_dummy_achievement_v3.csv",
+    "meta": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\02_meta_v3.json",
+    "satisfaction_survey": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\01_survey_satisfaction_v1.json",
+    "achievement_survey": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\01_survey_achievement_v1.json",
+    "demographic_mapping": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\03_demographic_mapping.json"
+  },
+  "policies": {
+    "missing_likert_impute": "동일 시점·동일 카테고리 동료 항목 평균 대체",
+    "missing_likert_listwise_threshold": "한 행(응답자 1시점)에서 Likert 결측 > 2 → 행 제외",
+    "missing_open_ended": "빈 문자열/None/공백 → pd.NA 표준화 (자유서술 30% 의도 결측 보존)",
+    "binary_missing": "SAT-7.1(추천여부) 결측은 NA 유지, 대체 없음",
+    "outlier_likert_range": "[1,5] 밖 → NaN 처리 + 플래그",
+    "outlier_straight_lining": "한 행 Likert 전체 동일값 → 플래그(제외 안함)",
+    "outlier_iqr": "응답자 행 평균 IQR 1.5배 밖 → 플래그(제외 안함)",
+    "reverse_coding": "설문 설계서 reverse_coded:true 항목에 (6 - x) 적용",
+    "demographic_encoding": "라벨 유지 + ordinal/nominal 코드 컬럼 추가",
+    "domain_means": "Likert 도메인별 평균을 wide CSV 컬럼으로 추가",
+    "long_format": "respondent_id × month × item_id long 변환 + domain 컬럼 + reverse_coded 플래그"
+  },
+  "satisfaction": {
+    "rows_input": 72,
+    "rows_dropped": 0,
+    "rows_output": 72,
+    "loss_rate_pct": 0.0,
+    "likert_items": [
+      "SAT-1.1",
+      "SAT-1.2",
+      "SAT-1.3",
+      "SAT-2.1",
+      "SAT-2.2",
+      "SAT-2.3",
+      "SAT-3.1",
+      "SAT-3.2",
+      "SAT-3.3",
+      "SAT-4.1",
+      "SAT-4.2",
+      "SAT-4.3",
+      "SAT-5.1",
+      "SAT-5.2",
+      "SAT-5.3",
+      "SAT-6.1",
+      "SAT-6.2",
+      "SAT-6.3"
+    ],
+    "likert_imputed": {},
+    "likert_range_outliers": [],
+    "straight_lining_flags": [],
+    "iqr_outlier_flags": [
+      {
+        "respondent_id": "R022",
+        "month": "M1",
+        "row_mean": 1.2222,
+        "reason": "row_mean outside [1.59, 5.65]"
+      },
+      {
+        "respondent_id": "R022",
+        "month": "M2",
+        "row_mean": 1.3333,
+        "reason": "row_mean outside [1.59, 5.65]"
+      }
+    ],
+    "open_ended_na_counts": {
+      "SAT-7.2": 39,
+      "SAT-8.1": 14,
+      "SAT-8.2": 16
+    },
+    "binary_na_count_SAT-7.1": 0,
+    "reverse_coded_items": [],
+    "reverse_coding_samples": [],
+    "domain_avg_cols_added": [
+      "SAT_dom1_avg",
+      "SAT_dom2_avg",
+      "SAT_dom3_avg",
+      "SAT_dom4_avg",
+      "SAT_dom5_avg",
+      "SAT_dom6_avg"
+    ],
+    "demographic_encoding_map": {
+      "age_group": {
+        "20대 미만": 0,
+        "20대": 1,
+        "30대": 2,
+        "40대": 3,
+        "50대 이상": 4
+      },
+      "education": {
+        "고졸 이하": 0,
+        "전문대졸": 1,
+        "대졸": 2,
+        "대학원 이상": 3
+      },
+      "prior_experience": {
+        "없음": 0,
+        "6개월 미만": 1,
+        "6개월~2년": 2,
+        "2년 이상": 3
+      },
+      "gender": {
+        "남성": 0,
+        "여성": 1,
+        "응답하지 않음": -1
+      }
+    },
+    "wide_csv": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\03_clean_satisfaction_v1_wide.csv",
+    "long_csv": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\03_clean_satisfaction_v1_long.csv",
+    "wide_csv_columns_n": 39,
+    "long_rows": 1296
+  },
+  "achievement": {
+    "rows_input": 72,
+    "rows_dropped": 0,
+    "rows_output": 72,
+    "loss_rate_pct": 0.0,
+    "likert_items": [
+      "ACH-L1.1",
+      "ACH-L1.2",
+      "ACH-L1.3",
+      "ACH-L2.1",
+      "ACH-L2.2",
+      "ACH-L2.3",
+      "ACH-L3.1",
+      "ACH-L3.2",
+      "ACH-L3.3",
+      "ACH-INT.1",
+      "ACH-INT.2",
+      "ACH-EV.1",
+      "ACH-EV.2",
+      "ACH-EV.3"
+    ],
+    "likert_imputed": {},
+    "likert_range_outliers": [],
+    "straight_lining_flags": [],
+    "iqr_outlier_flags": [],
+    "open_ended_na_counts": {
+      "ACH-OE.1": 25,
+      "ACH-OE.2": 22
+    },
+    "reverse_coded_items": [],
+    "reverse_coding_samples": [],
+    "domain_avg_cols_added": [
+      "ACH_L1_avg",
+      "ACH_L2_avg",
+      "ACH_L3_avg",
+      "ACH_INT_avg",
+      "ACH_EV_avg"
+    ],
+    "demographic_encoding_map": {
+      "age_group": {
+        "20대 미만": 0,
+        "20대": 1,
+        "30대": 2,
+        "40대": 3,
+        "50대 이상": 4
+      },
+      "education": {
+        "고졸 이하": 0,
+        "전문대졸": 1,
+        "대졸": 2,
+        "대학원 이상": 3
+      },
+      "prior_experience": {
+        "없음": 0,
+        "6개월 미만": 1,
+        "6개월~2년": 2,
+        "2년 이상": 3
+      },
+      "gender": {
+        "남성": 0,
+        "여성": 1,
+        "응답하지 않음": -1
+      }
+    },
+    "wide_csv": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\03_clean_achievement_v1_wide.csv",
+    "long_csv": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\03_clean_achievement_v1_long.csv",
+    "wide_csv_columns_n": 31,
+    "long_rows": 1008
+  },
+  "self_check": {
+    "loss_rate_<=_10pct": true,
+    "all_likert_in_[1,5]": true,
+    "reverse_coding_consistent": true,
+    "encoding_consistent": true
+  },
+  "v1.1_patch_2026-05-19": {
+    "trigger": "data-validator(경고 1건) + data-quality-reviewer(conditional 2건) 의견 반영. v2 사이클 대신 로그 보강으로 처리.",
+    "patches": [
+      "SAT-7.2 결측률 54.2% 사유 명시 (설계상 '선택' 옵션 문항이므로 의도된 결측)",
+      "age_group 분포 명시 (20대 미만=3, 20대=33, 30대=18, 40대=9, 50대 이상=9) — N=3 카테고리는 Step 4 통계 시 인접 그룹 병합 또는 더미화 권장",
+      "H2 reverse 0개로 acquiescence 검출 불가 한계를 Step 4·5에 인계",
+      "R022 M1·M2 IQR 플래그 → M3 정상복귀 → '종단 회복 케이스'로 발표 활용 가능"
+    ]
+  },
+  "caveats_for_next_step": {
+    "to_statistics_analyst": [
+      "SAT-7.2(N=72 중 결측 39건, 54.2%)는 SAT-7.1 추천여부의 선택 후속 자유서술. 응답 33건만 정성 분석 대상으로 활용.",
+      "age_group '20대 미만'(N=3)·'50대 이상'(N=9)·'40대'(N=9) 그룹은 통계 비교 시 N 한계. 옵션: (a) 20대미만+20대 병합, 또는 (b) 30대 기준 vs 그 외 더미화. 권고는 (b).",
+      "H2 만족도 18문항 모두 정문항(reverse_coded=false). 직선응답(straight-lining) 검출 0건은 v3 더미 설계에서 의도적으로 제거된 결과이지, acquiescence 잔존 여부를 보장하지 않음. Cronbach α 보고 시 도메인 SD를 함께 명시할 것.",
+      "R022 M1(row_mean=1.22)·M2(row_mean=1.33)·M3(정상 복귀) 종단 패턴은 학습 부진 → 회복 케이스로 해석 가능. 익명 단위로 발표에 활용 권장.",
+      "ACH 학습 단계별 평균(ACH_L1_avg / ACH_L2_avg / ACH_L3_avg)은 learning-unit-mapping의 NCS 능력단위(2001020231_23v5.1/.2/.3)와 1:1 매핑됨."
+    ],
+    "to_visualization_analyst": [
+      "발표 7분 핵심 차트 3개: (1) 종단 성취도 학습단계별 추이(L1→L2→L3 시점별 평균), (2) 만족도 도메인별 M1·M2·M3 비교, (3) R022 종단 회복 케이스 라인.",
+      "age_group 분포가 불균형이므로 인구통계 비교 차트는 N 라벨을 항상 동반 표기."
+    ]
+  },
+  "post_patch_verdict_target": {
+    "data-validator": "conditional → pass (SAT-7.2 사유 명시 충족)",
+    "data-quality-reviewer": "conditional → conditional 유지 (reverse 0개·age_group 권고는 본 단계가 아닌 Step 1/Step 4에서 처리해야 할 사항)"
+  }
+}

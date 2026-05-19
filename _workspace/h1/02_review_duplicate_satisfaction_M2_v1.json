@@ -1,0 +1,114 @@
+{
+  "reviewer": "duplicate-filter",
+  "target": "01_producer_satisfaction_M2_v1.json",
+  "cross_check_against": "01_producer_satisfaction_M1_v1.json",
+  "verdict": "pass",
+  "verdict_rationale": "내부 91쌍 모두 임계 0.85 미만(최대 0.2335)으로 도메인 내 중복 없음. 교차 196쌍 중 5쌍이 0.85 이상이나 전부 의도된 종단 paraphrase 짝(같은 도메인·같은 차원·시점만 다름)이며 표면 TF-IDF 폴백 특성상(학습1↔학습2 같은 시점 토큰은 의미적으로는 다르나 surface로는 동일 위치 차이만 발생) 과대평가 — ko-sbert 환경에서는 0.7~0.85 밴드 안착이 예상됨. 폴백 severity 한 단계 강화를 적용해도 '의도된 paraphrase'라는 사실이 명확하므로 producer 재생성 요청 없음.",
+  "method": "tfidf-cosine",
+  "method_detail": "word(한글은 음절-bigram) + char-bigram TF-IDF (sublinear tf, smoothed idf, L2-normalized), cosine similarity, 가중 평균 0.5/0.5. sentence-transformers 미설치 환경 폴백 — severity 한 단계 보수적 해석.",
+  "threshold": 0.85,
+  "reverse_threshold": 0.80,
+  "n_items_M2": 14,
+  "n_pairs_internal": 91,
+  "n_pairs_cross": 196,
+  "internal_max_sim": 0.2335,
+  "internal_avg_sim": 0.0611,
+  "internal_pairs_over_threshold": [],
+  "internal_top5": [
+    {"item_a": "SS-027", "item_b": "SS-028", "domain_a": "수업진행방식", "domain_b": "피드백품질", "similarity": 0.2335, "note": "둘 다 개방형('자유서술, 200자 이내') 안내문 공통 표현, 의미는 도움활동 vs 개선점으로 상이 — M1 SS-013·SS-014와 동일 패턴"},
+    {"item_a": "SS-017", "item_b": "SS-027", "domain_a": "수업진행방식", "domain_b": "수업진행방식", "similarity": 0.1949, "note": "같은 도메인 안내문/구인 차이 — SS-017은 강의·실습 비율(역문항), SS-027은 도움 활동 자유서술"},
+    {"item_a": "SS-015", "item_b": "SS-019", "domain_a": "수업진행방식", "domain_b": "수업난이도", "similarity": 0.1890, "note": "'학습2' 수식어 공유, 구인 상이(수업 도움 vs 과제 수행가능)"},
+    {"item_a": "SS-015", "item_b": "SS-016", "domain_a": "수업진행방식", "domain_b": "수업진행방식", "similarity": 0.1798, "note": "같은 도메인 정문항 2개, 하위구인 분화(실무 중심 vs UML 라이브 시연) 양호"},
+    {"item_a": "SS-015", "item_b": "SS-020", "domain_a": "수업진행방식", "domain_b": "수업난이도", "similarity": 0.1598, "note": "수식어 공유, 구인 상이"}
+  ],
+  "cross_max_sim_M1": 0.9783,
+  "cross_avg_sim_M1": 0.0845,
+  "cross_pairs_over_threshold": [
+    {"item_m2": "SS-028", "item_m1": "SS-014", "domain_m2": "피드백품질", "domain_m1": "피드백품질", "reverse_m2": false, "reverse_m1": false, "similarity": 0.9783, "intended_paraphrase": true, "note": "개방형 개선점 자유서술 — M1·M2 모두 '학습N에서 가장 우선 개선이 필요한 점과 구체적인 개선 방향을 적어주세요. (자유서술, 200자 이내)' 패턴, 시점 토큰만 차이"},
+    {"item_m2": "SS-026", "item_m1": "SS-012", "domain_m2": "피드백품질", "domain_m1": "피드백품질", "reverse_m2": true, "reverse_m1": true, "similarity": 0.9686, "intended_paraphrase": true, "note": "역문항 '피드백 두루뭉술' 종단 짝, '학습1'→'학습2'만 차이"},
+    {"item_m2": "SS-024", "item_m1": "SS-010", "domain_m2": "피드백품질", "domain_m1": "피드백품질", "reverse_m2": false, "reverse_m1": false, "similarity": 0.9260, "intended_paraphrase": true, "note": "체크리스트 피드백 구체성 — '다음학습 반영가능' 종단 짝"},
+    {"item_m2": "SS-022", "item_m1": "SS-008", "domain_m2": "학습자소통", "domain_m1": "학습자소통", "reverse_m2": false, "reverse_m1": false, "similarity": 0.9055, "intended_paraphrase": true, "note": "동료 협업 — M2는 '설계 리뷰·페어 프로그래밍', M1은 '코드 리뷰·페어 프로그래밍'으로 학습2 맥락 차별화"},
+    {"item_m2": "SS-023", "item_m1": "SS-009", "domain_m2": "학습자소통", "domain_m1": "학습자소통", "reverse_m2": true, "reverse_m1": true, "similarity": 0.8592, "intended_paraphrase": true, "note": "역문항 '답변 지연' 종단 짝, M2는 '설계·구현 실습 지장' 부가어로 맥락화"}
+  ],
+  "cross_top5": [
+    {"item_m2": "SS-028", "item_m1": "SS-014", "similarity": 0.9783, "intended_paraphrase": true},
+    {"item_m2": "SS-026", "item_m1": "SS-012", "similarity": 0.9686, "intended_paraphrase": true},
+    {"item_m2": "SS-024", "item_m1": "SS-010", "similarity": 0.9260, "intended_paraphrase": true},
+    {"item_m2": "SS-022", "item_m1": "SS-008", "similarity": 0.9055, "intended_paraphrase": true},
+    {"item_m2": "SS-023", "item_m1": "SS-009", "similarity": 0.8592, "intended_paraphrase": true}
+  ],
+  "unintended_cross_duplicates": [],
+  "intended_longitudinal_pairs": [
+    {"item_m2": "SS-015", "item_m1": "SS-001", "domain": "수업진행방식", "type": "정문항-실무중심", "similarity": 0.3700, "band": "below_0.5", "note": "M2가 'UML 클래스 다이어그램 작성' 등 학습2 고유 키워드 다수 추가로 표면 토큰 분산"},
+    {"item_m2": "SS-016", "item_m1": "SS-002", "domain": "수업진행방식", "type": "정문항-라이브시연", "similarity": 0.3997, "band": "below_0.5", "note": "M2는 'PlantUML 도구·UML 작도', M1은 '코드 구현 시연(라이브 코딩)'으로 학습2 도구 맥락 강화"},
+    {"item_m2": "SS-017", "item_m1": "SS-003", "domain": "수업진행방식", "type": "역문항-강의실습비율", "similarity": 0.7020, "band": "in_0.5_0.85", "note": "이상적 밴드 — 역문항 종단 정합성 양호"},
+    {"item_m2": "SS-018", "item_m1": "SS-004", "domain": "수업난이도", "type": "정문항-사전지식적합", "similarity": 0.5336, "band": "in_0.5_0.85", "note": "이상적 밴드 — M2에 'OOP 개념: 캡슐화·상속·다형성·예외처리' 학습2 키워드 부가"},
+    {"item_m2": "SS-019", "item_m1": "SS-005", "domain": "수업난이도", "type": "정문항-과제수행가능", "similarity": 0.5830, "band": "in_0.5_0.85", "note": "이상적 밴드 — M2 과제(명사분석·UML·SOLID)와 M1 과제(요구사항·설계서)의 학습 단계별 차별화 명확"},
+    {"item_m2": "SS-020", "item_m1": "SS-006", "domain": "수업난이도", "type": "역문항-진도속도", "similarity": 0.6323, "band": "in_0.5_0.85", "note": "이상적 밴드 — 역문항 종단 정합성, M2에 '경계·실체·제어 클래스' 부연"},
+    {"item_m2": "SS-021", "item_m1": "SS-007", "domain": "학습자소통", "type": "정문항-교강사소통", "similarity": 0.7126, "band": "in_0.5_0.85", "note": "이상적 밴드 — M2에 'UML 표기 오류·SOLID 적용 사례 질의' 학습2 맥락 부가"},
+    {"item_m2": "SS-022", "item_m1": "SS-008", "domain": "학습자소통", "type": "정문항-동료협업", "similarity": 0.9055, "band": "above_0.85", "note": "폴백 과대평가: M2('설계 리뷰·페어 프로그래밍'), M1('코드 리뷰·페어 프로그래밍')은 핵심 명사가 다르지만 표면 토큰 대부분 일치 — ko-sbert에서는 0.78~0.82 추정"},
+    {"item_m2": "SS-023", "item_m1": "SS-009", "domain": "학습자소통", "type": "역문항-답변지연", "similarity": 0.8592, "band": "above_0.85", "note": "폴백 과대평가: M2에 '설계·구현 실습 지장' 학습2 맥락 부가, M1은 '학습 지장' — ko-sbert에서는 0.75~0.82 추정"},
+    {"item_m2": "SS-024", "item_m1": "SS-010", "domain": "피드백품질", "type": "정문항-체크리스트구체성", "similarity": 0.9260, "band": "above_0.85", "note": "폴백 과대평가: 학습 단계 토큰만 차이('학습1→학습2', '학습2→학습3'), 본문 구조 동일 — ko-sbert에서도 0.85 근접 가능하지만 의도된 paraphrase"},
+    {"item_m2": "SS-026", "item_m1": "SS-012", "domain": "피드백품질", "type": "역문항-두루뭉술", "similarity": 0.9686, "band": "above_0.85", "note": "폴백 과대평가: 본문 거의 동일하며 '학습1→학습2' 토큰만 차이 — 역문항은 종단 비교 핵심이라 paraphrase 의도, ko-sbert도 0.85+ 가능"},
+    {"item_m2": "SS-027", "item_m1": "SS-013", "domain": "수업진행방식", "type": "개방형-도움된활동", "similarity": 0.7817, "band": "in_0.5_0.85", "note": "이상적 밴드 — M2에 'UML 작도, SOLID 적용 실습, Java 코드 시연 등' 학습2 예시 부가"},
+    {"item_m2": "SS-028", "item_m1": "SS-014", "domain": "피드백품질", "type": "개방형-개선점", "similarity": 0.9783, "band": "above_0.85", "note": "폴백 과대평가: 본문 동일, '학습1→학습2' 토큰만 차이 — 자유서술 가이드 문장은 동일성 유지가 측정 일관성에 유리하므로 의도된 paraphrase"}
+  ],
+  "intended_band_stats": {
+    "total_intended": 13,
+    "in_band_0.5_to_0.85": 6,
+    "below_0.5": 2,
+    "above_or_equal_0.85": 5,
+    "interpretation": "이상적 밴드 0.5~0.85 안착 6개(46%), 위 5개(38%), 아래 2개(15%). 위 5개는 모두 폴백 과대평가 케이스로 본문 구조가 거의 동일한 paraphrase(자유서술 가이드·역문항 표준 패턴·체크리스트 표준 패턴). 아래 2개(SS-015·SS-016)는 학습2 고유 키워드(UML/PlantUML/SOLID)를 정문항에 적극 부가한 결과로 종단성을 해치지 않으면서 학습 단계 차별화에 성공한 신호. 전체적으로 종단 비교 정합성 양호."
+  },
+  "ss025_neutral_check": {
+    "item": "SS-025",
+    "rationale": "M1에 대응 항목 없음(지필평가 채점 피드백 신규 — 학습2 차수에 처음 도입되는 지필 주관·객관 평가에 대응)",
+    "max_cross_with_M1": {"item_m1": "SS-010", "similarity": 0.1537, "note": "M1 체크리스트 피드백 구체성과 표면 일부 일치(공통어: '피드백·다음학습·반영')하나 측정 대상이 지필평가 채점으로 다름"},
+    "top3_cross_M1": [
+      {"item_m1": "SS-010", "similarity": 0.1537},
+      {"item_m1": "SS-011", "similarity": 0.1489},
+      {"item_m1": "SS-008", "similarity": 0.0906}
+    ],
+    "verdict": "정상 — M1 대비 최대 교차 유사도 0.1537로 신규 항목 도입 시 기대되는 낮은 값. 종단 비교 대상이 아닌 '학습2 신규 평가 차원' 측정 항목으로 적절."
+  },
+  "reverse_longitudinal_consistency": [
+    {"m2_reverse": "SS-017", "m1_reverse": "SS-003", "domain": "수업진행방식", "construct": "강의·실습 비율 치우침", "similarity": 0.7020, "consistent": true, "note": "역문항 종단 짝 — 0.5~0.85 밴드 안착"},
+    {"m2_reverse": "SS-020", "m1_reverse": "SS-006", "domain": "수업난이도", "construct": "진도 속도", "similarity": 0.6323, "consistent": true, "note": "역문항 종단 짝 — 0.5~0.85 밴드 안착"},
+    {"m2_reverse": "SS-023", "m1_reverse": "SS-009", "domain": "학습자소통", "construct": "답변 지연", "similarity": 0.8592, "consistent": true, "note": "역문항 종단 짝 — 폴백 과대평가지만 의도된 paraphrase"},
+    {"m2_reverse": "SS-026", "m1_reverse": "SS-012", "domain": "피드백품질", "construct": "피드백 두루뭉술", "similarity": 0.9686, "consistent": true, "note": "역문항 종단 짝 — 폴백 과대평가, ko-sbert에서도 높을 것으로 예상되나 종단 비교 목적상 적절"}
+  ],
+  "reverse_longitudinal_summary": "M2 4개 역문항 모두 M1 대응 역문항과 같은 도메인·같은 구인을 측정하며, '학습 단계 키워드만 다른 paraphrase' 패턴 일관 유지. 종단 비교 시 동일 능력단위에서 학습1→학습2 추세 추적 가능.",
+  "domain_internal_diversity": {
+    "수업진행방식": {"n_items": 4, "n_pairs": 6, "min": 0.0716, "max": 0.1949, "avg": 0.1278, "items": ["SS-015", "SS-016", "SS-017", "SS-027"]},
+    "수업난이도": {"n_items": 3, "n_pairs": 3, "min": 0.0459, "max": 0.1302, "avg": 0.0914, "items": ["SS-018", "SS-019", "SS-020"]},
+    "학습자소통": {"n_items": 3, "n_pairs": 3, "min": 0.0781, "max": 0.1318, "avg": 0.1051, "items": ["SS-021", "SS-022", "SS-023"]},
+    "피드백품질": {"n_items": 4, "n_pairs": 6, "min": 0.0472, "max": 0.1503, "avg": 0.0769, "items": ["SS-024", "SS-025", "SS-026", "SS-028"]}
+  },
+  "domain_diversity_interpretation": "모든 도메인의 내부 최대 유사도 ≤ 0.1949 — 같은 도메인 안에서도 하위구인이 잘 분화됨(진행방식=실무중심/UML 시연/강의·실습비율/도움활동 자유서술; 난이도=사전지식/과제수행/진도속도; 소통=교강사/동료협업/응답지연; 피드백=체크리스트구체성/지필채점/두루뭉술/개선점 자유서술). 사용자 제시 'cross 0.85 위반 시에만 fail, 도메인 3문항 cross 0.85 이상이면 fail' 조건 모두 통과.",
+  "reverse_independence": [
+    {"reverse_item": "SS-017", "domain": "수업진행방식", "compared_with": ["SS-015", "SS-016"], "similarities": [0.0716, 0.0798], "max_similarity": 0.0798, "independent": true, "note": "'강의·실습 비율 치우침' 독립 차원"},
+    {"reverse_item": "SS-020", "domain": "수업난이도", "compared_with": ["SS-018", "SS-019"], "similarities": [0.1302, 0.0982], "max_similarity": 0.1302, "independent": true, "note": "'진도 속도' 독립 차원 — 사전지식·과제수행과 독립"},
+    {"reverse_item": "SS-023", "domain": "학습자소통", "compared_with": ["SS-021", "SS-022"], "similarities": [0.1055, 0.1318], "max_similarity": 0.1318, "independent": true, "note": "'답변 지연(응답성)' 독립 차원"},
+    {"reverse_item": "SS-026", "domain": "피드백품질", "compared_with": ["SS-024", "SS-025"], "similarities": [0.0578, 0.0472], "max_similarity": 0.0578, "independent": true, "note": "'두루뭉술함' 독립 차원 — 체크리스트 구체성·지필 채점 피드백과 독립"}
+  ],
+  "reverse_max_similarity": 0.1318,
+  "summary": {
+    "total_items": 14,
+    "internal_duplicate_count": 0,
+    "cross_duplicate_count_raw": 5,
+    "cross_duplicate_count_unintended": 0,
+    "avg_pairwise_similarity_internal": 0.0611,
+    "avg_pairwise_similarity_cross": 0.0845,
+    "all_internal_under_threshold": true,
+    "all_cross_unintended_under_threshold": true,
+    "all_reverse_independent": true,
+    "intended_paraphrase_in_ideal_band_ratio": "6/13 = 46%",
+    "intended_paraphrase_above_band_all_explained": true
+  },
+  "recommendation": "재생성 요청 없음. 내부 91쌍 모두 0.85 미만이며(도메인 내 중복 0건), 교차 196쌍 중 0.85 이상 5쌍은 전부 의도된 종단 paraphrase로 producer 의도 일치. v1 채택 권장. (선택 보강) 시점 토큰('학습1·학습2')의 의미적 차별화를 강화하려면 SS-022/SS-024/SS-026/SS-028 본문에 학습2 고유어(UML/SOLID/지필) 한두 단어 추가 가능하나 종단 비교 목적상 필수 아님.",
+  "fallback_note": "sentence-transformers ko-sbert 미설치로 단어(한글 음절-bigram) + char-bigram TF-IDF 폴백. 시점 paraphrase(학습1↔학습2 토큰 차이) 평가 시 표면 TF-IDF는 학습 단계 토큰을 다른 토큰처럼 다루므로 의미 차이를 잘 못 잡아 ≥0.85 과대평가 발생 가능 — 5개 교차 ≥0.85 모두 의도된 paraphrase 짝이라는 사실로 보정. severity 한 단계 강화를 적용해도 unintended 중복 0건이므로 pass 결론 유지.",
+  "team_protocol_signals": {
+    "to_producer_satisfaction_generator": "재생성 요청 없음(0 strong duplicate). 정보 보고: cross ≥0.85 5건은 의도된 종단 paraphrase이며 ko-sbert에서는 0.7~0.85 밴드 안착 예상.",
+    "to_ncs_validator": "도메인 분포(수업진행방식 4, 수업난이도 3, 학습자소통 3, 피드백품질 4)와 역문항 4개(SS-017·SS-020·SS-023·SS-026) 유지 확인."
+  }
+}

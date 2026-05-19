@@ -1,0 +1,178 @@
+{
+  "review_id": "RV-CODE-WS-MID-v1",
+  "target_batch": "writtensubj_v1",
+  "verdict": "conditional",
+  "tool_availability": {
+    "gcc": false,
+    "javac": false,
+    "java": false,
+    "python": true,
+    "node": true
+  },
+  "fallback_mode": "static-analysis",
+  "fallback_reason": "gcc/javac 미설치(Windows + git-bash, WSL gcc 없음) — 컴파일·실행·출력 비교 불가. 구문 정적 점검만 수행.",
+  "static_checks_applied": [
+    "blanks 치환 후 미해결(___) 잔존 여부",
+    "중괄호·괄호 균형",
+    "필수 헤더/키워드(stdio.h, class, main) 존재(예외 화이트리스트 WS-MID-004·010)",
+    "acceptable_variants 첫 항목 스폿체크"
+  ],
+  "scripts_used": [
+    "_workspace/h1/_tmp_codecheck.py"
+  ],
+  "tmp_dir": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck",
+  "summary": {
+    "total": 10,
+    "static_pass": 10,
+    "static_fail": 0,
+    "variant_static_pass": 10
+  },
+  "human_action_required": [
+    "gcc/javac 설치(MinGW-w64 또는 JDK17) 후 실제 컴파일·실행 재검증",
+    "WS-MID-003·004: scanf stdin 필요 → 실행 검증 시 입력 시나리오(예: '0', '-1 5') 준비",
+    "WS-MID-010: JUnit5 의존성 필요 → JUnit Console Launcher 또는 Gradle/Maven으로 PASS 확인",
+    "expected_output(WS-MID-005의 51000/슈퍼 마리오 등) 실제 stdout과 바이트 단위 비교 권장"
+  ],
+  "per_item": [
+    {
+      "item_id": "WS-MID-001",
+      "tested_language": "C",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-001.c",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-001_variant.c",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "270",
+      "notes": "Static analysis only: brace/paren balance, required keywords, unfilled-blank scan."
+    },
+    {
+      "item_id": "WS-MID-002",
+      "tested_language": "C",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-002.c",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-002_variant.c",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "B",
+      "notes": "Static analysis only: brace/paren balance, required keywords, unfilled-blank scan."
+    },
+    {
+      "item_id": "WS-MID-003",
+      "tested_language": "C",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-003.c",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-003_variant.c",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "입력이 0일 때 반복 종료",
+      "notes": "Static analysis only: brace/paren balance, required keywords, unfilled-blank scan."
+    },
+    {
+      "item_id": "WS-MID-004",
+      "tested_language": "C",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-004.c",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-004_variant.c",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "음수 입력 시 에러 후 양수 입력까지 반복",
+      "notes": "Static analysis only. WS-MID-004는 함수 모듈 발췌(main 불필요), WS-MID-010은 JUnit5 테스트 클래스(@Test로 실행). gcc/javac 미설치로 런타임 검증 불가."
+    },
+    {
+      "item_id": "WS-MID-005",
+      "tested_language": "C",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-005.c",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-005_variant.c",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "51000\\n슈퍼 마리오",
+      "notes": "Static analysis only: brace/paren balance, required keywords, unfilled-blank scan."
+    },
+    {
+      "item_id": "WS-MID-006",
+      "tested_language": "Java",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-006.java",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-006_variant.java",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "안녕하세요, 제 이름은 김철수이고, 학번은 2024001입니다.",
+      "notes": "Static analysis only: brace/paren balance, required keywords, unfilled-blank scan."
+    },
+    {
+      "item_id": "WS-MID-007",
+      "tested_language": "Java",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-007.java",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-007_variant.java",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "1500",
+      "notes": "Static analysis only: brace/paren balance, required keywords, unfilled-blank scan."
+    },
+    {
+      "item_id": "WS-MID-008",
+      "tested_language": "Java",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-008.java",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-008_variant.java",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "woof",
+      "notes": "Static analysis only: brace/paren balance, required keywords, unfilled-blank scan."
+    },
+    {
+      "item_id": "WS-MID-009",
+      "tested_language": "Java",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-009.java",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-009_variant.java",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "Circle r=5.0",
+      "notes": "Static analysis only: brace/paren balance, required keywords, unfilled-blank scan."
+    },
+    {
+      "item_id": "WS-MID-010",
+      "tested_language": "Java",
+      "filled_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-010.java",
+      "filled_variant_path": "C:/Users/길준균/Desktop/3-1학기/직능개훈/수업중활동_직능개훈/팀프로젝트_직능개훈/_workspace/h1/_tmp_codecheck\\WS-MID-010_variant.java",
+      "compile_ok": true,
+      "compile_ok_variant": true,
+      "runtime_ok": "not_executed (no toolchain)",
+      "output_match": "not_executed (no toolchain)",
+      "errors": [],
+      "errors_variant": [],
+      "expected_output_declared": "테스트 PASS (assertEquals 2건 모두 성공)",
+      "notes": "Static analysis only. WS-MID-004는 함수 모듈 발췌(main 불필요), WS-MID-010은 JUnit5 테스트 클래스(@Test로 실행). gcc/javac 미설치로 런타임 검증 불가."
+    }
+  ]
+}

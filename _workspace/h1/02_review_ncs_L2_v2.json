@@ -1,0 +1,90 @@
+{
+  "reviewer": "ncs-validator",
+  "target": "01_producer_checklist_L2_v2.json",
+  "based_on_prior_review": "02_review_ncs_L2_v1.json",
+  "verdict": "pass",
+  "summary": "v1 conditional 3건(CL-L2-006/008/009)이 v2에서 모두 NCS 본문 표현에 정렬되어 보정됨. CL-L2-006은 'getter/setter'를 '접근자 메서드(accessor method)'로 일반화하여 PDF p.51 '제공하는 필드와 메서드만 이용' 본문과 직접 정렬, CL-L2-008은 'try-catch-finally 블록과 로그 메시지'를 'Java 표준 try-catch 예외 처리 구문'으로 축소하여 PDF p.75 본문 인용 가능 범위(Checked/Unchecked + 예외 상황 3유형) 내로 한정, CL-L2-009는 'assertEquals 등'·'정상·경계·예외 3시나리오'를 'assert문'·'성공·실패 케이스'로 일반화하여 PDF p.75 '결과는 성공(녹색), 실패(붉은색) 중 하나로 표시'와 정확히 정렬. 나머지 7문항은 v1 pass 유지. 10/10 전건 통과.",
+  "scope": "CL-L2-006/008/009 재검증 + 나머지 7건 v1 결과 인용",
+  "ncs_unit_info": {
+    "unit_code": "2001020231_23v5.2",
+    "unit_name": "학습2 객체지향 프로그래밍 언어 활용하기",
+    "pdf_page_range": "p.49~p.79",
+    "json_page_number_range": "62~92",
+    "page_offset_note": "PDF 인쇄면 번호 + 13 = JSON page_number. L1 v2 산출물과 동일 컨벤션(PDF 인쇄면 기준)."
+  },
+  "per_item": [
+    {"item_id": "CL-L2-001", "verdict": "pass", "source": "v1_inherited", "notes": "v1 pass 유지 — p.70~71 명사 분석·경계/실체/제어 3유형 분류 본문 1:1 매칭"},
+    {"item_id": "CL-L2-002", "verdict": "pass", "source": "v1_inherited", "notes": "v1 pass 유지 — p.53~54 클래스 다이어그램 3칸 구조·p.59 PlantUML 예시 부합"},
+    {"item_id": "CL-L2-003", "verdict": "pass", "source": "v1_inherited", "notes": "v1 pass 유지 — p.54·59·61 상속·연관·구현 3관계 화살표 본문 직접 등장"},
+    {"item_id": "CL-L2-004", "verdict": "pass", "source": "v1_inherited", "notes": "v1 pass 유지 — p.51~52 SOLID 단일책임·개방-폐쇄·의존역전 원칙 정의 1:1"},
+    {"item_id": "CL-L2-005", "verdict": "pass", "source": "v1_inherited", "notes": "v1 pass 유지 — p.74 추상 클래스·인터페이스 정의 + p.61 Drawable/Circle/Rectangle 구현 예시"},
+    {
+      "item_id": "CL-L2-006",
+      "verdict": "pass",
+      "source": "v2_revalidated",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "2.3",
+      "performance_criteria_match": true,
+      "ncs_quote": "PDF p.51 '(1) 캡슐화: ... 외부 객체는 객체 내부의 구조를 알지 못하게 하고, 내부 객체에서 제어하여 제공하는 필드와 메서드만 이용할 수 있다' / PDF p.65 '(3) private — 자기 자신 클래스 내부의 메서드만 접근을 허용'",
+      "notes": "v2 보정 완료. 행동지표가 'public 노출 → private 접근 지정자 + 외부에서 호출 가능한 접근자 메서드(accessor method) 구조'로 변경되어 PDF p.51 '제공하는 필드와 메서드만 이용'·p.65 '접근 지정자' 본문과 직접 정렬. criteria 상/중/하 모두 'getter/setter' 표현이 제거되고 '접근자 메서드'로 일반화되어 산업 관용 표현에 대한 본문 인용 부족 지적이 해소됨. v1 violation resolved."
+    },
+    {"item_id": "CL-L2-007", "verdict": "pass", "source": "v1_inherited", "notes": "v1 pass 유지 — p.51·73 오버라이딩 이름·리턴 타입·인자 4요소 본문 1:1"},
+    {
+      "item_id": "CL-L2-008",
+      "verdict": "pass",
+      "source": "v2_revalidated",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "2.3",
+      "performance_criteria_match": true,
+      "ncs_quote": "PDF p.75 '(1) 예외 상황: (가) 파일이 해당 경로에 없는 경우 / (다) 문자열 데이터를 읽어 객체의 참조를 구하는 경우 / (라) 정수를 0으로 나누는 경우' / PDF p.75 '(2) 예외 처리 유형: (가) Checked Exception ... (나) Unchecked Exception — RuntimeException 클래스를 상속'",
+      "notes": "v2 보정 완료. criteria 상등급에서 'try-catch-finally 블록과 로그 메시지' 표현이 제거되고 'Java 표준 try-catch 예외 처리 구문'으로 축소됨. 본문에 직접 명시된 예외 상황 3유형(파일 누락·널 참조·0 나눗셈)과 Checked/Unchecked 분류만 평가 기준으로 사용되어 본문 인용 범위 내로 정렬됨. finally 블록·로그 메시지 등 본문 외 산업 표준 확장이 모두 제거됨. v1 violation resolved."
+    },
+    {
+      "item_id": "CL-L2-009",
+      "verdict": "pass",
+      "source": "v2_revalidated",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "2.3",
+      "performance_criteria_match": true,
+      "ncs_quote": "PDF p.74 '(가) @Test 메서드가 호출할 때마다 새로운 인스턴스가 생성되어 독립적인 테스트가 가능' / PDF p.75 '(나) assert문으로 테스트 케이스의 수행 결과를 판별할 수 있다 (다) 결과는 성공(녹색), 실패(붉은색) 중 하나로 표시'",
+      "notes": "v2 보정 완료. criteria 상등급의 'assertEquals 등' 메서드명 명시가 'assert문'으로 일반화되고, '정상·경계·예외 3개 시나리오'가 '성공·실패 케이스의 입력값·기댓값·실측값 표'로 변경되어 PDF p.75 '성공(녹색), 실패(붉은색) 중 하나로 표시' 본문 표현과 정확히 정렬. 산업 표준 확장(assertEquals·3시나리오 분류)이 모두 제거되어 본문 인용 근거 확보. v1 violation resolved."
+    },
+    {"item_id": "CL-L2-010", "verdict": "pass", "source": "v1_inherited", "notes": "v1 pass 유지 — p.75~76 Extract Method·Extract Superclass 두 기법 본문 (다)(라) 정확 일치"}
+  ],
+  "violations": [],
+  "resolved_from_v1": [
+    {
+      "item_id": "CL-L2-006",
+      "v1_issue": "'getter/setter' 표현이 NCS 본문에 직접 없음. 본문은 '제공하는 필드와 메서드만 이용'·접근 지정자(public/private)까지만 기술.",
+      "v2_fix": "행동지표를 'private 접근 지정자 + 외부에서 호출 가능한 접근자 메서드(accessor method) 구조'로 변경. criteria 상/중/하 전체에서 'getter·setter'를 '접근자 메서드'로 일반화하여 산업 관용 표현 제거.",
+      "resolution": "resolved"
+    },
+    {
+      "item_id": "CL-L2-008",
+      "v1_issue": "'try-catch-finally 블록과 로그 메시지'가 NCS 본문에 직접 없음. 본문은 예외 상황 유형(파일/널/0나눗셈) + Checked/Unchecked 분류까지만 기술.",
+      "v2_fix": "criteria 상등급에서 'finally 블록·로그 메시지' 표현 제거 → 'Java 표준 try-catch 예외 처리 구문 적용'으로 축소. 본문 직접 인용 가능한 3예외 지점 + Checked/Unchecked 구분만 평가 기준으로 유지.",
+      "resolution": "resolved"
+    },
+    {
+      "item_id": "CL-L2-009",
+      "v1_issue": "'assertEquals 등'·'정상·경계·예외 3개 시나리오'는 본문에 없는 산업 표준 확장. 본문은 'assert문으로 판별·성공/실패 표시' 수준.",
+      "v2_fix": "criteria 상등급을 '@Test 메서드 + assert문 기댓값 검증 + 성공·실패 케이스 입력/기댓값/실측값 표 기록'으로 변경. assertEquals 메서드명 제거, 시나리오 분류를 본문 '성공·실패' 표시에 정렬한 2분류로 조정.",
+      "resolution": "resolved"
+    }
+  ],
+  "stats": {
+    "total": 10,
+    "pass_count": 10,
+    "conditional_count": 0,
+    "fail_count": 0,
+    "ncs_code_correct": 10,
+    "source_pages_in_range": 10,
+    "newly_revalidated": 3,
+    "inherited_from_v1": 7,
+    "element_match_distribution": {"2.1": 4, "2.2": 1, "2.3": 5}
+  },
+  "transition": "v1 conditional (7 pass + 3 conditional) → v2 pass (10/10). 3건 모두 v1 suggestion에 정확히 부합하는 본문 정렬 보정 확인."
+}

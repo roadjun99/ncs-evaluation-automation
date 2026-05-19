@@ -1,0 +1,47 @@
+{
+  "reviewer": "duplicate-filter",
+  "target": "01_producer_checklist_L1_v1.json",
+  "verdict": "pass",
+  "method": "tfidf-cosine",
+  "threshold": 0.85,
+  "max_similarity": 0.195,
+  "avg_pairwise_similarity": 0.0551,
+  "pairs_over_threshold": [],
+  "top_5_pairs": [
+    {
+      "a": "CL-L1-001",
+      "b": "CL-L1-002",
+      "similarity": 0.195
+    },
+    {
+      "a": "CL-L1-001",
+      "b": "CL-L1-004",
+      "similarity": 0.1689
+    },
+    {
+      "a": "CL-L1-001",
+      "b": "CL-L1-007",
+      "similarity": 0.1438
+    },
+    {
+      "a": "CL-L1-002",
+      "b": "CL-L1-004",
+      "similarity": 0.126
+    },
+    {
+      "a": "CL-L1-007",
+      "b": "CL-L1-009",
+      "similarity": 0.1156
+    }
+  ],
+  "element_distribution": {
+    "1.1": 2,
+    "1.2": 3,
+    "1.3": 5
+  },
+  "category_distribution": {
+    "설계서_기획_도출": 5,
+    "오류_식별_수정": 5
+  },
+  "total_items": 10
+}

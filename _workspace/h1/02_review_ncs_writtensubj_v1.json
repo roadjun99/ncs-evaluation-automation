@@ -1,0 +1,127 @@
+{
+  "reviewer": "ncs-validator",
+  "target": "01_producer_writtensubj_v1.json",
+  "scope": "지필 주관식(코드 완성형) 10문항 NCS 매핑 1차 검증 — WS-MID-001~010",
+  "verdict": "pass",
+  "summary": "WS-MID-001~005(학습1, C언어) 전 5건은 ncs_code=2001020231_23v5.1·source_pages PDF p.27~44 범위(학습1: p.1~48)에 모두 정합. code_template/blanks가 본문의 calculate_total·determine_grade(p.30) / do-while 종료조건(p.28) / 키오스크 입력 유효성 do-while + *p<0(p.43~44) / #define ADULT_PRICE·TEEN_PRICE(p.39~41) 의사코드 및 C 변환 예시와 1:1 매칭. WS-MID-006~010(학습2, Java) 전 5건은 ncs_code=2001020231_23v5.2·source_pages PDF p.49~75 범위(학습2: p.49~79)에 정합. blanks 정답(this.name·new Student()/private·+=/extends·@Override/implements·new Circle()/try·catch·@Test)이 본문 Student.java·Main.java(p.49~50)·접근지정자 private(p.65)·class Dog extends Animal(p.51,73)·interface Drawable + Circle/Rectangle implements(p.61,74)·@Test·assert문·ArithmeticException(p.74~75) 표기와 일관. 10/10 전건 통과.",
+  "ncs_unit_info": {
+    "learning1": {
+      "unit_code": "2001020231_23v5.1",
+      "unit_name": "학습1 구조적 프로그래밍 언어 활용하기",
+      "pdf_page_range": "p.1~p.48",
+      "json_page_number_range": "14~61"
+    },
+    "learning2": {
+      "unit_code": "2001020231_23v5.2",
+      "unit_name": "학습2 객체지향 프로그래밍 언어 활용하기",
+      "pdf_page_range": "p.49~p.79",
+      "json_page_number_range": "62~92"
+    },
+    "page_offset_note": "PDF 인쇄면 번호 + 13 = JSON page_number (L1·L2 v2 산출물 동일 컨벤션)"
+  },
+  "per_item": [
+    {
+      "item_id": "WS-MID-001",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "1.2",
+      "ncs_quote": "PDF p.30 '3.1 모듈: calculate_total ... FUNCTION calculate_total(kor, eng, math): ... total = kor + eng + math'",
+      "notes": "학습1 성적처리 모듈 명세서의 calculate_total 의사코드를 그대로 C 함수 본문으로 옮긴 형태. source_pages [27,30] 학습1 범위 내. 정답 'kor + eng + math' 본문 1:1 일치."
+    },
+    {
+      "item_id": "WS-MID-002",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "1.2",
+      "ncs_quote": "PDF p.30 'FUNCTION determine_grade(average): IF average >= 90 ... ELSE IF average >= 80 ... ELSE IF average >= 70 ... ELSE grade = F'",
+      "notes": "if-else if 분기 경계 90/80/70/else와 F 학점이 본문 의사코드와 정확 일치. source_pages [27,28,29] 학습1 범위 내."
+    },
+    {
+      "item_id": "WS-MID-003",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "1.2",
+      "ncs_quote": "PDF p.28 'do-while: 조건이 참인 동안 반복' / 영화관 키오스크 의사코드 '반복 시작 (do-while)'(p.41)",
+      "notes": "do-while 메뉴 종료 조건 'choice != 0'은 학습1 성적처리·키오스크 예제의 반복 구조 본문 인용 가능. source_pages [28] 학습1 범위 내."
+    },
+    {
+      "item_id": "WS-MID-004",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "1.4",
+      "ncs_quote": "PDF p.43~44 키오스크 디버깅 모듈 명세 수정 — 인원수 입력 유효성 검증 do-while 루프와 *p < 0 역참조 비교",
+      "notes": "scanf 인자에 포인터(adults) 직접 전달 / 비교 시 역참조(*adults) 사용 구분은 학습1 디버깅 본문의 핵심 수정 포인트. source_pages [43,44] 학습1 범위 내. 난이도 '상' 적정."
+    },
+    {
+      "item_id": "WS-MID-005",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "1.2",
+      "ncs_quote": "PDF p.41 '#define ADULT_PRICE 12000 / #define TEEN_PRICE 9000 / total = (adults * ADULT_PRICE) + (teens * TEEN_PRICE)' / PDF p.40 영화 선택 switch-case",
+      "notes": "정답식 '(adults * ADULT_PRICE) + (teens * TEEN_PRICE)' 본문 표기와 글자 단위 일치. switch case 라벨 3(인사이드 아웃 3)도 메뉴 번호 매핑 본문 일치. source_pages [39,40,41] 학습1 범위 내."
+    },
+    {
+      "item_id": "WS-MID-006",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "2.2",
+      "ncs_quote": "PDF p.49~50 Student.java 'String name; int studentId; ... System.out.println(\"안녕하세요, 제 이름은 \" + this.name ...)' / Main.java 'Student student1 = new Student();'",
+      "notes": "this.name / new Student() 정답이 본문 예시 코드와 글자 단위 일치. source_pages [49,50] 학습2 시작 범위."
+    },
+    {
+      "item_id": "WS-MID-007",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "2.3",
+      "ncs_quote": "PDF p.51 '(1) 캡슐화: 내부 객체에서 제어하여 제공하는 필드와 메서드만 이용' / PDF p.65 '(3) private — 자기 자신 클래스 내부의 메서드만 접근을 허용'",
+      "notes": "캡슐화 원칙·private 접근 지정자·접근자 메서드 구조는 학습2 본문 직접 인용. source_pages [51,65,67] 학습2 범위 내. += 누적 연산자는 학습1 연산자 절(p.20대) 기반 일반 지식이나 컨텍스트는 학습2 캡슐화."
+    },
+    {
+      "item_id": "WS-MID-008",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "2.2",
+      "ncs_quote": "PDF p.51,73 'class Dog extends Animal {' / PDF p.73 오버라이딩 — 부모 메서드 재정의 시 시그니처 일치 + @Override 권장",
+      "notes": "extends 키워드와 @Override 어노테이션은 학습2 상속·다형성 본문 예시와 1:1. source_pages [51,73] 학습2 범위 내."
+    },
+    {
+      "item_id": "WS-MID-009",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "2.2",
+      "ncs_quote": "PDF p.61 'interface Drawable { ... } / Drawable <|.. Circle / Drawable <|.. Rectangle' / PDF p.74 인터페이스·추상 클래스 정의",
+      "notes": "implements 키워드와 Drawable d = new Circle(...) 업캐스팅(다형성)이 학습2 도형 인터페이스 본문 예시 그대로. source_pages [61,74] 학습2 범위 내."
+    },
+    {
+      "item_id": "WS-MID-010",
+      "verdict": "pass",
+      "ncs_code_ok": true,
+      "source_pages_ok": true,
+      "element_match": "2.3",
+      "ncs_quote": "PDF p.74 '(가) @Test 메서드가 호출할 때마다 새로운 인스턴스가 생성되어 독립적인 테스트가 가능' / PDF p.75 'assert문으로 테스트 케이스의 수행 결과를 판별' / '(라) 정수를 0으로 나누는 경우' (Unchecked Exception 예)",
+      "notes": "try-catch 키워드와 @Test 어노테이션, ArithmeticException(0 나눗셈)이 학습2 예외 처리·JUnit 본문 직접 인용. source_pages [74,75] 학습2 범위 내. 난이도 '상' 적정."
+    }
+  ],
+  "violations": [],
+  "stats": {
+    "total": 10,
+    "pass_count": 10,
+    "conditional_count": 0,
+    "fail_count": 0,
+    "ncs_code_correct": 10,
+    "source_pages_in_range": 10,
+    "learning1_items": 5,
+    "learning2_items": 5,
+    "element_match_distribution": {"1.2": 4, "1.4": 1, "2.2": 3, "2.3": 2}
+  },
+  "transition": "writtensubj v1 → 10/10 pass. 학습1(WS-MID-001~005) 5건은 ncs_code .1·PDF p.27~44 학습1 범위·calculate_total/determine_grade/do-while/포인터/매크로상수 본문 의사코드·C코드 1:1 매칭. 학습2(WS-MID-006~010) 5건은 ncs_code .2·PDF p.49~75 학습2 범위·Student.java/private/extends·@Override/implements/try-catch·@Test 본문 예시 일치. 정답 키워드와 NCS 본문 표기 글자 단위 일관. 차수=2개월차 말(중간) 출시 사이클 적합."
+}

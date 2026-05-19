@@ -1,0 +1,78 @@
+{
+  "reviewer": "ncs-validator",
+  "target": "01_producer_satisfaction_M2_v1.json",
+  "reviewed_at": "2026-05-19",
+  "ncs_module": "LM2001020231_23v5",
+  "ncs_code": "2001020231_23v5.2",
+  "scope": "학습2 (객체지향 프로그래밍 언어 활용 - 객체지향 설계 + 객체지향 언어 활용) · NCS PDF pages 64~89 (NCS 본문 p. 51~76, 2-1 객체지향 프로그래밍 설계 + 2-2 객체지향 프로그래밍 언어 활용)",
+  "verdict": "pass",
+  "summary": "M2 14문항(SS-015~SS-028) 전체가 LM2001020231_23v5 학습2(객체지향 프로그래밍 언어 활용) 훈련환경에서 학습자가 관찰·경험 가능한 요소만 측정. 14문항이 사용한 학습2 키워드(UML 클래스 다이어그램·PlantUML·SOLID 5원칙·캡슐화/상속/다형성·예외처리·명사 분석·경계/실체/제어 클래스·Java 코드 시연)는 NCS PDF 학습2 본문(pages 64~89)에서 모두 직접 확인 가능. 학습2/3 경계 위반(스크립트 언어 가정) 또는 학습1 영역 회귀(요구사항 명세서·구조적 프로그래밍) 없음. 만족도 문항이라 NCS 매핑은 학습 단계 적합성·키워드 정확성 중심으로 평가(체크리스트 행동지표만큼 엄격 적용하지 않음). M1과 동일한 도메인 4(수업진행방식·수업난이도·학습자소통·피드백품질) × 3 구조 + 개방형 2 = 14문항 구조 유지. SS-025(지필평가 채점 피드백)는 2개월차 신규 평가 형식(지필 주관/객관)에 대응하는 적절한 신규 문항. ncs_code 형식(2001020231_23v5.2) 정확. minor 사항 1건(SS-027 domain 경계 약함) 외 위반 없음.",
+  "per_item": [
+    {"item_id": "SS-015", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "객체지향 분석·설계 + UML 클래스 다이어그램 = NCS p.51~53 (PDF pages 64~66) '객체지향 프로그래밍 설계' + '클래스 다이어그램' 직접 부합", "notes": "학습2 핵심 산출물 측정. M1 SS-001(프로젝트 기반 수업) 시점 변형으로 잠재변수 보존."},
+    {"item_id": "SS-016", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "PlantUML 라이브 시연 = NCS p.57~61 (PDF pages 70~74) '인텔리제이에서 Class Diagram을 위한 PlantUML 플러그인 설치' + '실습: 교통수단, 버스, 승객 클래스 다이어그램' 부합. 도구명 PlantUML이 NCS 본문에 명시 등장.", "notes": "M1 SS-002(라이브 코딩) 시점 변형. NCS가 직접 PlantUML을 학습 도구로 지정하므로 키워드 정확."},
+    {"item_id": "SS-017", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "SOLID·OOP 강의 + UML 작도·Java 코드 실습 비율 = NCS p.51~52 (SOLID 5원칙) + p.72~76 (Java 객체지향 구현) 모두 학습2 영역", "notes": "강의/실습 비율은 학습자 관찰 가능. reverse_coded=true 정확. 학습2 두 축(이론 SOLID/OOP + 실습 UML/Java)을 모두 지칭하므로 부분 응답 회피 효과."},
+    {"item_id": "SS-018", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "캡슐화·상속·다형성·예외처리 = NCS p.51 (PDF page 64) '(1) 캡슐화 (3) 다형성 (5) 상속성' + p.75 (PDF page 88) '객체지향 예외 처리' 모두 본문 명시", "notes": "학습2 OOP 4대 핵심 개념을 모두 포함. M1 SS-004(난이도-사전지식) 시점 변형으로 잠재변수 보존."},
+    {"item_id": "SS-019", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "명사 분석·후보 클래스 도출 = NCS p.70 (PDF page 83) '명사 분석 방법을 이용한다. 설계서를 바탕으로 명사를 찾는다' + SOLID 원칙 적용 = NCS p.51~52 직접 부합", "notes": "학습2 설계 과제의 실제 수행 절차(NCS 수행 내용 1~5단계)를 정확히 반영. M1 SS-005(요구사항·설계서 작성) 대응 학습2 버전."},
+    {"item_id": "SS-020", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "경계 클래스·실체 클래스·제어 클래스 = NCS p.71 (PDF page 84) '(1) 경계 클래스(Boundary Class) (2) 실체 클래스(Entity Class) (3) 제어 클래스(Control Class)' 본문 직접 일치", "notes": "학습2 후반부 핵심 개념. reverse_coded=true 정확. 학습자가 어렵게 느끼는 실제 NCS 본문 항목을 정확히 지목."},
+    {"item_id": "SS-021", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "UML 표기 오류 질의·SOLID 적용 사례 = 학습2 빈출 질문 유형, NCS p.51~53(SOLID·UML) 본문 기반", "notes": "M1 SS-007 시점 변형. 교강사 소통은 시점 무관 측정 가능하되, 예시(UML 표기·SOLID 적용)가 학습2 본문에 정확히 매핑."},
+    {"item_id": "SS-022", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "설계 리뷰·페어 프로그래밍 = NCS p.57~61 PlantUML 실습 + p.72~76 Java 구현 단계에서 발생 가능한 협업 활동", "notes": "M1 SS-008 시점 변형. UML 설계 리뷰는 학습2에서 특히 의미 있는 협업 형태로 잠재변수 강화."},
+    {"item_id": "SS-023", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "설계·구현 실습 지장 = 학습2 두 단계(2-1 설계 + 2-2 구현) 모두 포함", "notes": "M1 SS-009(답변 지연) 시점 변형. reverse_coded=true 정확. '설계·구현' 표현이 학습2의 2-1/2-2 구성을 정확히 반영."},
+    {"item_id": "SS-024", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "학습2 체크리스트 → 학습3(스크립트 언어) 반영 = 학습 단계 진행 순서 정확", "notes": "M1 SS-010 종단 변형. '다음 학습(학습3)'으로 명시되어 학습2→학습3 시점 정확. 잠재변수(피드백 actionability) 보존."},
+    {"item_id": "SS-025", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "지필평가(주관·객관) 채점 피드백 = 2개월차 말 신규 평가 형식. 학습2 평가의 한 축으로 NCS 평가 지침과 부합", "notes": "**신규 적절**: 2개월차에 처음 도입되는 지필 주관/객관 평가에 대응하는 신규 문항. NCS 본문이 직접 지필평가를 다루진 않지만 NCS '평가 지침'(p.4 연결 체계)에서 평가 방법 다양화 명시, 학습2 차수의 실제 평가 시행과 부합. 매핑 OK."},
+    {"item_id": "SS-026", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "피드백 구체성 부족 = 학습자 관찰 가능 변수", "notes": "M1 SS-012 시점 변형. reverse_coded=true 정확. 직선응답 방지 역문항으로 학습2에서도 동일 잠재변수 측정."},
+    {"item_id": "SS-027", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "UML 작도·SOLID 적용 실습·Java 코드 시연 = NCS p.51~76 학습2 전 범위 본문 항목", "notes": "minor: domain=수업진행방식이나 '활동·콘텐츠'는 학습자료 영역도 포함하여 도메인 경계 약함(M1 SS-013와 동일 패턴). 개방형이므로 도메인 평균 집계 제외 규칙(.md C절) 적용 시 통계 영향 없음. 예시 3개(UML/SOLID/Java)가 학습2 핵심 키워드를 모두 포괄하여 응답 유도성 우수."},
+    {"item_id": "SS-028", "context_ok": true, "timing_ok": true, "domain_match": true, "keyword_evidence": "학습2 종료 시점 회고 = M1 SS-014와 동일 구조", "notes": "개방형 개선점 질문. 학습2 종료 직후 답변 적합. M1 SS-014 시점 변형으로 종단 비교 가능."}
+  ],
+  "violations": [],
+  "minor_observations": [
+    {
+      "item_id": "SS-027",
+      "field": "domain",
+      "issue": "domain=수업진행방식으로 라벨되어 있으나 '활동·콘텐츠'는 학습자료 영역까지 일부 포함하여 도메인 경계가 약함. M1 SS-013과 동일 패턴.",
+      "suggestion": "개방형이므로 도메인 평균 합산 제외 처리 규칙(.md C절)이 명시되어 있어 통계상 영향 없음. M1 검토와 일관성 유지 위해 동일하게 '수업진행방식 + 학습자료' 종합 회고로 보고서에 명시 권장."
+    },
+    {
+      "item_id": "SS-025",
+      "field": "context",
+      "issue": "NCS 학습모듈 본문은 지필평가의 채점 피드백 절차를 직접 기술하지 않음(NCS '평가 지침'에서 평가 방법으로 지필평가 자체는 인정).",
+      "suggestion": "학습자가 2개월차 말에 실제 경험하는 새 평가 형식(주관·객관 지필)에 대응하는 만족도 측정이므로 매핑 적합. 단, 보고서에 'NCS 평가 지침 기반 신규 평가 형식 도입'으로 출처 보충 권장. fail 사유 아님."
+    }
+  ],
+  "cross_harness_check": {
+    "reused_items_from_M1": 10,
+    "preserved_count": 10,
+    "new_items": 1,
+    "open_ended_items": 2,
+    "drift_items": [],
+    "mapping": [
+      {"m2": "SS-015", "m1": "SS-001", "h2": "SAT-2.1", "latent_construct": "수업방식-프로젝트기반효용", "preserved": true, "notes": "학습1 → 학습2(객체지향 설계)로 도메인 키워드 정확히 치환"},
+      {"m2": "SS-016", "m1": "SS-002", "h2": "SAT-2.2", "latent_construct": "수업방식-라이브시연효용", "preserved": true, "notes": "라이브 코딩(C언어) → UML 라이브 시연(PlantUML)로 학습2 도구로 치환. NCS 본문에 PlantUML 직접 명시 → 키워드 정확"},
+      {"m2": "SS-017", "m1": "SS-003", "h2": null, "latent_construct": "수업방식-강의실습균형", "preserved": true, "notes": "학습2 두 축(SOLID/OOP 강의 + UML 작도·Java 코드 실습) 모두 정확"},
+      {"m2": "SS-018", "m1": "SS-004", "h2": "SAT-3.1", "latent_construct": "난이도-사전지식적합도(학습2)", "preserved": true, "notes": "구조적 프로그래밍 → 캡슐화·상속·다형성·예외처리로 객체지향 4대 개념 모두 포함"},
+      {"m2": "SS-019", "m1": "SS-005", "h2": null, "latent_construct": "난이도-과제수행가능성", "preserved": true, "notes": "요구사항·설계서 → 명사 분석·UML·SOLID로 학습2 NCS 수행 내용 1~5단계 정확 반영"},
+      {"m2": "SS-020", "m1": "SS-006", "h2": null, "latent_construct": "난이도-진도속도", "preserved": true, "notes": "구조적 프로그래밍 어려움 → 경계/실체/제어 클래스 어려움으로 학습2 후반부 핵심 개념 지목"},
+      {"m2": "SS-021", "m1": "SS-007", "h2": "SAT-4.1", "latent_construct": "소통-교강사질문피드백", "preserved": true, "notes": "예시(UML 표기 오류·SOLID 적용)만 학습2로 치환"},
+      {"m2": "SS-022", "m1": "SS-008", "h2": "SAT-4.2", "latent_construct": "소통-동료협업기회", "preserved": true, "notes": "코드 리뷰 → 설계 리뷰·페어 프로그래밍으로 학습2 협업 형태 강화"},
+      {"m2": "SS-023", "m1": "SS-009", "h2": null, "latent_construct": "소통-응답지연영향", "preserved": true, "notes": "구조적 실습 지장 → 설계·구현 실습 지장으로 학습2의 2-1/2-2 구성 정확 반영"},
+      {"m2": "SS-024", "m1": "SS-010", "h2": "SAT-5.1", "latent_construct": "피드백-구체성/이월가능성", "preserved": true, "notes": "다음 학습2 → 다음 학습3로 종단 진행 정확"},
+      {"m2": "SS-025", "m1": null, "h2": null, "latent_construct": "피드백-지필평가채점", "preserved": "신규", "notes": "2개월차 신규 평가 형식(지필 주관/객관) 대응 신규 문항. M3에서도 학습3 지필이 있으면 종단 비교 가능"},
+      {"m2": "SS-026", "m1": "SS-012", "h2": null, "latent_construct": "피드백-구체성결핍(역문항)", "preserved": true, "notes": "역문항 유지"},
+      {"m2": "SS-027", "m1": "SS-013", "h2": null, "latent_construct": "개방형-도움된활동", "preserved": true, "notes": "예시(UML/SOLID/Java)를 학습2로 치환"},
+      {"m2": "SS-028", "m1": "SS-014", "h2": null, "latent_construct": "개방형-개선점", "preserved": true, "notes": "학습2 시점화"}
+    ],
+    "notes": "10/10 M1 재사용 문항 모두 잠재변수 보존, 학습2 키워드로 정확 치환. 신규 SS-025(지필 채점 피드백)는 2개월차 차수 특성에 맞춰 추가된 정당한 신규 문항. M1→M2→M3 동일 잠재변수 종단 비교 13개 가능."
+  },
+  "ncs_context_evidence": {
+    "page_47_curriculum": "학습 2. 객체지향 프로그래밍 언어 활용하기 = 2-1 객체지향 프로그래밍 설계 + 2-2 객체지향 프로그래밍 언어 활용 → NCS 코드 2001020231_23v5.2",
+    "pdf_page_64_oop_concepts": "(1) 캡슐화 / (3) 다형성 / (4) 정보 은닉 / (5) 상속성 — SS-018 키워드 직접 일치",
+    "pdf_pages_64_65_solid": "단일 책임 / 개방-폐쇄 / 리스코프 치환 / 인터페이스 분리 / 의존 역전 5원칙 모두 본문 명시 — SS-017·SS-019 키워드 직접 일치",
+    "pdf_pages_65_66_uml": "유스케이스 다이어그램 + 클래스 다이어그램 본문 명시 — SS-015·SS-016·SS-021 키워드 일치",
+    "pdf_pages_70_74_plantuml": "인텔리제이 PlantUML 플러그인 설치 + 교통수단/버스/승객 클래스 다이어그램 실습 + 동물 상속 구조 실습 — SS-016 도구명 직접 일치",
+    "pdf_page_83_84_class_derivation": "명사 분석 방법 + 경계 클래스(Boundary)·실체 클래스(Entity)·제어 클래스(Control) 도출 본문 명시 — SS-019·SS-020 키워드 직접 일치",
+    "pdf_page_88_exception": "객체지향 예외 처리 + Checked/Unchecked Exception 본문 명시 — SS-018 '예외처리' 키워드 일치",
+    "pdf_pages_85_89_java_implementation": "JAVA 기본 형식(public class HelloWorld) + 클래스 생성 + 리펙토링 본문 명시 — SS-017·SS-027 'Java 코드 시연' 키워드 일치"
+  },
+  "passed_items": ["SS-015", "SS-016", "SS-017", "SS-018", "SS-019", "SS-020", "SS-021", "SS-022", "SS-023", "SS-024", "SS-025", "SS-026", "SS-027", "SS-028"],
+  "failed_items": [],
+  "next_action": "duplicate-filter로 인계 가능. v1 그대로 Human Review Gate 진행 권장. M1 검토와 일관된 패턴(SS-027 minor만 도메인 경계 약함)이며 신규 SS-025(지필 채점 피드백) 매핑 정합성도 확인됨."
+}

@@ -1,0 +1,72 @@
+{
+  "reviewer": "data-quality-reviewer",
+  "target": "v1 전처리 산출물 (03_clean_satisfaction_v1_{wide,long}.csv + 03_clean_achievement_v1_{wide,long}.csv + 03_preprocess_log_v1.json)",
+  "review_id": "RV-DQ-003",
+  "target_step": "step3",
+  "reviewed_at": "2026-05-19",
+  "verdict": "conditional",
+  "judgments": {
+    "missing_policy": {
+      "verdict": "pass",
+      "rationale": "Likert 의도 결측 0%라 평균 대체는 실제 작동 안 했으나 정책 자체는 합리. '동일 시점·동일 카테고리 동료 평균 대체'는 5점 척도에서 분포 왜곡을 최소화하는 보수적 imputation으로 HRD 도메인 관행에 부합. 자유서술 30%대 결측을 NA로 보존한 결정은 옳다(워드클라우드/주제분석 시 응답자 식별 가능). 다만 SAT-7.2(추천사유) 54.2%는 30% 정책 한도를 넘어 — '선택 항목'으로 분류했더라도 해석 시 자기선택편향(self-selection bias) 명시 필요. listwise 임계 '한 행 결측 2개 초과'는 18 Likert 기준 약 11%로 적정."
+    },
+    "outlier_policy": {
+      "verdict": "pass",
+      "rationale": "직선응답·범위 이상치는 v3에서 0건이라 정책이 작동 안 했지만, 정책 설계는 모두 표준적이며 실데이터 적용 시 즉시 가동 가능. IQR로 R022 M1·M2 플래그는 적절한 판단 — 종단 데이터에서 한 응답자가 일시적으로 row_mean 1.22~1.33(전체 평균 3.4~3.7 대비 약 2점 이탈)을 보인 것은 (a) 입력 오류, (b) 일시적 학습 부진/불만, (c) 정당한 weak-spot 응답 중 어느 것인지 판단 곤란하므로 '제외하지 않고 플래그만' 유지는 HRD 관점에서 옳다. R022 M3는 정상 범위 → '회복 케이스'로 발표 시 활용 가능 (M1·M2 불만 → M3 개선의 종단 회복 내러티브)."
+    },
+    "reverse_policy": {
+      "verdict": "conditional",
+      "rationale": "H2 설계서 reverse_coded:true 항목 0개로 변환 0회. 정책은 일관 적용되었으나 도메인 관점에서 우려: 자기효능감 14문항·만족도 18문항 모두 동일 방향(긍정)으로 표현되면 응답자가 무성찰적으로 동일 점수를 찍는 '응답 편향(acquiescence bias)'을 잡아낼 장치가 없다. v3 직선응답 0건은 시뮬레이션에서 strong-spike 정책으로 분산이 충분히 생성되었기 때문일 뿐 실제 데이터에서는 그 보장 없음.",
+      "h1_h2_drift": "H1 만족도(SS)는 도메인당 1개씩 부정형 reverse 문항을 두어 직선응답 방지·신뢰도 확보를 의도했으나, H2 만족도(SAT) 18문항은 reverse 0개로 정책이 어긋남. cross-harness 종단 비교(H1 평가 결과 vs H2 만족도 결과를 학습자 단위로 매칭) 시 H2의 응답 신뢰도가 상대적으로 낮게 추정될 수 있다. Step 4 통계 분석에서 Cronbach α만으로는 acquiescence를 검출 못 함을 명시하고, 차기 사이클에 H2 설문 v2에서 도메인당 1개 reverse 도입 권고."
+    },
+    "aggregation": {
+      "verdict": "pass",
+      "rationale": "만족도 6도메인×3문항=18 Likert, 성취도 L1/L2/L3×3문항=9 + INT 2 + EV 3 = 14 Likert. 도메인당 3문항은 Cronbach α 계산 가능한 최소 권장 수준(통상 3개 이상)이며 row 평균(SAT_dom*_avg, ACH_L*_avg)도 결측 처리 후 산술평균으로 적절. 성취도 ACH_L1/L2/L3_avg는 NCS 능력단위(2001020231_23v5.1·.2·.3)에 1:1 매핑되어 learning-unit-mapping 스킬 정의와 정확히 일치 — 학습단계별 성취 보고가 NCS 분석에 직접 연결된다. ACH_INT(2문항)는 α 계산에 문항수가 적으니 Step 4에서 상관계수로 대체 보고 권장."
+    },
+    "encoding": {
+      "verdict": "conditional",
+      "rationale": "education·prior_experience ordinal은 직업훈련 분석에서 표준이며 OK. gender nominal·`응답하지 않음=-1` 도 OK(분석 시 결측 코드로 처리 가능). 다만 age_group ordinal에서 '20대 미만=0'을 포함시킨 것은 검토 필요: NCS 5수준 응용SW엔지니어링 직업훈련 학습자는 일반적으로 20대 이상이 다수이며 실제 v3 데이터에 '20대 미만' 응답자가 없을 가능성이 높다(빈 카테고리). 분석 시 회귀 절편이 빈 카테고리에 고정되면 해석 곤란. Step 4에서 실제 카테고리 분포 확인 후 빈 카테고리는 코드 재정렬(20대=0부터) 또는 dummy 변수화 권장."
+    },
+    "longitudinal_readiness": {
+      "verdict": "pass",
+      "rationale": "long format 만족도 1,296행(24명×3시점×18 Likert) / 성취도 1,008행(24명×3시점×14 Likert) 모두 RM-ANOVA·종단 평균 차이 검정에 충분. month 컬럼·domain 컬럼·reverse_coded 플래그 모두 포함되어 statistics-analyst가 별도 변환 없이 시점별·도메인별 분석 즉시 가능. 다만 N=24는 RM-ANOVA의 power 측면에서 소표본(통상 30+ 권장)이며, 효과크기(η²) 보고가 p값보다 의미 있음을 Step 4에 인계 필요. 24명×3시점은 종단 within-subject 설계로는 표준적 구조."
+    },
+    "presentation_value": {
+      "verdict": "pass",
+      "rationale": "3 시청자 발표 메시지가 명확히 도출 가능: (학습자) ACH_L3_avg=2.82가 가장 낮음 → '스크립트 언어 단계가 추가 학습 권장 영역', M1→M3 baseline slope 회복 내러티브; (강사) SAT_dom5_avg=3.43(피드백 품질)이 weak-spot → 피드백 구체성 개선 액션, R022 회복 케이스 분석; (교육기관) 손실률 0%·종단 24×3 보존으로 다음 기수 비교 baseline 확보. 발표 시 명시 필수: (1) 역코딩 미적용으로 acquiescence 검출 한계, (2) SAT-7.2 54% 결측의 자기선택편향, (3) N=24 소표본 한계."
+    }
+  },
+  "recommendations": [
+    {
+      "priority": "high",
+      "scope": "Step 4 인계",
+      "item": "Step 4 statistics-analyst에 'reverse 문항 0개로 acquiescence 검출 불가' 한계를 명시 인계하고, 도메인 내 표준편차(SD)를 분포 진단 지표로 함께 보고할 것. Cross-harness 비교 시 H1과 H2의 신뢰도 추정 방법 차이도 메모."
+    },
+    {
+      "priority": "medium",
+      "scope": "Step 4 인계",
+      "item": "age_group 코드의 빈 카테고리(20대 미만) 실제 분포를 Step 4 첫머리에 확인 후, 회귀·집단비교 시 빈 카테고리 제거 또는 dummy 변수화 적용."
+    },
+    {
+      "priority": "medium",
+      "scope": "발표 자료",
+      "item": "R022의 M1·M2 IQR 플래그 + M3 정상복귀를 '종단 회복 케이스'로 발표 시 학습자 1명 단위 사례 분석으로 활용 (개인정보 보호 위해 익명 ID 유지)."
+    },
+    {
+      "priority": "low",
+      "scope": "차기 사이클 설문 v2",
+      "item": "H2 만족도·성취도 설문 v2에서 도메인당 1개씩 reverse 문항 도입 권장 (H1 SS 정책과 일관). 단, 이번 v1 데이터는 그대로 분석 진행 가능."
+    },
+    {
+      "priority": "low",
+      "scope": "발표 자료",
+      "item": "SAT-7.2(추천사유) 54.2% 결측을 발표 시 '선택항목 자기선택편향'으로 명시. 추천=예/아니오 응답자별 미응답률 차이를 sensitivity check로 보고."
+    }
+  ],
+  "checks_summary": {
+    "decision_log_complete": "pass",
+    "respondent_loss_rate": {"value": 0.000, "verdict": "pass"},
+    "reverse_coding": "conditional (정책 일관·실적용 없음·도메인 우려)",
+    "category_means": "pass"
+  }
+}

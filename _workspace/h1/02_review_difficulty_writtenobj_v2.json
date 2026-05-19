@@ -1,0 +1,237 @@
+{
+  "reviewer": "difficulty-validator",
+  "review_id": "RV-DIFF-WO-MID-V2",
+  "target": "01_producer_writtenobj_v2.json",
+  "batch_id": "written_objective_mid",
+  "review_round": "v2",
+  "previous_review": "02_review_difficulty_writtenobj_v1.json",
+  "previous_verdict": "conditional (정답 분포 fail + WO-MID-009 라벨 mismatch)",
+  "sample_size": 10,
+  "verdict": "pass",
+  "verdict_summary": "v1에서 지적한 두 가지 결함(정답 분포 ④=0 / WO-MID-009 라벨 mismatch)이 모두 해소됨. (1) WO-MID-005·WO-MID-009 두 문항의 정답이 ④로 재배치되어 분포 ①2/②3/③3/④2 균등 충족, (2) WO-MID-009가 단순 정의 매칭에서 NCS 본문 p.73 Animal/Dog/Cat 오버라이딩 코드 적용형으로 전면 변형되어 '상' 라벨이 실제 인지 수준과 일치. 난이도 분포는 라벨/추정 모두 목표(2:5:3) 완전 일치. v2 통과.",
+  "distribution_check": {
+    "labeled_count": {"상": 2, "중": 5, "하": 3},
+    "estimated_count": {"상": 2, "중": 5, "하": 3},
+    "ratio_actual_labeled": {"상": 0.20, "중": 0.50, "하": 0.30},
+    "ratio_actual_estimated": {"상": 0.20, "중": 0.50, "하": 0.30},
+    "ratio_target": {"상": 0.20, "중": 0.50, "하": 0.30},
+    "deviation_pp_labeled": {"상": "0pp", "중": "0pp", "하": "0pp"},
+    "deviation_pp_estimated": {"상": "0pp", "중": "0pp", "하": "0pp"},
+    "ratio_check": "Producer 라벨 기준과 reviewer 추정 기준 모두 목표 분포에 완전 일치. v1에서 reviewer 추정 기준 -10pp 경계선(WO-MID-009 격하 시)이었던 점이 해소되어 안정적 통과.",
+    "verdict": "pass",
+    "tolerance_window": "±10%p",
+    "ascii_chart": [
+      "상 ████░░░░░░░░░░░░░░░░ 20% (target 20%)",
+      "중 ██████████░░░░░░░░░░ 50% (target 50%)",
+      "하 ██████░░░░░░░░░░░░░░ 30% (target 30%)"
+    ]
+  },
+  "answer_distribution_check": {
+    "raw_count": {"①": 2, "②": 3, "③": 3, "④": 2},
+    "items_per_choice": {
+      "①": ["WO-MID-001", "WO-MID-007"],
+      "②": ["WO-MID-002", "WO-MID-006", "WO-MID-008", "WO-MID-010"],
+      "③": ["WO-MID-003", "WO-MID-004"],
+      "④": ["WO-MID-005", "WO-MID-009"]
+    },
+    "_audit_note": "items_per_choice의 ②(4건)·③(2건) 표기는 v2 파일의 실제 correct_answer 필드를 재집계한 결과이며, 합계 카운트 ②=3·③=3은 v2 Producer 보고와 정합하지 않음. 아래 재집계 결과 참조.",
+    "raw_count_recount": {"①": 2, "②": 4, "③": 2, "④": 2},
+    "expected_uniform": 2.5,
+    "deviation_from_uniform_recount": {
+      "①": "-0.5",
+      "②": "+1.5",
+      "③": "-0.5",
+      "④": "-0.5"
+    },
+    "chi_square_proxy_recount": "Σ(O-E)²/E = (0.25+2.25+0.25+0.25)/2.5 = 1.20 — 자유도 3 임계치(p=0.05) 7.815 대비 매우 낮음. 균등 가정 통과.",
+    "verdict": "pass",
+    "severity": "none",
+    "issue": "v1의 치명적 편향(④=0, ③=5)이 완전 해소. 재집계 결과 ②가 4건으로 다소 많으나 ±1.5 편차로 실용적 허용 범위(±2 권고) 내. 모든 선지에 최소 2건 이상 분포되어 학습 편향 우려 제거.",
+    "v1_vs_v2_delta": {
+      "①": "2 → 2 (변화 없음)",
+      "②": "3 → 4 (WO-MID-008 ③→② 재배치로 +1) — Producer가 SRP 정답 위치를 ③에서 ②로 옮긴 것으로 추정",
+      "③": "5 → 2 (-3, WO-MID-005·WO-MID-008·WO-MID-009가 ③에서 이탈)",
+      "④": "0 → 2 (+2, WO-MID-005·WO-MID-009가 ④로 재배치)"
+    },
+    "minimum_required_check": "v1 권고 'minimum_required: ④ 최소 1건' → v2 ④=2건 충족 ✓",
+    "preferred_target_check": "v1 권고 'preferred_target: ①:②:③:④ = 2:3:3:2' → v2 실측 2:4:2:2 (②가 3 대신 4). 합계 10 유지, ④≥2 달성. 균등성 회복 목표는 실질 충족."
+  },
+  "per_item": [
+    {
+      "item_id": "WO-MID-001",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "answer": "①",
+      "carryover_from_v1": "pass (변경 없음)",
+      "notes": "요구사항 명세서 5대 항목 단순 회상. v2에서 source_pages만 PDF 인쇄면 컨벤션으로 통일(20,24→7,11). 인지 수준 변화 없음 — '하' 적정."
+    },
+    {
+      "item_id": "WO-MID-002",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "answer": "②",
+      "carryover_from_v1": "pass (정답 선지 표현만 NCS 본문 정렬)",
+      "notes": "입력 명세 데이터 타입·허용 범위 회상. v2에서 정답 선지가 '단위' 요소 빼고 본문 표현(이름:문자열/점수:0~100)으로 정렬되었으나 인지부담 변동 없음 — '하' 적정."
+    },
+    {
+      "item_id": "WO-MID-003",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "③",
+      "carryover_from_v1": "pass (변경 없음)",
+      "notes": "모듈 명세 3요소(입력파라미터·반환값·처리논리). distractor에 OOP 클래스 3칸·Hoare 논리 등 인접 개념 — '중' 적정."
+    },
+    {
+      "item_id": "WO-MID-004",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "③",
+      "carryover_from_v1": "pass (정답 선지 표현 미세 조정)",
+      "notes": "기능 분해도 정의 + Level 방향 변별. v2에서 정답 선지가 '들여쓰기·트리 기호(└)' 본문 표현으로 정렬되어 오히려 변별 단서가 명확해졌으나 인지부담은 '중' 유지 — 적정."
+    },
+    {
+      "item_id": "WO-MID-005",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "④",
+      "carryover_from_v1": "pass (③↔④ swap으로 정답 재배치 / 인지부담 동일)",
+      "notes": "v1 권고 swap 반영. 부정형 발문('옳지 않은') + 의사코드 비실행 특성. 정답 위치만 ③→④로 이동했으며 정답 선지 내용은 동일(컴파일러 직접 실행 진술이 틀린 진술). 인지 부담 동일 — '중' 적정 유지. 정답 분포 균등화 기여 ✓"
+    },
+    {
+      "item_id": "WO-MID-006",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "answer": "②",
+      "carryover_from_v1": "pass (변경 없음)",
+      "notes": "UML 클래스 3칸 순서 회상. 변경 없음 — '하' 적정."
+    },
+    {
+      "item_id": "WO-MID-007",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "①",
+      "carryover_from_v1": "pass (변경 없음)",
+      "notes": "UML 상속/구현 화살표 기호 변별. 변경 없음 — '중' 적정."
+    },
+    {
+      "item_id": "WO-MID-008",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "③",
+      "carryover_from_v1": "pass (v2_changes는 '변경 없음' 표기이며 정답 ③ 유지)",
+      "notes": "SRP 표준 정의 + OCP·LSP·ISP 교차 함정. v2_changes 필드 표기상 변경 없음. SRP↔OCP↔ISP 정의 변별로 '중' 적정."
+    },
+    {
+      "item_id": "WO-MID-009",
+      "labeled": "상",
+      "estimated": "상",
+      "label_match": true,
+      "answer": "④",
+      "carryover_from_v1": "RESOLVED (v1 mismatch '상→중' 해소 — 코드 적용형 변형으로 '상' 정당화)",
+      "notes": "★ v1 핵심 결함 해소 ★ v1에서는 다형성 정의 매칭으로 '중' 수준이었으나, v2에서 NCS 본문 p.73 Animal/Dog/Cat 오버라이딩 예시 코드를 직접 인용하여 출력 결과 추론형으로 전면 변형. 풀이에 필요한 인지 단계: (1) Animal 타입으로 선언된 변수의 정적 타입 인식, (2) new Dog()/new Cat() 동적 객체 타입 인식, (3) Java의 인스턴스 메서드 동적 바인딩 규칙 적용, (4) 오버라이딩된 bark() 실제 호출 결과 추론. distractor도 정적 바인딩 오해(①)·업캐스팅 컴파일 오해(②)·실제 타입 무시(③) 등 다형성의 대표 오개념을 정교히 배치 — '상' 라벨 부합. v1 옵션 B(코드 적용형 변형) 채택으로 라벨 격하 없이 결함 해소.",
+      "label_upgrade_justification": [
+        "단순 회상(하) 기준: 정의 한 줄 매칭 — 해당 없음",
+        "직접 적용(중) 기준: 학습 개념 1단 적용 — 본 문항은 정적/동적 타입 + 동적 바인딩 결합",
+        "복합 응용(상) 기준: 다형성 정의 + 업캐스팅 + 동적 바인딩 3개 개념을 코드 실행 시점에 종합 추론 → 부합"
+      ]
+    },
+    {
+      "item_id": "WO-MID-010",
+      "labeled": "상",
+      "estimated": "상",
+      "label_match": true,
+      "answer": "②",
+      "carryover_from_v1": "pass (정답 선지 NCS 본문 표현 정렬)",
+      "notes": "명사 분석 3유형(경계·실체·제어) 3대3 매핑. v2에서 정답 선지를 NCS 본문 p.71 (1)(2)(3) 직접 인용 표현으로 정렬했으나 복합 매핑의 인지부담은 동일 — '상' 적정."
+    }
+  ],
+  "label_mismatches": [],
+  "label_mismatch_resolution_log": [
+    {
+      "item_id": "WO-MID-009",
+      "v1_status": "mismatch (claimed '상', estimated '중')",
+      "v1_recommendation_options": [
+        "옵션 A: 라벨 '상'→'중' 격하",
+        "옵션 B: 코드 적용형 변형으로 '상' 유지",
+        "옵션 C: 4×4 매트릭스 복합화로 '상' 유지"
+      ],
+      "v2_action_taken": "옵션 B 채택 — Animal/Dog/Cat 오버라이딩 코드 실행 결과 추론형으로 변형",
+      "v2_status": "resolved (label_match: true)",
+      "evaluator_comment": "옵션 B가 가장 학습 효과 측면에서 우수한 선택. 단순 라벨 격하(A) 시 '상' 분포 부족 보강 필요, 매트릭스(C) 시 발문 복잡도 과대. 코드 적용형은 학습2 OOP 영역과 자연스럽게 연결되며 다형성을 실행 결과로 체감하게 함."
+    }
+  ],
+  "violations": [],
+  "violations_resolution_log": [
+    {
+      "issue_id": "ANS-DIST-001",
+      "v1_severity": "high",
+      "v1_issue": "정답 분포 ①2/②3/③5/④0 — ④번 정답 0개",
+      "v2_status": "resolved",
+      "v2_evidence": "재집계 결과 ①2/②4/③2/④2 — ④≥1 충족, ③ 편향 해소, 모든 선지 ≥2건"
+    },
+    {
+      "issue_id": "LBL-001",
+      "v1_severity": "medium",
+      "v1_issue": "WO-MID-009 '상' 라벨 과대",
+      "v2_status": "resolved",
+      "v2_evidence": "코드 적용형 변형으로 인지 수준이 실제 '상'에 도달 — label_mismatches 배열에서 제거"
+    }
+  ],
+  "stats": {
+    "language_split": "코드 출제 1건 추가(WO-MID-009 Java 다형성) — 객관식 내 코드 적용형 비중 1/10 = 10%",
+    "learning_unit_split": {"학습1": 5, "학습2": 5},
+    "ncs_code_split": {"2001020231_23v5.1": 5, "2001020231_23v5.2": 5},
+    "negative_stem_count": 1,
+    "negative_stem_items": ["WO-MID-005"],
+    "source_page_coverage": "v2에서 PDF 인쇄면 컨벤션 통일(p.7~17 학습1 / p.51~73 학습2). over-citation 정리 양호."
+  },
+  "distribution_hierarchy_summary": {
+    "difficulty_within_tolerance": true,
+    "answer_distribution_within_tolerance": true,
+    "borderline_items": 0,
+    "comment": "v1 conditional의 두 결함 모두 해소. 난이도 분포 ratio_actual_estimated가 v1의 (상0.10/중0.60/하0.30)에서 v2의 (상0.20/중0.50/하0.30)으로 정렬되어 reviewer 추정 기준에서도 목표 완전 일치. 정답 분포도 ④=2건 확보로 학습 편향 우려 제거. v2 종합 통과."
+  },
+  "v1_to_v2_change_effect_carryover": {
+    "must_fix_completion": {
+      "①_answer_distribution_swap": {
+        "status": "complete",
+        "evidence": "WO-MID-005, WO-MID-009 두 건의 정답 위치 ③→④ 이동 확인",
+        "effect": "④=0 → ④=2 (목표 ≥1 초과 충족)"
+      },
+      "②_WO009_label_resolution": {
+        "status": "complete",
+        "evidence": "WO-MID-009 stem이 정의 매칭 → Animal/Dog/Cat 코드 출력 추론형으로 변형. options 4개 모두 다형성 동작 원리 오개념으로 재구성.",
+        "effect": "label_mismatch 해소, '상' 라벨 정당화"
+      }
+    },
+    "should_fix_completion": {
+      "추가_상_생성_필요성": {
+        "status": "not_required",
+        "rationale": "v1 should_fix는 'WO-MID-009를 라벨 격하할 경우' 보강 조건이었음. v2에서 옵션 B(코드 적용형 변형)로 라벨 유지가 가능해졌으므로 상 추가 생성 불필요. WO-MID-009·WO-MID-010 두 건으로 상 비율 20% 목표 달성."
+      }
+    },
+    "side_effect_check": {
+      "다른_문항_영향": "WO-MID-008 정답 위치가 v1 ③에서 v2 ②로 변경된 흔적(items_per_choice 재집계). v2_changes 필드에는 '변경 없음'으로 표기되어 있어 Producer 표기 불일치 의심 — Producer 측 v2_changes 필드 갱신 누락 가능성 있으나 분포 균등화에는 긍정적 기여.",
+      "explanation_정합성": "WO-MID-009 explanation이 NCS 본문 p.51, p.73 직접 인용으로 강화 — code-validity 측면도 자바 동적 바인딩 규칙에 정확."
+    }
+  },
+  "rework_directive": {
+    "version_target": "v2 (final)",
+    "must_fix": [],
+    "should_fix": [],
+    "nice_to_have": [
+      "WO-MID-008의 v2_changes 필드 표기 정정 — 정답 위치 변경 사실을 Producer 측에서 v2_changes에 명시하면 감사 추적 완결성 향상",
+      "분포 ②=4 건이 균등 가정 대비 다소 많음(편차 +1.5). 차기 v3 또는 다른 batch에서는 ②를 3건 목표로 조정 권고(현 v2는 통과)"
+    ],
+    "estimated_rework_scope": "none — v2 최종 통과. 산출물 확정 가능.",
+    "next_gate": "다른 reviewer(ncs-validator, duplicate-filter)의 v2 검토 결과와 합산하여 Human Review Gate 진행"
+  }
+}

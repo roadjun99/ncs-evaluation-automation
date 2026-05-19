@@ -1,0 +1,12 @@
+{
+  "reviewer": "duplicate-filter",
+  "target": "01_producer_portfolio_L3_v1.json",
+  "verdict": "pass",
+  "method": "char-bigram cosine fallback",
+  "threshold": 0.85,
+  "internal_max_sim": 0.1819,
+  "internal_max_pair": ["PF-L3-002","PF-L3-003"],
+  "internal_pairs_over_threshold": [],
+  "summary": "6개 루브릭 영역 내부 중복 없음. 최고 유사쌍은 설계 통합성과 기능 구현 완성도로, 최종 산출물 맥락을 공유하지만 평가 증거와 채점 초점이 다르다.",
+  "weight_check": "0.18+0.17+0.17+0.16+0.16+0.16 = 1.00"
+}

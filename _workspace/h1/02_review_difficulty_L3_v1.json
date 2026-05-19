@@ -1,0 +1,27 @@
+{
+  "reviewer": "difficulty-validator",
+  "target": "01_producer_checklist_L3_v1.json",
+  "verdict": "pass",
+  "distribution": {
+    "상": 2,
+    "중": 5,
+    "하": 3,
+    "ratio_actual": {"상":0.20,"중":0.50,"하":0.30},
+    "ratio_target": {"상":0.20,"중":0.50,"하":0.30},
+    "ratio_check": "2:5:3 정확 일치"
+  },
+  "category_distribution": {"설계서_기획_도출":5,"오류_식별_수정":5},
+  "per_item": [
+    {"item_id":"CL-L3-001","labeled":"중","estimated":"중","label_match":true,"criteria_hierarchy_ok":true,"notes":"기능 설계서 6항목 추출과 분석표 작성은 절차적 적용 과제. 상/중/하 위계가 추출 항목 수와 조건 누락 정도로 명확"},
+    {"item_id":"CL-L3-002","labeled":"하","estimated":"하","label_match":true,"criteria_hierarchy_ok":true,"notes":"화면 설계서 유형 구분은 개념 판정 중심의 기초 과제"},
+    {"item_id":"CL-L3-003","labeled":"중","estimated":"중","label_match":true,"criteria_hierarchy_ok":true,"notes":"인터페이스 처리량·데이터·매핑 규칙 점검은 다항목 분석이나 절차가 명확하여 중 적정"},
+    {"item_id":"CL-L3-004","labeled":"중","estimated":"중","label_match":true,"criteria_hierarchy_ok":true,"notes":"컴포넌트 3관점 분석과 의존성 판단은 중간 수준의 설계 분석 과제"},
+    {"item_id":"CL-L3-005","labeled":"상","estimated":"상","label_match":true,"criteria_hierarchy_ok":true,"notes":"플로차트·정책·권한·UI·유효성 조건을 종합해 함수 단위 요구사항으로 변환해야 하므로 상 적정"},
+    {"item_id":"CL-L3-006","labeled":"중","estimated":"중","label_match":true,"criteria_hierarchy_ok":true,"notes":"HTML/CSS/JavaScript 역할 분리와 설계서 대조는 구현 점검형 중 수준"},
+    {"item_id":"CL-L3-007","labeled":"중","estimated":"중","label_match":true,"criteria_hierarchy_ok":true,"notes":"변수 범위와 함수 return 오류 수정은 기본 개념 적용을 넘어 코드 수정이 포함되어 중 적정"},
+    {"item_id":"CL-L3-008","labeled":"하","estimated":"하","label_match":true,"criteria_hierarchy_ok":true,"notes":"개발자 도구 중단점과 단계별 실행은 도구 사용 기초 과제. 상 기준에서 기록·비교가 추가되어 위계 명확"},
+    {"item_id":"CL-L3-009","labeled":"상","estimated":"상","label_match":true,"criteria_hierarchy_ok":true,"notes":"콘솔 테스트, 유효성 검사, 권한 분기, 정책 예외를 통합해 오류를 수정·재검증하므로 상 적정"},
+    {"item_id":"CL-L3-010","labeled":"하","estimated":"하","label_match":true,"criteria_hierarchy_ok":true,"notes":"외부 .js 연결 오류 확인은 기초 연결 구조 점검 과제. 항목 수에 따라 상/중/하 구분 가능"}
+  ],
+  "criteria_hierarchy_summary": {"all_items_no_inversion":true,"all_items_5sec_judgable":true}
+}

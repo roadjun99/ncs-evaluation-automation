@@ -1,0 +1,79 @@
+{
+  "reviewer": "duplicate-filter",
+  "target": "01_producer_checklist_L2_v1.json",
+  "verdict": "pass",
+  "method": "tfidf-cosine (word>=2 + char-bigram, joint IDF over L1v2+L2v1)",
+  "threshold": 0.85,
+  "max_similarity": 0.1468,
+  "avg_pairwise_similarity": 0.0727,
+  "pairs_over_threshold": [],
+  "top_5_pairs": [
+    {
+      "a": "CL-L2-004",
+      "b": "CL-L2-005",
+      "similarity": 0.1468
+    },
+    {
+      "a": "CL-L2-001",
+      "b": "CL-L2-002",
+      "similarity": 0.1457
+    },
+    {
+      "a": "CL-L2-002",
+      "b": "CL-L2-005",
+      "similarity": 0.1279
+    },
+    {
+      "a": "CL-L2-005",
+      "b": "CL-L2-007",
+      "similarity": 0.125
+    },
+    {
+      "a": "CL-L2-005",
+      "b": "CL-L2-010",
+      "similarity": 0.1211
+    }
+  ],
+  "element_distribution": {
+    "unspecified": 10
+  },
+  "category_distribution": {
+    "설계서_기획_도출": 5,
+    "오류_식별_수정": 5
+  },
+  "total_items": 10,
+  "cross_check": {
+    "target_other": "01_producer_checklist_L1_v2.json",
+    "pair_count": 100,
+    "cross_max_similarity": 0.1783,
+    "cross_avg_similarity": 0.047,
+    "cross_top_5_pairs": [
+      {
+        "a": "CL-L1-008",
+        "b": "CL-L2-008",
+        "similarity": 0.1783
+      },
+      {
+        "a": "CL-L1-010",
+        "b": "CL-L2-009",
+        "similarity": 0.1536
+      },
+      {
+        "a": "CL-L1-009",
+        "b": "CL-L2-007",
+        "similarity": 0.1304
+      },
+      {
+        "a": "CL-L1-007",
+        "b": "CL-L2-007",
+        "similarity": 0.1228
+      },
+      {
+        "a": "CL-L1-009",
+        "b": "CL-L2-010",
+        "similarity": 0.098
+      }
+    ],
+    "pairs_over_threshold": []
+  }
+}

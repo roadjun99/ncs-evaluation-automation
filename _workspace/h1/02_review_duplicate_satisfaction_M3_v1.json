@@ -1,0 +1,21 @@
+{
+  "reviewer": "duplicate-filter",
+  "target": "01_producer_satisfaction_M3_v1.json",
+  "cross_check_against": ["01_producer_satisfaction_M1_v1.json","01_producer_satisfaction_M2_v1.json"],
+  "verdict": "pass",
+  "method": "char-bigram cosine fallback",
+  "threshold": 0.85,
+  "internal_max_sim": 0.3405,
+  "internal_max_pair": ["SS-029","SS-030"],
+  "internal_pairs_over_threshold": [],
+  "cross_max_sim_M2": 0.8518,
+  "cross_max_pair_M2": ["SS-042","SS-028"],
+  "cross_max_sim_M1": 0.8518,
+  "cross_max_pair_M1": ["SS-042","SS-014"],
+  "cross_pairs_over_threshold": [
+    {"item_m3":"SS-042","item_prior":"SS-028","prior_cycle":"M2","similarity":0.8518,"intended_paraphrase":true,"note":"개방형 개선점 문항은 종단 비교를 위해 문장 구조를 유지하고, M3에서 '최종 포트폴리오 준비 과정' 토큰을 추가한 의도된 paraphrase"},
+    {"item_m3":"SS-042","item_prior":"SS-014","prior_cycle":"M1","similarity":0.8518,"intended_paraphrase":true,"note":"개방형 개선점 문항의 표준 안내문이 동일하여 폴백 유사도가 높음. 의미상 학습3·최종 포트폴리오 시점으로 구분됨"}
+  ],
+  "unintended_duplicates": [],
+  "summary": "M3 내부 91쌍 중 0.85 이상 중복 없음. M1/M2 교차에서 SS-042 개선점 개방형이 0.8518로 임계 직상이나, 이는 종단 비교 목적의 의도된 paraphrase이며 자유서술 안내문 공통 표현 때문에 char-bigram 폴백이 과대평가한 사례다. Producer 재생성 요청 없음."
+}

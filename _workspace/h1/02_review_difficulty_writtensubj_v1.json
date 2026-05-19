@@ -1,0 +1,130 @@
+{
+  "reviewer": "difficulty-validator",
+  "target": "01_producer_writtensubj_v1.json",
+  "batch_id": "written_subjective_mid",
+  "sample_size": 10,
+  "verdict": "pass",
+  "distribution": {
+    "상": 3,
+    "중": 5,
+    "하": 2,
+    "ratio_actual": {"상": 0.30, "중": 0.50, "하": 0.20},
+    "ratio_target": {"상": 0.20, "중": 0.50, "하": 0.30},
+    "deviation_pp": {"상": "+10pp", "중": "0pp", "하": "-10pp"},
+    "ratio_check": "2:5:3 ±10%p 경계선 충족 (상 +10pp, 하 -10pp, 모두 허용 한도 내)"
+  },
+  "per_item": [
+    {
+      "item_id": "WS-MID-001",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "blank_count": 1,
+      "notes": "단일 빈칸 + 기초 산술합산. 함수 시그니처에 매개변수 명시되어 단순 회상 수준. '하' 적정"
+    },
+    {
+      "item_id": "WS-MID-002",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "blank_count": 2,
+      "notes": "if-else if 경계 패턴 인식 + 학점체계 도메인 추론. 2빈칸이나 인접 분기 모방으로 풀이 가능. '중' 적정"
+    },
+    {
+      "item_id": "WS-MID-003",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "blank_count": 1,
+      "notes": "do-while 종료조건 단일 빈칸, 안내문에서 조건이 명시되어 기초 비교식 작성 수준. '하' 적정"
+    },
+    {
+      "item_id": "WS-MID-004",
+      "labeled": "상",
+      "estimated": "상",
+      "label_match": true,
+      "blank_count": 2,
+      "notes": "포인터 vs 역참조 구분(scanf에는 주소, 비교에는 *p) — 학습자 빈출 오개념 + 다중 빈칸. '상' 명확"
+    },
+    {
+      "item_id": "WS-MID-005",
+      "labeled": "상",
+      "estimated": "중",
+      "label_match": false,
+      "blank_count": 2,
+      "notes": "매크로 곱셈식 + switch case 라벨. (2)는 단순 번호 매칭(하 수준), (1)은 두 항목 합산 산식(중 수준). 다중 빈칸이지만 흐름 추론보다 패턴 모방에 가까워 '중'이 더 적정. 단, 학습 시점 직접 다루지 않은 #define 상수 활용을 가중치로 보면 '상' 경계 수용 가능 — 경계선 케이스"
+    },
+    {
+      "item_id": "WS-MID-006",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "blank_count": 2,
+      "notes": "this.name 멤버 참조 + new 생성자 호출. 학습2 표준 예시 재현 수준이나 의미 추론 필요. '중' 적정"
+    },
+    {
+      "item_id": "WS-MID-007",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "blank_count": 2,
+      "notes": "private 접근지정자 + 복합대입 연산자. 캡슐화 원칙 인지 요구로 의미 추론. '중' 적정"
+    },
+    {
+      "item_id": "WS-MID-008",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "blank_count": 2,
+      "notes": "extends + @Override. 두 키워드/어노테이션 모두 학습2 표준 예시. 다중 빈칸이나 직접 적용 수준. '중' 적정"
+    },
+    {
+      "item_id": "WS-MID-009",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "blank_count": 2,
+      "notes": "implements 키워드 + 업캐스팅 인스턴스 생성. extends와 혼동 가능성으로 의미 추론 필요. '중' 적정"
+    },
+    {
+      "item_id": "WS-MID-010",
+      "labeled": "상",
+      "estimated": "상",
+      "label_match": true,
+      "blank_count": 3,
+      "notes": "try-catch + @Test 어노테이션. 3개 빈칸 + 예외 처리 + JUnit 두 영역 결합. '상' 명확"
+    }
+  ],
+  "label_mismatches": [
+    {
+      "item_id": "WS-MID-005",
+      "claimed": "상",
+      "actual_estimate": "중",
+      "reason": "빈칸 (2)는 단순 case 라벨 매칭(번호=영화 인덱스)으로 '하' 수준이며, (1)도 두 항목 산술합 형태. 다중 빈칸 가산점으로 '중'이 적정. 다만 #define 상수 결합과 두 함수 동시 완성 요구를 고려하면 '상' 경계선 수용 가능 — borderline"
+    }
+  ],
+  "stats": {
+    "blank_count_avg": 1.9,
+    "blank_count_by_difficulty": {
+      "하": 1.0,
+      "중": 2.0,
+      "상": 2.33
+    },
+    "blank_difficulty_correlation": "양의 상관(하1개 → 중2개 → 상2~3개)으로 빈칸 수 위계 정합",
+    "language_split": {"C": 5, "Java": 5},
+    "learning_unit_split": {"학습1": 5, "학습2": 5}
+  },
+  "violations": [
+    {
+      "item_id": "WS-MID-005",
+      "issue": "라벨 '상' 주장이나 빈칸 (2)가 단순 번호 매칭(하 수준)으로 평균 인지부담은 '중'에 근접",
+      "severity": "low",
+      "suggestion": "(2)를 매크로 정의(#define 추가)나 enum 정의로 교체해 추론 부담을 높이거나, 라벨을 '중'으로 재조정. 후자 선택 시 분포가 상2/중6/하2가 되어 중 비율 +10pp 초과 → 전자(난이도 보강) 권장"
+    }
+  ],
+  "distribution_hierarchy_summary": {
+    "within_tolerance": true,
+    "borderline_items": 1,
+    "comment": "10문항 분포는 ±10%p 경계선이지만 허용 범위 내. WS-MID-005 1건만 라벨 경계선 케이스 — 보강 권장하되 전체 통과 가능"
+  }
+}

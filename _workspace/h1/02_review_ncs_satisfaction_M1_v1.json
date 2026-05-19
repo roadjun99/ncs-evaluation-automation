@@ -1,0 +1,54 @@
+{
+  "reviewer": "ncs-validator",
+  "target": "01_producer_satisfaction_M1_v1.json",
+  "reviewed_at": "2026-05-18",
+  "ncs_module": "LM2001020231_23v5",
+  "scope": "학습1 (구조적 프로그래밍 · 요구사항/설계서 작성) · NCS pages 14, 16, 47~50 (1-1 설계 · 1-2 활용)",
+  "verdict": "pass",
+  "summary": "전 14문항이 LM2001020231_23v5 학습1(구조적 프로그래밍 · 요구사항/설계서 작성) 훈련환경에서 학습자가 관찰·경험 가능한 요소만 측정. 외부 산업표준·강사 인격평가 등 부적합 요소 없음. 모든 문항이 '학습1' 시점으로 명시 한정되어 학습2/3 활동 가정 없음. domain 라벨 12/14 정확 일치, 개방형 2문항 시점 적합. Cross-harness 재사용 6문항 모두 SAT 원문의 잠재변수를 보존하며 학습1 한정 표현으로 다듬어짐. minor 사항 1건(SS-013 domain 경계 약함)만 관찰되어 verdict=pass로 처리하되 비고로 기록.",
+  "per_item": [
+    {"item_id": "SS-001", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "학습1 프로젝트 기반 수업 = NCS pages 47~50 영화관 키오스크 예매 프로그램 수행 과업과 부합. H2 SAT-2.1 재사용·학습1 시점화 정확."},
+    {"item_id": "SS-002", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "라이브 코딩은 1-2 구조적 프로그래밍 언어 활용(C언어) 시연 맥락에 부합. H2 SAT-2.2 의미 보존."},
+    {"item_id": "SS-003", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "강의/실습 비율은 학습자 관찰 가능 변수. reverse_coded 명시 정확. 신규 역문항으로 직선응답 방지 적절."},
+    {"item_id": "SS-004", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "학습1=구조적 프로그래밍 명시. H2 SAT-3.1 의미 동일."},
+    {"item_id": "SS-005", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "요구사항·설계서 작성 과제는 NCS pages 47~50(요구사항 명세서·입력 명세·출력 명세·제약조건·시스템 구조 설계·모듈 세부 명세) 실제 수행 과업과 1:1 부합. 학습1 핵심 산출물 측정."},
+    {"item_id": "SS-006", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "진도 속도 = 학습자 관찰 가능. reverse_coded 정확."},
+    {"item_id": "SS-007", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "교강사 소통은 시점 무관 측정 가능. H2 SAT-4.1 의미 보존."},
+    {"item_id": "SS-008", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "동료 코드 리뷰·페어 프로그래밍은 1-2 구조적 프로그래밍 언어 활용 단계에서 발생 가능한 협업 활동으로 학습1 시점에서도 측정 가능. H2 SAT-4.2 의미 보존."},
+    {"item_id": "SS-009", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "답변 지연 = 학습자 관찰 가능. reverse_coded 정확. 응답성(responsiveness) 측면 추가 측정 합리적."},
+    {"item_id": "SS-010", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "학습1 체크리스트 평가는 1개월차 말 학습1 종료 직후 실제 시행되는 산출물. 다음 학습2 반영 가능성은 H2 SAT-5.1의 '다음 달 학습 반영'과 동일 잠재변수(피드백 actionability) 측정. 의미 보존."},
+    {"item_id": "SS-011", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "요구사항·설계서 과제 피드백 즉시성. NCS 학습1 과업과 부합. 신규 적절."},
+    {"item_id": "SS-012", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "피드백 구체성 부족 측면. reverse_coded 정확."},
+    {"item_id": "SS-013", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "minor: domain=수업진행방식이나 '활동·콘텐츠'는 학습자료 측면도 일부 포함. 다만 개방형이므로 도메인 평균 집계 제외(.md C 절 명시) → 분석상 영향 없음. 학습1 종료 시점 회고 가능."},
+    {"item_id": "SS-014", "context_ok": true, "timing_ok": true, "domain_match": true, "notes": "개방형 개선점 질문. 학습1 종료 직후 답변 적합."}
+  ],
+  "violations": [],
+  "minor_observations": [
+    {
+      "item_id": "SS-013",
+      "field": "domain",
+      "issue": "domain=수업진행방식으로 라벨되어 있으나 '활동·콘텐츠'는 학습자료 영역까지 포함하여 도메인 경계가 약함.",
+      "suggestion": "개방형이므로 도메인 평균에 합산하지 않는 처리 규칙(.md C절)이 명시되어 있어 통계상 영향은 없음. 향후 보고서에서는 '수업진행방식 + 학습자료' 종합 회고로 명시 권장."
+    }
+  ],
+  "cross_harness_check": {
+    "reused_items": 6,
+    "preserved_count": 6,
+    "drift_items": [],
+    "mapping": [
+      {"h1": "SS-001", "h2": "SAT-2.1", "latent_construct": "수업방식-프로젝트기반효용", "preserved": true},
+      {"h1": "SS-002", "h2": "SAT-2.2", "latent_construct": "수업방식-라이브코딩효용", "preserved": true},
+      {"h1": "SS-004", "h2": "SAT-3.1", "latent_construct": "난이도-사전지식적합도(학습1)", "preserved": true},
+      {"h1": "SS-007", "h2": "SAT-4.1", "latent_construct": "소통-교강사질문피드백", "preserved": true},
+      {"h1": "SS-008", "h2": "SAT-4.2", "latent_construct": "소통-동료협업기회", "preserved": true},
+      {"h1": "SS-010", "h2": "SAT-5.1", "latent_construct": "피드백-구체성/이월가능성", "preserved": true}
+    ],
+    "notes": "6/6 모두 잠재변수 보존. 차이점은 시점 한정어 '학습1' 추가뿐(단, SS-010은 'M개월 말 → 학습1·학습2'로 구체화). 종단(M1→M2→M3) 동일 잠재변수 비교 가능."
+  },
+  "ncs_context_evidence": {
+    "page_14": "학습모듈 내용체계: 학습1=1-1 구조적 프로그래밍 설계 + 1-2 구조적 프로그래밍 언어 활용 → NCS 코드 2001020231_23v5.1",
+    "page_16": "학습 목표 = 응용소프트웨어 개발을 위하여 프로그램 설계서를 확인할 수 있다",
+    "pages_47_50": "수행 과업 = 요구사항 확인 → 요구사항 명세서(주요기능·입력·출력·제약조건) → 시스템 구조 설계(프로그램 구조도) → 모듈 세부 명세서(의사코드 포함) 작성. SS-005·SS-011이 이 과업을 직접 지칭하여 적합."
+  },
+  "next_action": "duplicate-filter로 인계 가능. v1 그대로 Human Review Gate 진행 권장."
+}

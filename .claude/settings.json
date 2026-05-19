@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_comment_project": "NCS 학습모듈 LM2001020231_23v5 평가체계 자동화 프로젝트. 모든 에이전트·스킬은 .claude/agents, .claude/skills 참조. 운영 정책은 CLAUDE.md.",
+  "model": "claude-opus-4-7",
+  "_comment_model": "CLAUDE.md 공통 원칙 — 모든 Agent 호출 시 opus 사용",
+  "outputStyle": "default",
+  "_comment_output": "산출 형식 자유 — Markdown + HTML 대시보드 권장. 발표 7분 제한.",
+  "_comment_env": "한글 산출물 인코딩 안정성",
+  "env": {
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "_comment_deny": "설문 원본 XLSX는 survey-designer가 기준 원본으로 삼는다. 직접 수정 금지(재해석 금지 원칙).",
+  "permissions": {
+    "allow": [
+      "Read(./**)",
+      "Write(./_workspace/**)",
+      "Write(./output/**)",
+      "Write(./.claude/**)",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)"
+    ],
+    "deny": [
+      "Write(./훈련만족도조사.xlsx)",
+      "Write(./훈련성취도평가.xlsx)"
+    ]
+  },
+  "_comment_gates": "Human Review Gate는 pipeline-orchestrator 스킬이 AskUserQuestion으로 발동. settings.json에 hook으로 강제하지 않음(설계 유연성 유지)."
+}

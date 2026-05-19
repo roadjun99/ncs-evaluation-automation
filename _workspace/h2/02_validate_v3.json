@@ -1,0 +1,74 @@
+{
+  "likert_missing": {
+    "sat": 0,
+    "ach": 0,
+    "pass": true
+  },
+  "distribution": {
+    "sat_5point_share": 0.257,
+    "sat_distribution": {
+      "1": 90,
+      "2": 169,
+      "3": 284,
+      "4": 420,
+      "5": 333
+    },
+    "ach_3point_share": 0.296,
+    "ach_distribution": {
+      "1": 97,
+      "2": 213,
+      "3": 298,
+      "4": 276,
+      "5": 124
+    },
+    "pass_sat_5": true,
+    "pass_ach_3": true
+  },
+  "longitudinal_trend": {
+    "sat_by_month": {
+      "M1": 3.458,
+      "M2": 3.6,
+      "M3": 3.648
+    },
+    "ach_by_month": {
+      "M1": 2.369,
+      "M2": 3.202,
+      "M3": 3.777
+    },
+    "pass_sat_increasing": true,
+    "pass_ach_increasing": true
+  },
+  "cronbach_alpha": {
+    "satisfaction_per_category": {
+      "1": 0.888,
+      "2": 0.876,
+      "3": 0.894,
+      "4": 0.872,
+      "5": 0.9,
+      "6": 0.898
+    },
+    "achievement_per_category": {
+      "L1": 0.849,
+      "L2": 0.881,
+      "L3": 0.883,
+      "INT": 0.793,
+      "EV": 0.818
+    },
+    "pass": true
+  },
+  "sat_ach_correlation_r": {
+    "value": 0.374,
+    "pass_in_range_0.20_0.55": true
+  },
+  "demographic_within_subject_consistency": {
+    "sat_inconsistent_ids": [],
+    "ach_inconsistent_ids": [],
+    "pass": true
+  },
+  "straight_line_rate": {
+    "sat": 0.0,
+    "ach": 0.0,
+    "pass": true
+  },
+  "overall_pass": true
+}

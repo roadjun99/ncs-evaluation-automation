@@ -1,0 +1,45 @@
+{
+  "reviewer": "duplicate-filter",
+  "target": "01_producer_satisfaction_M1_v1.json",
+  "verdict": "pass",
+  "method": "tfidf-cosine",
+  "method_detail": "word + char-bigram TF-IDF (sublinear tf, smoothed idf, L2-normalized), cosine similarity. sentence-transformers 미설치 환경 폴백 — severity 한 단계 보수적으로 해석.",
+  "threshold": 0.85,
+  "reverse_threshold": 0.80,
+  "n_items": 14,
+  "n_pairs": 91,
+  "max_similarity": 0.3218,
+  "avg_pairwise_similarity": 0.0570,
+  "pairs_over_threshold": [],
+  "top5_pairs": [
+    {"item_a": "SS-013", "item_b": "SS-014", "domain_a": "수업진행방식", "domain_b": "피드백품질", "similarity": 0.3218, "note": "둘 다 개방형 자유서술 안내문 공통 표현('자유서술, 200자 이내')으로 표면 토큰 일치, 의미는 '도움된 활동' vs '개선점'으로 명확히 다름"},
+    {"item_a": "SS-001", "item_b": "SS-004", "domain_a": "수업진행방식", "domain_b": "수업난이도", "similarity": 0.2682, "note": "'학습1(구조적 프로그래밍...)' 시점 수식어 공유, 측정 구인은 상이"},
+    {"item_a": "SS-001", "item_b": "SS-005", "domain_a": "수업진행방식", "domain_b": "수업난이도", "similarity": 0.2275, "note": "수식어 공유, 구인 상이"},
+    {"item_a": "SS-001", "item_b": "SS-011", "domain_a": "수업진행방식", "domain_b": "피드백품질", "similarity": 0.2099, "note": "'학습1' 수식어 공유, 구인 상이"},
+    {"item_a": "SS-005", "item_b": "SS-011", "domain_a": "수업난이도", "domain_b": "피드백품질", "similarity": 0.2070, "note": "'요구사항·설계서' 과제 명사 공유, 측정 대상 다름(과제 적정성 vs 피드백 즉시성)"}
+  ],
+  "domain_internal_diversity": {
+    "수업진행방식": {"n_items": 4, "n_pairs": 6, "min": 0.0100, "max": 0.1632, "avg": 0.0583, "items": ["SS-001", "SS-002", "SS-003", "SS-013"]},
+    "수업난이도": {"n_items": 3, "n_pairs": 3, "min": 0.0101, "max": 0.1254, "avg": 0.0576, "items": ["SS-004", "SS-005", "SS-006"]},
+    "학습자소통": {"n_items": 3, "n_pairs": 3, "min": 0.1139, "max": 0.1578, "avg": 0.1350, "items": ["SS-007", "SS-008", "SS-009"]},
+    "피드백품질": {"n_items": 4, "n_pairs": 6, "min": 0.0078, "max": 0.1592, "avg": 0.0631, "items": ["SS-010", "SS-011", "SS-012", "SS-014"]}
+  },
+  "domain_diversity_interpretation": "모든 domain의 max 내부 유사도 ≤ 0.16 — 같은 도메인 안에서도 측정 하위구인(예: 진행방식=프로젝트기반/라이브코딩/강의·실습비율; 피드백=구체성/즉시성/모호성)이 잘 분화되어 있음. '다양한 방식'만 반복하는 정체 현상 없음.",
+  "reverse_independence": [
+    {"reverse_item": "SS-003", "domain": "수업진행방식", "compared_with": ["SS-001", "SS-002"], "similarities": [0.0154, 0.0118], "max_similarity": 0.0154, "independent": true, "note": "'강의·실습 비율 치우침'을 독립적으로 측정 — 단순 부정 복제 아님"},
+    {"reverse_item": "SS-006", "domain": "수업난이도", "compared_with": ["SS-004", "SS-005"], "similarities": [0.0101, 0.1254], "max_similarity": 0.1254, "independent": true, "note": "'진도 속도'라는 별개 차원 — 사전지식 적합/과제 적합과 독립"},
+    {"reverse_item": "SS-009", "domain": "학습자소통", "compared_with": ["SS-007", "SS-008"], "similarities": [0.1578, 0.1333], "max_similarity": 0.1578, "independent": true, "note": "'답변 지연(응답성)' 차원 — 소통 원활/협업 기회와 독립"},
+    {"reverse_item": "SS-012", "domain": "피드백품질", "compared_with": ["SS-010", "SS-011"], "similarities": [0.0525, 0.0547], "max_similarity": 0.0547, "independent": true, "note": "'두루뭉술함(구체성 부정)' — 다음학습 반영가능성/즉시성과 독립"}
+  ],
+  "reverse_max_similarity": 0.1578,
+  "summary": {
+    "total_items": 14,
+    "duplicate_count": 0,
+    "conditional_count": 0,
+    "avg_pairwise_similarity": 0.0570,
+    "all_under_threshold": true,
+    "all_reverse_independent": true
+  },
+  "recommendation": "재생성 요청 없음. 모든 91쌍이 0.85 미만(최대 0.3218)이며 4개 역문항 모두 동일 domain 정문항과 0.80 미만으로 의미 독립성 확보. v1 채택 권장.",
+  "fallback_note": "sentence-transformers ko-sbert 미가용으로 표면 텍스트 TF-IDF로 폴백. 한국어 의미 임베딩 대비 표면 유사도가 낮게 평가될 가능성 있으나, 최대값 0.32가 임계 0.85에서 충분히 떨어져 있어 폴백 보수 한 단계(severity 강화) 적용해도 pass 결론 유지."
+}

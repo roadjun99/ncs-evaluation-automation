@@ -1,0 +1,98 @@
+{
+  "reviewer": "data-validator",
+  "target": "v1 전처리 산출물",
+  "reviewed_at": "2026-05-19",
+  "verdict": "conditional",
+  "checks": {
+    "row_count_match": true,
+    "column_schema_ok": true,
+    "id_integrity_ok": true,
+    "value_range_ok": true,
+    "missing_rate_ok": true,
+    "type_consistency_ok": true,
+    "wide_long_consistency_ok": true,
+    "domain_avg_recompute_ok": true
+  },
+  "details": {
+    "row_counts": {
+      "sat_wide": 72,
+      "sat_long": 1296,
+      "sat_long_expected": 1296,
+      "ach_wide": 72,
+      "ach_long": 1008,
+      "ach_long_expected": 1008
+    },
+    "column_schema": {
+      "sat_wide_n_cols": 39,
+      "ach_wide_n_cols": 31,
+      "sat_missing": [],
+      "ach_missing": [],
+      "sat_non_numeric": [],
+      "ach_non_numeric": []
+    },
+    "id_integrity": {
+      "sat_unique_respondents": 24,
+      "ach_unique_respondents": 24,
+      "sat_months": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "ach_months": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "sat_wide_pairs": 72,
+      "ach_wide_pairs": 72,
+      "sat_duplicates": 0,
+      "ach_duplicates": 0,
+      "sat_long_wide_pair_match": true,
+      "ach_long_wide_pair_match": true
+    },
+    "value_range": {
+      "sat_likert_out_of_range": {},
+      "ach_likert_out_of_range": {},
+      "sat_dom_avg_out_of_range": {},
+      "ach_dom_avg_out_of_range": {},
+      "sat_codes_out_of_dict": {},
+      "ach_codes_out_of_dict": {},
+      "sat_long_likert_out_of_range": 0,
+      "ach_long_likert_out_of_range": 0
+    },
+    "missing_rate": {
+      "sat_likert_total_missing": 0,
+      "ach_likert_total_missing": 0,
+      "sat_open_rate": {
+        "SAT-7.2": 0.5417,
+        "SAT-8.1": 0.1944,
+        "SAT-8.2": 0.2222
+      },
+      "ach_open_rate": {
+        "ACH-OE.1": 0.3472,
+        "ACH-OE.2": 0.3056
+      },
+      "sat_7_2_conditional_skip_analysis": {
+        "sat_7_1_yes_count": 17,
+        "sat_7_2_missing_when_7_1_yes": 13,
+        "sat_7_2_response_rate_when_7_1_yes": 0.2353
+      }
+    },
+    "type_consistency": {
+      "issues": []
+    },
+    "wide_long_consistency": {
+      "sat_checked_cells": 1296,
+      "sat_mismatches": 0,
+      "ach_checked_cells": 1008,
+      "ach_mismatches": 0
+    },
+    "domain_avg_recompute": {
+      "issues": []
+    }
+  },
+  "violations": [],
+  "warnings": [
+    "SAT-7.2 overall NA rate=0.542 (>35%). SAT-7.1='예' 시 SAT-7.2 응답률=0.235 (4/17). skip-pattern 가정이 맞다면 정상이나 preprocessing_log에 명시 권고."
+  ]
+}

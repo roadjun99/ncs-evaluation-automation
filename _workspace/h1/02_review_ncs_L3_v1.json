@@ -1,0 +1,25 @@
+{
+  "reviewer": "ncs-validator",
+  "target": "01_producer_checklist_L3_v1.json",
+  "verdict": "pass",
+  "summary": "학습3 체크리스트 10문항 모두 NCS 학습모듈 LM2001020231_23v5의 학습3 '스크립트 언어 활용하기' 범위(PDF 인쇄면 p.80~97)와 직접 정렬된다. 기능 설계서, 화면 설계서, 인터페이스 설계서, 컴포넌트 설계 분석, 플로차트·정책·권한·UI·유효성 검사, JavaScript/스크립트 구현, 변수·함수·return, 개발자 도구, 중단점, 콘솔 테스트, 오류 수정, 외부 .js 적용 방식이 모두 본문에 확인된다.",
+  "ncs_unit_info": {
+    "unit_code": "2001020231_23v5.3",
+    "unit_name": "학습3 스크립트 언어 활용하기",
+    "pdf_page_range": "p.80~p.97",
+    "source_page_convention": "PDF 인쇄면 번호"
+  },
+  "per_item": [
+    {"item_id":"CL-L3-001","verdict":"pass","notes":"p.81 기능 설계서 항목(화면 입력, 버튼 이벤트, 에러 상황, 제한 개수, 외부 액션, 로직 내용)과 p.82 기능 요구사항 확인 절차에 부합"},
+    {"item_id":"CL-L3-002","verdict":"pass","notes":"p.81 화면 설계서 유형(와이어프레임, 스토리보드, 목업, 프로토타입) 직접 매핑"},
+    {"item_id":"CL-L3-003","verdict":"pass","notes":"p.82~83 인터페이스 설계서의 최대 처리 건수, 데이터 크기, 시스템 정보, 연계 방식, 데이터 타입·크기, 매핑 규칙 확인 절차와 일치"},
+    {"item_id":"CL-L3-004","verdict":"pass","notes":"p.83 컴포넌트 설계 분석의 패키지 관점, 서비스 관점, 완전성 관점과 직접 정렬"},
+    {"item_id":"CL-L3-005","verdict":"pass","notes":"p.84~86 플로차트, 정책 정의서, 권한 정책, UI, 유효성 검사 판단을 종합하는 요구사항 도출 과제로 적합"},
+    {"item_id":"CL-L3-006","verdict":"pass","notes":"p.87 스크립트 언어 활용 목표, p.90 HTML/CSS/JavaScript 역할 설명과 설계서 대조 과제로 정합"},
+    {"item_id":"CL-L3-007","verdict":"pass","notes":"p.92 전역변수·지역변수, 함수, return문 설명을 오류 식별·수정 기준으로 전환"},
+    {"item_id":"CL-L3-008","verdict":"pass","notes":"p.92~93 개발자 도구 실행, 중단점 설정, 단계별 실행, 변수 저장 상태 확인과 직접 매핑"},
+    {"item_id":"CL-L3-009","verdict":"pass","notes":"p.86 유효성 검사 판단, p.93 콘솔 테스트, p.94 소스 수정 절차를 종합한 상 난이도 과제"},
+    {"item_id":"CL-L3-010","verdict":"pass","notes":"p.89 외부 .js 파일 작성·HTML 페이지 적용 방식과 p.94 스크립트 표준 숙지 요구에 부합"}
+  ],
+  "stats": {"total":10,"pass_count":10,"conditional_count":0,"fail_count":0,"ncs_code_correct":10,"source_pages_in_range":10}
+}

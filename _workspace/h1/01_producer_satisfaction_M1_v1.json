@@ -1,0 +1,14 @@
+{"item_id":"SS-001","domain":"수업진행방식","question_text":"학습1(구조적 프로그래밍·요구사항/설계서 작성)의 실무 중심 프로젝트 기반 수업이 학습에 도움이 되었다.","scale":"5점_Likert","reverse_coded":false}
+{"item_id":"SS-002","domain":"수업진행방식","question_text":"학습1 수업에서 코드 구현 시연(라이브 코딩) 방식이 개념 이해에 도움이 되었다.","scale":"5점_Likert","reverse_coded":false}
+{"item_id":"SS-003","domain":"수업진행방식","question_text":"학습1의 강의·실습 비율이 한쪽으로 치우쳐 학습 흐름을 따라가기 어려웠다.","scale":"5점_Likert","reverse_coded":true}
+{"item_id":"SS-004","domain":"수업난이도","question_text":"학습1(구조적 프로그래밍)의 난이도는 내 사전지식 수준에 적절했다.","scale":"5점_Likert","reverse_coded":false}
+{"item_id":"SS-005","domain":"수업난이도","question_text":"학습1의 요구사항·설계서 작성 과제는 수업에서 다룬 내용만으로 충분히 수행할 수 있는 수준이었다.","scale":"5점_Likert","reverse_coded":false}
+{"item_id":"SS-006","domain":"수업난이도","question_text":"학습1의 진도 속도가 너무 빨라 개념을 충분히 소화하기 어려웠다.","scale":"5점_Likert","reverse_coded":true}
+{"item_id":"SS-007","domain":"학습자소통","question_text":"학습1 기간 동안 교강사와의 질문·피드백 소통이 원활하게 이루어졌다.","scale":"5점_Likert","reverse_coded":false}
+{"item_id":"SS-008","domain":"학습자소통","question_text":"학습1 기간 동안 동료 학습자 간 코드 리뷰·페어 프로그래밍 등 협업 기회가 충분히 제공되었다.","scale":"5점_Likert","reverse_coded":false}
+{"item_id":"SS-009","domain":"학습자소통","question_text":"학습1 기간 동안 질문을 했을 때 답변이 지연되어 학습에 지장이 있었다.","scale":"5점_Likert","reverse_coded":true}
+{"item_id":"SS-010","domain":"피드백품질","question_text":"학습1 체크리스트 평가의 피드백이 다음 학습(학습2)에 반영할 수 있을 만큼 구체적이었다.","scale":"5점_Likert","reverse_coded":false}
+{"item_id":"SS-011","domain":"피드백품질","question_text":"학습1 과제(요구사항·설계서)에 대한 피드백이 제출 후 빠른 시점에 제공되었다.","scale":"5점_Likert","reverse_coded":false}
+{"item_id":"SS-012","domain":"피드백품질","question_text":"학습1 피드백은 잘된 점·개선할 점이 두루뭉술하여 무엇을 고쳐야 할지 알기 어려웠다.","scale":"5점_Likert","reverse_coded":true}
+{"item_id":"SS-013","domain":"수업진행방식","question_text":"학습1에서 가장 도움이 된 활동·콘텐츠는 무엇이었으며 그 이유는 무엇입니까? (자유서술, 200자 이내)","scale":"개방형","reverse_coded":false}
+{"item_id":"SS-014","domain":"피드백품질","question_text":"학습1에서 가장 우선 개선이 필요한 점과 구체적인 개선 방향을 적어주세요. (자유서술, 200자 이내)","scale":"개방형","reverse_coded":false}

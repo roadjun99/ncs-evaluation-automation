@@ -1,0 +1,17 @@
+{
+  "review_id": "RV-DV-S2-v1",
+  "target_step": "step2",
+  "version": "v1",
+  "reviewer": "data-validator (기술)",
+  "verdict": "pass",
+  "checks": {
+    "schema_match": {"verdict": "pass", "satisfaction_cols": 33, "achievement_cols": 25},
+    "id_uniqueness": {"verdict": "pass", "respondent_id_unique": true, "match_across_files": true, "n_matched": 24},
+    "achievement_id_registered": {"verdict": "pass", "items": ["ACH-L1.1", "ACH-L1.2", "ACH-L1.3", "ACH-L2.1", "ACH-L2.2", "ACH-L2.3", "ACH-L3.1", "ACH-L3.2", "ACH-L3.3", "ACH-INT.1", "ACH-INT.2", "ACH-EV.1", "ACH-EV.2", "ACH-EV.3"]},
+    "value_range": {"verdict": "pass", "likert_out_of_range": 0, "all_likert_in_1_5": true},
+    "missing_rate": {"verdict": "pass", "satisfaction": 0.051, "achievement": 0.051, "target_band": "0.03~0.08", "open_ended_missing": 0.30},
+    "seed_reproducibility": {"verdict": "pass", "seed": 2026, "script": "_workspace/h2/02_generate_dummy.py", "meta": "_workspace/h2/02_meta_v1.json"}
+  },
+  "issues": [],
+  "summary": "기술적 무결성은 모두 충족. 도메인 판단(분포·상관·신뢰도)는 data-quality-reviewer 보고 참조."
+}

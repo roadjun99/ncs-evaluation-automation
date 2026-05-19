@@ -1,0 +1,2760 @@
+{
+  "produced_at": "2026-05-19",
+  "produced_by": "statistics-analyst (H2 Step 4 Producer v1)",
+  "inputs": {
+    "satisfaction": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\03_clean_satisfaction_v1_wide.csv",
+    "achievement": "C:\\Users\\길준균\\Desktop\\3-1학기\\직능개훈\\수업중활동_직능개훈\\팀프로젝트_직능개훈\\_workspace\\h2\\03_clean_achievement_v1_wide.csv"
+  },
+  "constants": {
+    "months": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "sat_domains": {
+      "dom1_수업진행": [
+        "SAT-1.1",
+        "SAT-1.2",
+        "SAT-1.3"
+      ],
+      "dom2_교재자료": [
+        "SAT-2.1",
+        "SAT-2.2",
+        "SAT-2.3"
+      ],
+      "dom3_강사역량": [
+        "SAT-3.1",
+        "SAT-3.2",
+        "SAT-3.3"
+      ],
+      "dom4_시설환경": [
+        "SAT-4.1",
+        "SAT-4.2",
+        "SAT-4.3"
+      ],
+      "dom5_운영지원": [
+        "SAT-5.1",
+        "SAT-5.2",
+        "SAT-5.3"
+      ],
+      "dom6_종합만족": [
+        "SAT-6.1",
+        "SAT-6.2",
+        "SAT-6.3"
+      ]
+    },
+    "ach_domains": {
+      "L1_NCS_v5.1": [
+        "ACH-L1.1",
+        "ACH-L1.2",
+        "ACH-L1.3"
+      ],
+      "L2_NCS_v5.2": [
+        "ACH-L2.1",
+        "ACH-L2.2",
+        "ACH-L2.3"
+      ],
+      "L3_NCS_v5.3": [
+        "ACH-L3.1",
+        "ACH-L3.2",
+        "ACH-L3.3"
+      ],
+      "INT_통합실습": [
+        "ACH-INT.1",
+        "ACH-INT.2"
+      ],
+      "EV_평가능력": [
+        "ACH-EV.1",
+        "ACH-EV.2",
+        "ACH-EV.3"
+      ]
+    },
+    "likert_verbal": {
+      "1": "매우 부정/매우 미숙",
+      "2": "부정/미숙",
+      "3": "보통",
+      "4": "긍정/숙련",
+      "5": "매우 긍정/매우 숙련"
+    }
+  },
+  "sample": {
+    "n_satisfaction_rows": 72,
+    "n_achievement_rows": 72,
+    "n_unique_respondents_sat": 24,
+    "n_unique_respondents_ach": 24
+  },
+  "demographics": {
+    "n_unique_respondents": 24,
+    "age_group": {
+      "20대": 11,
+      "30대": 6,
+      "50대 이상": 3,
+      "40대": 3,
+      "20대 미만": 1
+    },
+    "gender": {
+      "남성": 12,
+      "여성": 11,
+      "응답하지 않음": 1
+    },
+    "education": {
+      "대졸": 14,
+      "전문대졸": 4,
+      "대학원 이상": 4,
+      "고졸 이하": 2
+    },
+    "prior_experience": {
+      "없음": 8,
+      "6개월~2년": 6,
+      "2년 이상": 5,
+      "6개월 미만": 5
+    }
+  },
+  "descriptive": {
+    "satisfaction": {
+      "label": "만족도",
+      "by_month": {
+        "M1": {
+          "n_respondents": 24,
+          "domains": {
+            "dom1_수업진행": {
+              "n": 24,
+              "mean": 3.5,
+              "sd": 1.1293,
+              "median": 3.6667,
+              "skew": -0.6407,
+              "interpretation": "긍정 우세"
+            },
+            "dom2_교재자료": {
+              "n": 24,
+              "mean": 3.5,
+              "sd": 1.0215,
+              "median": 3.6667,
+              "skew": -0.3658,
+              "interpretation": "긍정 우세"
+            },
+            "dom3_강사역량": {
+              "n": 24,
+              "mean": 3.3333,
+              "sd": 1.163,
+              "median": 3.6667,
+              "skew": -0.5834,
+              "interpretation": "보통/혼재"
+            },
+            "dom4_시설환경": {
+              "n": 24,
+              "mean": 3.6389,
+              "sd": 1.1751,
+              "median": 4.0,
+              "skew": -0.5987,
+              "interpretation": "긍정 우세"
+            },
+            "dom5_운영지원": {
+              "n": 24,
+              "mean": 3.2639,
+              "sd": 1.0812,
+              "median": 3.5,
+              "skew": -0.6372,
+              "interpretation": "보통/혼재"
+            },
+            "dom6_종합만족": {
+              "n": 24,
+              "mean": 3.5139,
+              "sd": 1.0811,
+              "median": 3.5,
+              "skew": -0.6326,
+              "interpretation": "긍정 우세"
+            }
+          }
+        },
+        "M2": {
+          "n_respondents": 24,
+          "domains": {
+            "dom1_수업진행": {
+              "n": 24,
+              "mean": 3.6389,
+              "sd": 1.1544,
+              "median": 3.6667,
+              "skew": -0.5828,
+              "interpretation": "긍정 우세"
+            },
+            "dom2_교재자료": {
+              "n": 24,
+              "mean": 3.6667,
+              "sd": 1.163,
+              "median": 4.0,
+              "skew": -0.7717,
+              "interpretation": "긍정 우세"
+            },
+            "dom3_강사역량": {
+              "n": 24,
+              "mean": 3.4306,
+              "sd": 1.0834,
+              "median": 3.6667,
+              "skew": -0.453,
+              "interpretation": "보통/혼재"
+            },
+            "dom4_시설환경": {
+              "n": 24,
+              "mean": 3.5972,
+              "sd": 1.1292,
+              "median": 3.6667,
+              "skew": -0.5298,
+              "interpretation": "긍정 우세"
+            },
+            "dom5_운영지원": {
+              "n": 24,
+              "mean": 3.4861,
+              "sd": 1.1795,
+              "median": 3.5,
+              "skew": -0.4785,
+              "interpretation": "보통/혼재"
+            },
+            "dom6_종합만족": {
+              "n": 24,
+              "mean": 3.7778,
+              "sd": 1.0798,
+              "median": 4.0,
+              "skew": -0.996,
+              "interpretation": "긍정 우세"
+            }
+          }
+        },
+        "M3": {
+          "n_respondents": 24,
+          "domains": {
+            "dom1_수업진행": {
+              "n": 24,
+              "mean": 3.7639,
+              "sd": 1.0517,
+              "median": 3.8334,
+              "skew": -0.9106,
+              "interpretation": "긍정 우세"
+            },
+            "dom2_교재자료": {
+              "n": 24,
+              "mean": 3.6944,
+              "sd": 1.002,
+              "median": 3.8334,
+              "skew": -0.8273,
+              "interpretation": "긍정 우세"
+            },
+            "dom3_강사역량": {
+              "n": 24,
+              "mean": 3.5278,
+              "sd": 1.0258,
+              "median": 3.6667,
+              "skew": -0.2925,
+              "interpretation": "긍정 우세"
+            },
+            "dom4_시설환경": {
+              "n": 24,
+              "mean": 3.6528,
+              "sd": 0.9853,
+              "median": 4.0,
+              "skew": -0.4847,
+              "interpretation": "긍정 우세"
+            },
+            "dom5_운영지원": {
+              "n": 24,
+              "mean": 3.5417,
+              "sd": 1.1242,
+              "median": 4.0,
+              "skew": -0.7379,
+              "interpretation": "긍정 우세"
+            },
+            "dom6_종합만족": {
+              "n": 24,
+              "mean": 3.7083,
+              "sd": 1.0915,
+              "median": 4.0,
+              "skew": -0.9708,
+              "interpretation": "긍정 우세"
+            }
+          }
+        }
+      },
+      "by_item": {
+        "SAT-1.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.6111,
+          "sd": 1.2622,
+          "distribution_pct": {
+            "1": 9.7,
+            "2": 8.3,
+            "3": 22.2,
+            "4": 30.6,
+            "5": 29.2
+          }
+        },
+        "SAT-1.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.5556,
+          "sd": 1.2321,
+          "distribution_pct": {
+            "1": 9.7,
+            "2": 6.9,
+            "3": 27.8,
+            "4": 29.2,
+            "5": 26.4
+          }
+        },
+        "SAT-1.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.7361,
+          "sd": 1.1627,
+          "distribution_pct": {
+            "1": 4.2,
+            "2": 12.5,
+            "3": 20.8,
+            "4": 30.6,
+            "5": 31.9
+          }
+        },
+        "SAT-2.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.6111,
+          "sd": 1.1934,
+          "distribution_pct": {
+            "1": 4.2,
+            "2": 18.1,
+            "3": 18.1,
+            "4": 31.9,
+            "5": 27.8
+          }
+        },
+        "SAT-2.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.6111,
+          "sd": 1.1203,
+          "distribution_pct": {
+            "1": 4.2,
+            "2": 13.9,
+            "3": 22.2,
+            "4": 36.1,
+            "5": 23.6
+          }
+        },
+        "SAT-2.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.6389,
+          "sd": 1.2138,
+          "distribution_pct": {
+            "1": 9.7,
+            "2": 5.6,
+            "3": 22.2,
+            "4": 36.1,
+            "5": 26.4
+          }
+        },
+        "SAT-3.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.4167,
+          "sd": 1.2074,
+          "distribution_pct": {
+            "1": 5.6,
+            "2": 20.8,
+            "3": 22.2,
+            "4": 29.2,
+            "5": 22.2
+          }
+        },
+        "SAT-3.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.4167,
+          "sd": 1.1227,
+          "distribution_pct": {
+            "1": 5.6,
+            "2": 15.3,
+            "3": 29.2,
+            "4": 31.9,
+            "5": 18.1
+          }
+        },
+        "SAT-3.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.4583,
+          "sd": 1.2326,
+          "distribution_pct": {
+            "1": 5.6,
+            "2": 22.2,
+            "3": 16.7,
+            "4": 31.9,
+            "5": 23.6
+          }
+        },
+        "SAT-4.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.5417,
+          "sd": 1.244,
+          "distribution_pct": {
+            "1": 8.3,
+            "2": 12.5,
+            "3": 22.2,
+            "4": 30.6,
+            "5": 26.4
+          }
+        },
+        "SAT-4.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.5833,
+          "sd": 1.2864,
+          "distribution_pct": {
+            "1": 8.3,
+            "2": 13.9,
+            "3": 19.4,
+            "4": 27.8,
+            "5": 30.6
+          }
+        },
+        "SAT-4.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.7639,
+          "sd": 1.1069,
+          "distribution_pct": {
+            "1": 2.8,
+            "2": 12.5,
+            "3": 20.8,
+            "4": 33.3,
+            "5": 30.6
+          }
+        },
+        "SAT-5.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.375,
+          "sd": 1.192,
+          "distribution_pct": {
+            "1": 9.7,
+            "2": 12.5,
+            "3": 25.0,
+            "4": 36.1,
+            "5": 16.7
+          }
+        },
+        "SAT-5.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.4861,
+          "sd": 1.1985,
+          "distribution_pct": {
+            "1": 8.3,
+            "2": 11.1,
+            "3": 26.4,
+            "4": 31.9,
+            "5": 22.2
+          }
+        },
+        "SAT-5.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.4306,
+          "sd": 1.2873,
+          "distribution_pct": {
+            "1": 9.7,
+            "2": 15.3,
+            "3": 22.2,
+            "4": 27.8,
+            "5": 25.0
+          }
+        },
+        "SAT-6.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.7778,
+          "sd": 1.0906,
+          "distribution_pct": {
+            "1": 4.2,
+            "2": 9.7,
+            "3": 18.1,
+            "4": 40.3,
+            "5": 27.8
+          }
+        },
+        "SAT-6.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.5694,
+          "sd": 1.2873,
+          "distribution_pct": {
+            "1": 8.3,
+            "2": 15.3,
+            "3": 16.7,
+            "4": 30.6,
+            "5": 29.2
+          }
+        },
+        "SAT-6.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.6528,
+          "sd": 1.1526,
+          "distribution_pct": {
+            "1": 6.9,
+            "2": 8.3,
+            "3": 22.2,
+            "4": 37.5,
+            "5": 25.0
+          }
+        }
+      },
+      "by_domain_overall": {
+        "dom1_수업진행": {
+          "n": 72,
+          "mean": 3.6343,
+          "sd": 1.1022,
+          "median": 3.6667,
+          "iqr": [
+            3.0,
+            4.6667
+          ],
+          "skew": -0.7024,
+          "interpretation": "긍정 우세"
+        },
+        "dom2_교재자료": {
+          "n": 72,
+          "mean": 3.6204,
+          "sd": 1.0531,
+          "median": 3.8334,
+          "iqr": [
+            3.0,
+            4.3333
+          ],
+          "skew": -0.657,
+          "interpretation": "긍정 우세"
+        },
+        "dom3_강사역량": {
+          "n": 72,
+          "mean": 3.4306,
+          "sd": 1.0797,
+          "median": 3.6667,
+          "iqr": [
+            2.6667,
+            4.3333
+          ],
+          "skew": -0.4819,
+          "interpretation": "보통/혼재"
+        },
+        "dom4_시설환경": {
+          "n": 72,
+          "mean": 3.6296,
+          "sd": 1.0842,
+          "median": 4.0,
+          "iqr": [
+            2.9167,
+            4.6667
+          ],
+          "skew": -0.5554,
+          "interpretation": "긍정 우세"
+        },
+        "dom5_운영지원": {
+          "n": 72,
+          "mean": 3.4306,
+          "sd": 1.1195,
+          "median": 3.6667,
+          "iqr": [
+            2.6667,
+            4.3333
+          ],
+          "skew": -0.5854,
+          "interpretation": "보통/혼재"
+        },
+        "dom6_종합만족": {
+          "n": 72,
+          "mean": 3.6667,
+          "sd": 1.0747,
+          "median": 4.0,
+          "iqr": [
+            3.0,
+            4.4167
+          ],
+          "skew": -0.8532,
+          "interpretation": "긍정 우세"
+        }
+      }
+    },
+    "achievement": {
+      "label": "성취도",
+      "by_month": {
+        "M1": {
+          "n_respondents": 24,
+          "domains": {
+            "L1_NCS_v5.1": {
+              "n": 24,
+              "mean": 2.6111,
+              "sd": 0.7904,
+              "median": 2.6667,
+              "skew": -0.1373,
+              "interpretation": "보통/혼재"
+            },
+            "L2_NCS_v5.2": {
+              "n": 24,
+              "mean": 2.1389,
+              "sd": 0.798,
+              "median": 2.0,
+              "skew": 0.4837,
+              "interpretation": "부정 우세"
+            },
+            "L3_NCS_v5.3": {
+              "n": 24,
+              "mean": 1.9722,
+              "sd": 0.8564,
+              "median": 2.0,
+              "skew": 0.5341,
+              "interpretation": "부정 우세"
+            },
+            "INT_통합실습": {
+              "n": 24,
+              "mean": 2.4583,
+              "sd": 0.7929,
+              "median": 2.5,
+              "skew": 1.0746,
+              "interpretation": "부정 우세"
+            },
+            "EV_평가능력": {
+              "n": 24,
+              "mean": 2.6944,
+              "sd": 0.798,
+              "median": 2.6667,
+              "skew": -0.1003,
+              "interpretation": "보통/혼재"
+            }
+          }
+        },
+        "M2": {
+          "n_respondents": 24,
+          "domains": {
+            "L1_NCS_v5.1": {
+              "n": 24,
+              "mean": 3.3889,
+              "sd": 0.936,
+              "median": 3.5,
+              "skew": -0.1259,
+              "interpretation": "보통/혼재"
+            },
+            "L2_NCS_v5.2": {
+              "n": 24,
+              "mean": 3.3889,
+              "sd": 0.7334,
+              "median": 3.3333,
+              "skew": -0.4411,
+              "interpretation": "보통/혼재"
+            },
+            "L3_NCS_v5.3": {
+              "n": 24,
+              "mean": 2.8056,
+              "sd": 0.9776,
+              "median": 2.8334,
+              "skew": -0.2941,
+              "interpretation": "보통/혼재"
+            },
+            "INT_통합실습": {
+              "n": 24,
+              "mean": 3.2083,
+              "sd": 1.0206,
+              "median": 3.5,
+              "skew": -0.6451,
+              "interpretation": "보통/혼재"
+            },
+            "EV_평가능력": {
+              "n": 24,
+              "mean": 3.2222,
+              "sd": 0.8663,
+              "median": 3.1666,
+              "skew": 0.2536,
+              "interpretation": "보통/혼재"
+            }
+          }
+        },
+        "M3": {
+          "n_respondents": 24,
+          "domains": {
+            "L1_NCS_v5.1": {
+              "n": 24,
+              "mean": 3.7917,
+              "sd": 0.7343,
+              "median": 3.6667,
+              "skew": 0.0838,
+              "interpretation": "긍정 우세"
+            },
+            "L2_NCS_v5.2": {
+              "n": 24,
+              "mean": 3.8611,
+              "sd": 0.8278,
+              "median": 4.0,
+              "skew": -0.9541,
+              "interpretation": "긍정 우세"
+            },
+            "L3_NCS_v5.3": {
+              "n": 24,
+              "mean": 3.6806,
+              "sd": 0.9194,
+              "median": 3.6667,
+              "skew": -0.5014,
+              "interpretation": "긍정 우세"
+            },
+            "INT_통합실습": {
+              "n": 24,
+              "mean": 3.8333,
+              "sd": 0.8928,
+              "median": 4.0,
+              "skew": -0.7004,
+              "interpretation": "긍정 우세"
+            },
+            "EV_평가능력": {
+              "n": 24,
+              "mean": 3.7361,
+              "sd": 0.7862,
+              "median": 3.6667,
+              "skew": -0.2545,
+              "interpretation": "긍정 우세"
+            }
+          }
+        }
+      },
+      "by_item": {
+        "ACH-L1.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.2917,
+          "sd": 1.0934,
+          "distribution_pct": {
+            "1": 5.6,
+            "2": 15.3,
+            "3": 40.3,
+            "4": 22.2,
+            "5": 16.7
+          }
+        },
+        "ACH-L1.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.3333,
+          "sd": 1.0209,
+          "distribution_pct": {
+            "1": 2.8,
+            "2": 19.4,
+            "3": 31.9,
+            "4": 33.3,
+            "5": 12.5
+          }
+        },
+        "ACH-L1.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.1667,
+          "sd": 1.1383,
+          "distribution_pct": {
+            "1": 9.7,
+            "2": 18.1,
+            "3": 27.8,
+            "4": 34.7,
+            "5": 9.7
+          }
+        },
+        "ACH-L2.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.0694,
+          "sd": 1.1906,
+          "distribution_pct": {
+            "1": 11.1,
+            "2": 22.2,
+            "3": 26.4,
+            "4": 29.2,
+            "5": 11.1
+          }
+        },
+        "ACH-L2.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.1389,
+          "sd": 1.2705,
+          "distribution_pct": {
+            "1": 12.5,
+            "2": 19.4,
+            "3": 26.4,
+            "4": 25.0,
+            "5": 16.7
+          }
+        },
+        "ACH-L2.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.1806,
+          "sd": 1.0919,
+          "distribution_pct": {
+            "1": 6.9,
+            "2": 22.2,
+            "3": 25.0,
+            "4": 37.5,
+            "5": 8.3
+          }
+        },
+        "ACH-L3.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 2.875,
+          "sd": 1.2553,
+          "distribution_pct": {
+            "1": 19.4,
+            "2": 18.1,
+            "3": 26.4,
+            "4": 27.8,
+            "5": 8.3
+          }
+        },
+        "ACH-L3.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 2.7639,
+          "sd": 1.2836,
+          "distribution_pct": {
+            "1": 19.4,
+            "2": 25.0,
+            "3": 27.8,
+            "4": 15.3,
+            "5": 12.5
+          }
+        },
+        "ACH-L3.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 2.8194,
+          "sd": 1.2818,
+          "distribution_pct": {
+            "1": 19.4,
+            "2": 22.2,
+            "3": 26.4,
+            "4": 20.8,
+            "5": 11.1
+          }
+        },
+        "ACH-INT.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.1944,
+          "sd": 1.1338,
+          "distribution_pct": {
+            "1": 5.6,
+            "2": 26.4,
+            "3": 23.6,
+            "4": 31.9,
+            "5": 12.5
+          }
+        },
+        "ACH-INT.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.1389,
+          "sd": 1.1904,
+          "distribution_pct": {
+            "1": 9.7,
+            "2": 20.8,
+            "3": 29.2,
+            "4": 26.4,
+            "5": 13.9
+          }
+        },
+        "ACH-EV.1": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.2639,
+          "sd": 0.9928,
+          "distribution_pct": {
+            "1": 1.4,
+            "2": 22.2,
+            "3": 37.5,
+            "4": 26.4,
+            "5": 12.5
+          }
+        },
+        "ACH-EV.2": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.25,
+          "sd": 1.0312,
+          "distribution_pct": {
+            "1": 2.8,
+            "2": 22.2,
+            "3": 34.7,
+            "4": 27.8,
+            "5": 12.5
+          }
+        },
+        "ACH-EV.3": {
+          "n": 72,
+          "n_missing": 0,
+          "mean": 3.1389,
+          "sd": 1.1665,
+          "distribution_pct": {
+            "1": 8.3,
+            "2": 22.2,
+            "3": 30.6,
+            "4": 25.0,
+            "5": 13.9
+          }
+        }
+      },
+      "by_domain_overall": {
+        "L1_NCS_v5.1": {
+          "n": 72,
+          "mean": 3.2639,
+          "sd": 0.951,
+          "median": 3.3333,
+          "iqr": [
+            2.6667,
+            4.0
+          ],
+          "skew": -0.118,
+          "interpretation": "보통/혼재"
+        },
+        "L2_NCS_v5.2": {
+          "n": 72,
+          "mean": 3.1296,
+          "sd": 1.0667,
+          "median": 3.3333,
+          "iqr": [
+            2.25,
+            4.0
+          ],
+          "skew": -0.2738,
+          "interpretation": "보통/혼재"
+        },
+        "L3_NCS_v5.3": {
+          "n": 72,
+          "mean": 2.8194,
+          "sd": 1.1465,
+          "median": 2.6667,
+          "iqr": [
+            2.0,
+            3.6667
+          ],
+          "skew": -0.0024,
+          "interpretation": "보통/혼재"
+        },
+        "INT_통합실습": {
+          "n": 72,
+          "mean": 3.1667,
+          "sd": 1.0582,
+          "median": 3.0,
+          "iqr": [
+            2.5,
+            4.0
+          ],
+          "skew": -0.0848,
+          "interpretation": "보통/혼재"
+        },
+        "EV_평가능력": {
+          "n": 72,
+          "mean": 3.2176,
+          "sd": 0.9127,
+          "median": 3.3333,
+          "iqr": [
+            2.6667,
+            3.75
+          ],
+          "skew": -0.0176,
+          "interpretation": "보통/혼재"
+        }
+      }
+    }
+  },
+  "reliability": {
+    "satisfaction": {
+      "label": "만족도",
+      "by_month_domain": {
+        "M1": {
+          "dom1_수업진행": {
+            "alpha": 0.876,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2447,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom2_교재자료": {
+            "alpha": 0.847,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.1506,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom3_강사역량": {
+            "alpha": 0.89,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2671,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom4_시설환경": {
+            "alpha": 0.9,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2816,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom5_운영지원": {
+            "alpha": 0.857,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2102,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom6_종합만족": {
+            "alpha": 0.86,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2102,
+            "interpretation": "신뢰도 우수"
+          }
+        },
+        "M2": {
+          "dom1_수업진행": {
+            "alpha": 0.905,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2482,
+            "interpretation": "신뢰도 매우 우수(공선성 점검 권고)"
+          },
+          "dom2_교재자료": {
+            "alpha": 0.893,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2671,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom3_강사역량": {
+            "alpha": 0.918,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.1607,
+            "interpretation": "신뢰도 매우 우수(공선성 점검 권고)"
+          },
+          "dom4_시설환경": {
+            "alpha": 0.882,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2409,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom5_운영지원": {
+            "alpha": 0.928,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2446,
+            "interpretation": "신뢰도 매우 우수(공선성 점검 권고)"
+          },
+          "dom6_종합만족": {
+            "alpha": 0.939,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.1287,
+            "interpretation": "신뢰도 매우 우수(공선성 점검 권고)"
+          }
+        },
+        "M3": {
+          "dom1_수업진행": {
+            "alpha": 0.887,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.1566,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom2_교재자료": {
+            "alpha": 0.894,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.0959,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom3_강사역량": {
+            "alpha": 0.886,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.1255,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom4_시설환경": {
+            "alpha": 0.827,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.1279,
+            "interpretation": "신뢰도 우수"
+          },
+          "dom5_운영지원": {
+            "alpha": 0.908,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.2096,
+            "interpretation": "신뢰도 매우 우수(공선성 점검 권고)"
+          },
+          "dom6_종합만족": {
+            "alpha": 0.901,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.192,
+            "interpretation": "신뢰도 매우 우수(공선성 점검 권고)"
+          }
+        }
+      },
+      "warnings": []
+    },
+    "achievement": {
+      "label": "성취도",
+      "by_month_domain": {
+        "M1": {
+          "L1_NCS_v5.1": {
+            "alpha": 0.745,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 0.9722,
+            "interpretation": "신뢰도 양호"
+          },
+          "L2_NCS_v5.2": {
+            "alpha": 0.79,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 0.9391,
+            "interpretation": "신뢰도 양호"
+          },
+          "L3_NCS_v5.3": {
+            "alpha": 0.816,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 0.9925,
+            "interpretation": "신뢰도 우수"
+          },
+          "INT_통합실습": {
+            "alpha": 0.507,
+            "n_subjects": 24,
+            "k_items": 2,
+            "domain_pooled_sd": 0.9666,
+            "interpretation": "신뢰도 낮음(경고)"
+          },
+          "EV_평가능력": {
+            "alpha": 0.813,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 0.929,
+            "interpretation": "신뢰도 우수"
+          }
+        },
+        "M2": {
+          "L1_NCS_v5.1": {
+            "alpha": 0.833,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.0688,
+            "interpretation": "신뢰도 우수"
+          },
+          "L2_NCS_v5.2": {
+            "alpha": 0.704,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 0.9124,
+            "interpretation": "신뢰도 양호"
+          },
+          "L3_NCS_v5.3": {
+            "alpha": 0.811,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.1338,
+            "interpretation": "신뢰도 우수"
+          },
+          "INT_통합실습": {
+            "alpha": 0.798,
+            "n_subjects": 24,
+            "k_items": 2,
+            "domain_pooled_sd": 1.1101,
+            "interpretation": "신뢰도 양호"
+          },
+          "EV_평가능력": {
+            "alpha": 0.786,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.024,
+            "interpretation": "신뢰도 양호"
+          }
+        },
+        "M3": {
+          "L1_NCS_v5.1": {
+            "alpha": 0.804,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 0.8548,
+            "interpretation": "신뢰도 우수"
+          },
+          "L2_NCS_v5.2": {
+            "alpha": 0.826,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 0.9539,
+            "interpretation": "신뢰도 우수"
+          },
+          "L3_NCS_v5.3": {
+            "alpha": 0.817,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 1.0592,
+            "interpretation": "신뢰도 우수"
+          },
+          "INT_통합실습": {
+            "alpha": 0.784,
+            "n_subjects": 24,
+            "k_items": 2,
+            "domain_pooled_sd": 0.9749,
+            "interpretation": "신뢰도 양호"
+          },
+          "EV_평가능력": {
+            "alpha": 0.707,
+            "n_subjects": 24,
+            "k_items": 3,
+            "domain_pooled_sd": 0.9785,
+            "interpretation": "신뢰도 양호"
+          }
+        }
+      },
+      "warnings": [
+        {
+          "month": "M1",
+          "domain": "INT_통합실습",
+          "alpha": 0.507,
+          "note": "α<0.6 경고: 항목 내적 일관성 부족 가능성"
+        }
+      ]
+    }
+  },
+  "group_comparisons": {
+    "satisfaction_30s_vs_others": {
+      "label": "만족도",
+      "policy": "30대(N=6) vs 그 외(N=18) 더미화 (caveat 권고 옵션 b)",
+      "by_domain": [
+        {
+          "domain": "dom1_수업진행",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.3889,
+          "mean_others": 3.8889,
+          "sd_30s": 0.9047,
+          "sd_others": 1.0907,
+          "t": -1.0089,
+          "p": 0.324,
+          "test_used": "Student t-test",
+          "levene_p": 0.721,
+          "cohen_d": -0.4756,
+          "effect_size_interpretation": "작은 효과",
+          "mw_u": 31.0,
+          "mw_p": 0.1298,
+          "interpretation": "30대 평균 3.39 vs 그 외 3.89, Cohen's d=-0.48 (작은 효과); p=0.324 — N=6+18로 검정력 한계 유의."
+        },
+        {
+          "domain": "dom2_교재자료",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.6111,
+          "mean_others": 3.7222,
+          "sd_30s": 1.4517,
+          "sd_others": 0.8575,
+          "t": -0.2304,
+          "p": 0.8199,
+          "test_used": "Student t-test",
+          "levene_p": 0.2282,
+          "cohen_d": -0.1086,
+          "effect_size_interpretation": "효과 미미",
+          "mw_u": null,
+          "mw_p": null,
+          "interpretation": "30대 평균 3.61 vs 그 외 3.72, Cohen's d=-0.11 (효과 미미); p=0.82 — N=6+18로 검정력 한계 유의."
+        },
+        {
+          "domain": "dom3_강사역량",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.1667,
+          "mean_others": 3.6482,
+          "sd_30s": 1.1106,
+          "sd_others": 0.9998,
+          "t": -0.9954,
+          "p": 0.3303,
+          "test_used": "Student t-test",
+          "levene_p": 0.5834,
+          "cohen_d": -0.4693,
+          "effect_size_interpretation": "작은 효과",
+          "mw_u": null,
+          "mw_p": null,
+          "interpretation": "30대 평균 3.17 vs 그 외 3.65, Cohen's d=-0.47 (작은 효과); p=0.33 — N=6+18로 검정력 한계 유의."
+        },
+        {
+          "domain": "dom4_시설환경",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.0556,
+          "mean_others": 3.8519,
+          "sd_30s": 0.7722,
+          "sd_others": 0.985,
+          "t": -1.7954,
+          "p": 0.0863,
+          "test_used": "Student t-test",
+          "levene_p": 0.7086,
+          "cohen_d": -0.8463,
+          "effect_size_interpretation": "큰 효과",
+          "mw_u": 25.5,
+          "mw_p": 0.0598,
+          "interpretation": "30대 평균 3.06 vs 그 외 3.85, Cohen's d=-0.85 (큰 효과); p=0.086 — N=6+18로 검정력 한계 유의."
+        },
+        {
+          "domain": "dom5_운영지원",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.0,
+          "mean_others": 3.7222,
+          "sd_30s": 1.3333,
+          "sd_others": 1.0242,
+          "t": -1.3901,
+          "p": 0.1784,
+          "test_used": "Student t-test",
+          "levene_p": 0.3317,
+          "cohen_d": -0.6553,
+          "effect_size_interpretation": "중간 효과",
+          "mw_u": null,
+          "mw_p": null,
+          "interpretation": "30대 평균 3.0 vs 그 외 3.72, Cohen's d=-0.66 (중간 효과); p=0.178 — N=6+18로 검정력 한계 유의."
+        },
+        {
+          "domain": "dom6_종합만족",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.0556,
+          "mean_others": 3.9259,
+          "sd_30s": 1.6522,
+          "sd_others": 0.7801,
+          "t": -1.245,
+          "p": 0.2614,
+          "test_used": "Welch t-test",
+          "levene_p": 0.0049,
+          "cohen_d": -0.8334,
+          "effect_size_interpretation": "큰 효과",
+          "mw_u": null,
+          "mw_p": null,
+          "interpretation": "30대 평균 3.06 vs 그 외 3.93, Cohen's d=-0.83 (큰 효과); p=0.261 — N=6+18로 검정력 한계 유의."
+        }
+      ],
+      "n_30s": 6,
+      "n_others": 18
+    },
+    "achievement_30s_vs_others": {
+      "label": "성취도",
+      "policy": "30대(N=6) vs 그 외(N=18) 더미화 (caveat 권고 옵션 b)",
+      "by_domain": [
+        {
+          "domain": "L1_NCS_v5.1",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.7778,
+          "mean_others": 3.7963,
+          "sd_30s": 0.9349,
+          "sd_others": 0.6873,
+          "t": -0.0523,
+          "p": 0.9587,
+          "test_used": "Student t-test",
+          "levene_p": 0.2413,
+          "cohen_d": -0.0247,
+          "effect_size_interpretation": "효과 미미",
+          "mw_u": null,
+          "mw_p": null,
+          "interpretation": "30대 평균 3.78 vs 그 외 3.8, Cohen's d=-0.02 (효과 미미); p=0.959 — N=6+18로 검정력 한계 유의."
+        },
+        {
+          "domain": "L2_NCS_v5.2",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.9444,
+          "mean_others": 3.8333,
+          "sd_30s": 1.0628,
+          "sd_others": 0.7691,
+          "t": 0.279,
+          "p": 0.7829,
+          "test_used": "Student t-test",
+          "levene_p": 0.513,
+          "cohen_d": 0.1315,
+          "effect_size_interpretation": "효과 미미",
+          "mw_u": null,
+          "mw_p": null,
+          "interpretation": "30대 평균 3.94 vs 그 외 3.83, Cohen's d=0.13 (효과 미미); p=0.783 — N=6+18로 검정력 한계 유의."
+        },
+        {
+          "domain": "L3_NCS_v5.3",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.3333,
+          "mean_others": 3.7963,
+          "sd_30s": 0.8433,
+          "sd_others": 0.9368,
+          "t": -1.0717,
+          "p": 0.2955,
+          "test_used": "Student t-test",
+          "levene_p": 0.8376,
+          "cohen_d": -0.5052,
+          "effect_size_interpretation": "중간 효과",
+          "mw_u": null,
+          "mw_p": null,
+          "interpretation": "30대 평균 3.33 vs 그 외 3.8, Cohen's d=-0.51 (중간 효과); p=0.295 — N=6+18로 검정력 한계 유의."
+        },
+        {
+          "domain": "INT_통합실습",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.4167,
+          "mean_others": 3.9722,
+          "sd_30s": 0.9704,
+          "sd_others": 0.8484,
+          "t": -1.3429,
+          "p": 0.193,
+          "test_used": "Student t-test",
+          "levene_p": 0.5543,
+          "cohen_d": -0.633,
+          "effect_size_interpretation": "중간 효과",
+          "mw_u": 34.0,
+          "mw_p": 0.1852,
+          "interpretation": "30대 평균 3.42 vs 그 외 3.97, Cohen's d=-0.63 (중간 효과); p=0.193 — N=6+18로 검정력 한계 유의."
+        },
+        {
+          "domain": "EV_평가능력",
+          "n_30s": 6,
+          "n_others": 18,
+          "mean_30s": 3.7778,
+          "mean_others": 3.7222,
+          "sd_30s": 1.1288,
+          "sd_others": 0.6788,
+          "t": 0.1467,
+          "p": 0.8847,
+          "test_used": "Student t-test",
+          "levene_p": 0.0892,
+          "cohen_d": 0.0691,
+          "effect_size_interpretation": "효과 미미",
+          "mw_u": null,
+          "mw_p": null,
+          "interpretation": "30대 평균 3.78 vs 그 외 3.72, Cohen's d=0.07 (효과 미미); p=0.885 — N=6+18로 검정력 한계 유의."
+        }
+      ],
+      "n_30s": 6,
+      "n_others": 18
+    },
+    "satisfaction_prior_experience": {
+      "label": "만족도",
+      "policy": "이전 경험 없음 vs 있음 더미",
+      "by_domain": [
+        {
+          "domain": "dom1_수업진행",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 3.9583,
+          "mean_noexp": 3.375,
+          "t": 1.2396,
+          "p": 0.2379,
+          "cohen_d": 0.5629,
+          "effect_size_interpretation": "중간 효과"
+        },
+        {
+          "domain": "dom2_교재자료",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 3.7708,
+          "mean_noexp": 3.5417,
+          "t": 0.4327,
+          "p": 0.6751,
+          "cohen_d": 0.225,
+          "effect_size_interpretation": "작은 효과"
+        },
+        {
+          "domain": "dom3_강사역량",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 3.75,
+          "mean_noexp": 3.0834,
+          "t": 1.5032,
+          "p": 0.1565,
+          "cohen_d": 0.6692,
+          "effect_size_interpretation": "중간 효과"
+        },
+        {
+          "domain": "dom4_시설환경",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 3.8958,
+          "mean_noexp": 3.1667,
+          "t": 1.8386,
+          "p": 0.0856,
+          "cohen_d": 0.7746,
+          "effect_size_interpretation": "중간 효과"
+        },
+        {
+          "domain": "dom5_운영지원",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 3.75,
+          "mean_noexp": 3.125,
+          "t": 1.2086,
+          "p": 0.2507,
+          "cohen_d": 0.5643,
+          "effect_size_interpretation": "중간 효과"
+        },
+        {
+          "domain": "dom6_종합만족",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 3.9167,
+          "mean_noexp": 3.2917,
+          "t": 1.3074,
+          "p": 0.2136,
+          "cohen_d": 0.5826,
+          "effect_size_interpretation": "중간 효과"
+        }
+      ],
+      "n_exp": 16,
+      "n_noexp": 8
+    },
+    "achievement_prior_experience": {
+      "label": "성취도",
+      "policy": "이전 경험 없음 vs 있음 더미",
+      "by_domain": [
+        {
+          "domain": "L1_NCS_v5.1",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 3.8958,
+          "mean_noexp": 3.5833,
+          "t": 0.9188,
+          "p": 0.3764,
+          "cohen_d": 0.4252,
+          "effect_size_interpretation": "작은 효과"
+        },
+        {
+          "domain": "L2_NCS_v5.2",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 3.8958,
+          "mean_noexp": 3.7917,
+          "t": 0.2559,
+          "p": 0.8028,
+          "cohen_d": 0.1233,
+          "effect_size_interpretation": "효과 미미"
+        },
+        {
+          "domain": "L3_NCS_v5.3",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 4.0208,
+          "mean_noexp": 3.0,
+          "t": 2.5912,
+          "p": 0.0265,
+          "cohen_d": 1.2851,
+          "effect_size_interpretation": "큰 효과"
+        },
+        {
+          "domain": "INT_통합실습",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 4.0312,
+          "mean_noexp": 3.4375,
+          "t": 1.2796,
+          "p": 0.2334,
+          "cohen_d": 0.6866,
+          "effect_size_interpretation": "중간 효과"
+        },
+        {
+          "domain": "EV_평가능력",
+          "n_exp": 16,
+          "n_noexp": 8,
+          "mean_exp": 3.8125,
+          "mean_noexp": 3.5833,
+          "t": 0.556,
+          "p": 0.5912,
+          "cohen_d": 0.2879,
+          "effect_size_interpretation": "작은 효과"
+        }
+      ],
+      "n_exp": 16,
+      "n_noexp": 8
+    }
+  },
+  "correlations": {
+    "by_month": {
+      "M1": {
+        "n": 24,
+        "satTotal_x_achTotal_r": 0.474,
+        "satTotal_x_achTotal_p": 0.019,
+        "interpretation": "보통 상관",
+        "matrix_satDomain_x_achDomain": {
+          "SAT_dom1_avg": {
+            "ACH_L1_avg": {
+              "r": 0.114,
+              "p": 0.597
+            },
+            "ACH_L2_avg": {
+              "r": 0.123,
+              "p": 0.566
+            },
+            "ACH_L3_avg": {
+              "r": -0.02,
+              "p": 0.926
+            },
+            "ACH_INT_avg": {
+              "r": 0.129,
+              "p": 0.547
+            },
+            "ACH_EV_avg": {
+              "r": 0.027,
+              "p": 0.901
+            }
+          },
+          "SAT_dom2_avg": {
+            "ACH_L1_avg": {
+              "r": 0.233,
+              "p": 0.272
+            },
+            "ACH_L2_avg": {
+              "r": 0.196,
+              "p": 0.36
+            },
+            "ACH_L3_avg": {
+              "r": 0.37,
+              "p": 0.075
+            },
+            "ACH_INT_avg": {
+              "r": 0.492,
+              "p": 0.015
+            },
+            "ACH_EV_avg": {
+              "r": 0.16,
+              "p": 0.455
+            }
+          },
+          "SAT_dom3_avg": {
+            "ACH_L1_avg": {
+              "r": 0.273,
+              "p": 0.196
+            },
+            "ACH_L2_avg": {
+              "r": 0.239,
+              "p": 0.26
+            },
+            "ACH_L3_avg": {
+              "r": 0.291,
+              "p": 0.168
+            },
+            "ACH_INT_avg": {
+              "r": 0.33,
+              "p": 0.115
+            },
+            "ACH_EV_avg": {
+              "r": 0.229,
+              "p": 0.282
+            }
+          },
+          "SAT_dom4_avg": {
+            "ACH_L1_avg": {
+              "r": 0.217,
+              "p": 0.309
+            },
+            "ACH_L2_avg": {
+              "r": 0.246,
+              "p": 0.246
+            },
+            "ACH_L3_avg": {
+              "r": 0.383,
+              "p": 0.065
+            },
+            "ACH_INT_avg": {
+              "r": 0.279,
+              "p": 0.187
+            },
+            "ACH_EV_avg": {
+              "r": 0.325,
+              "p": 0.121
+            }
+          },
+          "SAT_dom5_avg": {
+            "ACH_L1_avg": {
+              "r": 0.436,
+              "p": 0.033
+            },
+            "ACH_L2_avg": {
+              "r": 0.398,
+              "p": 0.054
+            },
+            "ACH_L3_avg": {
+              "r": 0.483,
+              "p": 0.017
+            },
+            "ACH_INT_avg": {
+              "r": 0.402,
+              "p": 0.051
+            },
+            "ACH_EV_avg": {
+              "r": 0.338,
+              "p": 0.106
+            }
+          },
+          "SAT_dom6_avg": {
+            "ACH_L1_avg": {
+              "r": 0.487,
+              "p": 0.016
+            },
+            "ACH_L2_avg": {
+              "r": 0.474,
+              "p": 0.019
+            },
+            "ACH_L3_avg": {
+              "r": 0.313,
+              "p": 0.136
+            },
+            "ACH_INT_avg": {
+              "r": 0.373,
+              "p": 0.073
+            },
+            "ACH_EV_avg": {
+              "r": 0.38,
+              "p": 0.067
+            }
+          }
+        }
+      },
+      "M2": {
+        "n": 24,
+        "satTotal_x_achTotal_r": 0.367,
+        "satTotal_x_achTotal_p": 0.077,
+        "interpretation": "보통 상관",
+        "matrix_satDomain_x_achDomain": {
+          "SAT_dom1_avg": {
+            "ACH_L1_avg": {
+              "r": -0.03,
+              "p": 0.89
+            },
+            "ACH_L2_avg": {
+              "r": 0.019,
+              "p": 0.93
+            },
+            "ACH_L3_avg": {
+              "r": -0.001,
+              "p": 0.997
+            },
+            "ACH_INT_avg": {
+              "r": 0.122,
+              "p": 0.57
+            },
+            "ACH_EV_avg": {
+              "r": 0.04,
+              "p": 0.852
+            }
+          },
+          "SAT_dom2_avg": {
+            "ACH_L1_avg": {
+              "r": 0.022,
+              "p": 0.918
+            },
+            "ACH_L2_avg": {
+              "r": 0.153,
+              "p": 0.476
+            },
+            "ACH_L3_avg": {
+              "r": 0.246,
+              "p": 0.246
+            },
+            "ACH_INT_avg": {
+              "r": 0.165,
+              "p": 0.442
+            },
+            "ACH_EV_avg": {
+              "r": 0.082,
+              "p": 0.705
+            }
+          },
+          "SAT_dom3_avg": {
+            "ACH_L1_avg": {
+              "r": -0.039,
+              "p": 0.857
+            },
+            "ACH_L2_avg": {
+              "r": 0.4,
+              "p": 0.053
+            },
+            "ACH_L3_avg": {
+              "r": 0.306,
+              "p": 0.146
+            },
+            "ACH_INT_avg": {
+              "r": 0.276,
+              "p": 0.192
+            },
+            "ACH_EV_avg": {
+              "r": 0.269,
+              "p": 0.203
+            }
+          },
+          "SAT_dom4_avg": {
+            "ACH_L1_avg": {
+              "r": 0.223,
+              "p": 0.294
+            },
+            "ACH_L2_avg": {
+              "r": 0.425,
+              "p": 0.038
+            },
+            "ACH_L3_avg": {
+              "r": 0.425,
+              "p": 0.039
+            },
+            "ACH_INT_avg": {
+              "r": 0.283,
+              "p": 0.18
+            },
+            "ACH_EV_avg": {
+              "r": 0.382,
+              "p": 0.066
+            }
+          },
+          "SAT_dom5_avg": {
+            "ACH_L1_avg": {
+              "r": 0.202,
+              "p": 0.344
+            },
+            "ACH_L2_avg": {
+              "r": 0.33,
+              "p": 0.115
+            },
+            "ACH_L3_avg": {
+              "r": 0.224,
+              "p": 0.293
+            },
+            "ACH_INT_avg": {
+              "r": 0.478,
+              "p": 0.018
+            },
+            "ACH_EV_avg": {
+              "r": 0.24,
+              "p": 0.26
+            }
+          },
+          "SAT_dom6_avg": {
+            "ACH_L1_avg": {
+              "r": 0.453,
+              "p": 0.026
+            },
+            "ACH_L2_avg": {
+              "r": 0.395,
+              "p": 0.056
+            },
+            "ACH_L3_avg": {
+              "r": 0.387,
+              "p": 0.061
+            },
+            "ACH_INT_avg": {
+              "r": 0.294,
+              "p": 0.164
+            },
+            "ACH_EV_avg": {
+              "r": 0.169,
+              "p": 0.431
+            }
+          }
+        }
+      },
+      "M3": {
+        "n": 24,
+        "satTotal_x_achTotal_r": 0.464,
+        "satTotal_x_achTotal_p": 0.022,
+        "interpretation": "보통 상관",
+        "matrix_satDomain_x_achDomain": {
+          "SAT_dom1_avg": {
+            "ACH_L1_avg": {
+              "r": 0.165,
+              "p": 0.441
+            },
+            "ACH_L2_avg": {
+              "r": 0.255,
+              "p": 0.23
+            },
+            "ACH_L3_avg": {
+              "r": 0.138,
+              "p": 0.519
+            },
+            "ACH_INT_avg": {
+              "r": 0.342,
+              "p": 0.102
+            },
+            "ACH_EV_avg": {
+              "r": 0.33,
+              "p": 0.115
+            }
+          },
+          "SAT_dom2_avg": {
+            "ACH_L1_avg": {
+              "r": 0.113,
+              "p": 0.598
+            },
+            "ACH_L2_avg": {
+              "r": 0.36,
+              "p": 0.084
+            },
+            "ACH_L3_avg": {
+              "r": 0.199,
+              "p": 0.352
+            },
+            "ACH_INT_avg": {
+              "r": 0.281,
+              "p": 0.184
+            },
+            "ACH_EV_avg": {
+              "r": 0.065,
+              "p": 0.763
+            }
+          },
+          "SAT_dom3_avg": {
+            "ACH_L1_avg": {
+              "r": -0.021,
+              "p": 0.923
+            },
+            "ACH_L2_avg": {
+              "r": 0.153,
+              "p": 0.476
+            },
+            "ACH_L3_avg": {
+              "r": 0.54,
+              "p": 0.006
+            },
+            "ACH_INT_avg": {
+              "r": 0.456,
+              "p": 0.025
+            },
+            "ACH_EV_avg": {
+              "r": 0.186,
+              "p": 0.384
+            }
+          },
+          "SAT_dom4_avg": {
+            "ACH_L1_avg": {
+              "r": 0.316,
+              "p": 0.132
+            },
+            "ACH_L2_avg": {
+              "r": 0.454,
+              "p": 0.026
+            },
+            "ACH_L3_avg": {
+              "r": 0.379,
+              "p": 0.068
+            },
+            "ACH_INT_avg": {
+              "r": 0.351,
+              "p": 0.092
+            },
+            "ACH_EV_avg": {
+              "r": 0.432,
+              "p": 0.035
+            }
+          },
+          "SAT_dom5_avg": {
+            "ACH_L1_avg": {
+              "r": 0.119,
+              "p": 0.579
+            },
+            "ACH_L2_avg": {
+              "r": 0.323,
+              "p": 0.123
+            },
+            "ACH_L3_avg": {
+              "r": 0.31,
+              "p": 0.14
+            },
+            "ACH_INT_avg": {
+              "r": 0.383,
+              "p": 0.065
+            },
+            "ACH_EV_avg": {
+              "r": 0.212,
+              "p": 0.319
+            }
+          },
+          "SAT_dom6_avg": {
+            "ACH_L1_avg": {
+              "r": 0.246,
+              "p": 0.246
+            },
+            "ACH_L2_avg": {
+              "r": 0.349,
+              "p": 0.095
+            },
+            "ACH_L3_avg": {
+              "r": 0.38,
+              "p": 0.067
+            },
+            "ACH_INT_avg": {
+              "r": 0.312,
+              "p": 0.137
+            },
+            "ACH_EV_avg": {
+              "r": 0.3,
+              "p": 0.154
+            }
+          }
+        }
+      }
+    },
+    "pooled": {
+      "n": 72,
+      "satTotal_x_achTotal_r": 0.379,
+      "satTotal_x_achTotal_p": 0.001,
+      "interpretation": "보통 상관",
+      "note": "동일 응답자 반복 측정 풀링 → 독립성 위배 가능 (참고용)"
+    },
+    "autocorrelation": {
+      "satisfaction": {
+        "M1_M2": {
+          "n": 24,
+          "r": 0.969,
+          "p": 0.0,
+          "interpretation": "매우 강한 상관"
+        },
+        "M2_M3": {
+          "n": 24,
+          "r": 0.972,
+          "p": 0.0,
+          "interpretation": "매우 강한 상관"
+        },
+        "M1_M3": {
+          "n": 24,
+          "r": 0.979,
+          "p": 0.0,
+          "interpretation": "매우 강한 상관"
+        }
+      },
+      "achievement": {
+        "M1_M2": {
+          "n": 24,
+          "r": 0.89,
+          "p": 0.0,
+          "interpretation": "매우 강한 상관"
+        },
+        "M2_M3": {
+          "n": 24,
+          "r": 0.898,
+          "p": 0.0,
+          "interpretation": "매우 강한 상관"
+        },
+        "M1_M3": {
+          "n": 24,
+          "r": 0.888,
+          "p": 0.0,
+          "interpretation": "매우 강한 상관"
+        }
+      }
+    }
+  },
+  "longitudinal": {
+    "satisfaction": {
+      "label": "만족도",
+      "by_domain": {
+        "dom1_수업진행": {
+          "means_by_month": {
+            "M1": 3.5,
+            "M2": 3.6389,
+            "M3": 3.7639
+          },
+          "sds_by_month": {
+            "M1": 1.1293,
+            "M2": 1.1544,
+            "M3": 1.0517
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 1.3342,
+              "p": 0.1952,
+              "cohen_dz": 0.2723,
+              "mean_diff": 0.1389,
+              "ci95_diff": [
+                -0.0651,
+                0.3429
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 1.0715,
+              "p": 0.2951,
+              "cohen_dz": 0.2187,
+              "mean_diff": 0.125,
+              "ci95_diff": [
+                -0.1037,
+                0.3537
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 2.6315,
+              "p": 0.0149,
+              "cohen_dz": 0.5372,
+              "mean_diff": 0.2639,
+              "ci95_diff": [
+                0.0673,
+                0.4604
+              ]
+            }
+          },
+          "friedman_p": 0.097,
+          "eta_squared_pseudo_oneway": 0.01,
+          "trend": "단조 상승"
+        },
+        "dom2_교재자료": {
+          "means_by_month": {
+            "M1": 3.5,
+            "M2": 3.6667,
+            "M3": 3.6944
+          },
+          "sds_by_month": {
+            "M1": 1.0215,
+            "M2": 1.163,
+            "M3": 1.002
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 1.5697,
+              "p": 0.1301,
+              "cohen_dz": 0.3204,
+              "mean_diff": 0.1667,
+              "ci95_diff": [
+                -0.0414,
+                0.3748
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 0.2668,
+              "p": 0.792,
+              "cohen_dz": 0.0545,
+              "mean_diff": 0.0278,
+              "ci95_diff": [
+                -0.1763,
+                0.2318
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 2.1714,
+              "p": 0.0405,
+              "cohen_dz": 0.4432,
+              "mean_diff": 0.1944,
+              "ci95_diff": [
+                0.0189,
+                0.3699
+              ]
+            }
+          },
+          "friedman_p": 0.151,
+          "eta_squared_pseudo_oneway": 0.007,
+          "trend": "단조 상승"
+        },
+        "dom3_강사역량": {
+          "means_by_month": {
+            "M1": 3.3333,
+            "M2": 3.4306,
+            "M3": 3.5278
+          },
+          "sds_by_month": {
+            "M1": 1.163,
+            "M2": 1.0834,
+            "M3": 1.0258
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 0.7616,
+              "p": 0.454,
+              "cohen_dz": 0.1555,
+              "mean_diff": 0.0972,
+              "ci95_diff": [
+                -0.153,
+                0.3474
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 1.1273,
+              "p": 0.2713,
+              "cohen_dz": 0.2301,
+              "mean_diff": 0.0972,
+              "ci95_diff": [
+                -0.0718,
+                0.2663
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 1.7719,
+              "p": 0.0897,
+              "cohen_dz": 0.3617,
+              "mean_diff": 0.1945,
+              "ci95_diff": [
+                -0.0206,
+                0.4096
+              ]
+            }
+          },
+          "friedman_p": 0.411,
+          "eta_squared_pseudo_oneway": 0.005,
+          "trend": "단조 상승"
+        },
+        "dom4_시설환경": {
+          "means_by_month": {
+            "M1": 3.6389,
+            "M2": 3.5972,
+            "M3": 3.6528
+          },
+          "sds_by_month": {
+            "M1": 1.1751,
+            "M2": 1.1292,
+            "M3": 0.9853
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": -0.3312,
+              "p": 0.7435,
+              "cohen_dz": -0.0676,
+              "mean_diff": -0.0417,
+              "ci95_diff": [
+                -0.2882,
+                0.2049
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 0.5948,
+              "p": 0.5578,
+              "cohen_dz": 0.1214,
+              "mean_diff": 0.0555,
+              "ci95_diff": [
+                -0.1275,
+                0.2386
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 0.1179,
+              "p": 0.9072,
+              "cohen_dz": 0.0241,
+              "mean_diff": 0.0139,
+              "ci95_diff": [
+                -0.217,
+                0.2448
+              ]
+            }
+          },
+          "friedman_p": 0.437,
+          "eta_squared_pseudo_oneway": 0.0,
+          "trend": "평탄"
+        },
+        "dom5_운영지원": {
+          "means_by_month": {
+            "M1": 3.2639,
+            "M2": 3.4861,
+            "M3": 3.5417
+          },
+          "sds_by_month": {
+            "M1": 1.0812,
+            "M2": 1.1795,
+            "M3": 1.1242
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 1.7367,
+              "p": 0.0958,
+              "cohen_dz": 0.3545,
+              "mean_diff": 0.2222,
+              "ci95_diff": [
+                -0.0286,
+                0.473
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 0.5816,
+              "p": 0.5665,
+              "cohen_dz": 0.1187,
+              "mean_diff": 0.0556,
+              "ci95_diff": [
+                -0.1317,
+                0.2428
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 2.5857,
+              "p": 0.0165,
+              "cohen_dz": 0.5278,
+              "mean_diff": 0.2778,
+              "ci95_diff": [
+                0.0672,
+                0.4883
+              ]
+            }
+          },
+          "friedman_p": 0.004,
+          "eta_squared_pseudo_oneway": 0.012,
+          "trend": "단조 상승"
+        },
+        "dom6_종합만족": {
+          "means_by_month": {
+            "M1": 3.5139,
+            "M2": 3.7778,
+            "M3": 3.7083
+          },
+          "sds_by_month": {
+            "M1": 1.0811,
+            "M2": 1.0798,
+            "M3": 1.0915
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 2.1342,
+              "p": 0.0437,
+              "cohen_dz": 0.4356,
+              "mean_diff": 0.2639,
+              "ci95_diff": [
+                0.0215,
+                0.5062
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": -0.6791,
+              "p": 0.5039,
+              "cohen_dz": -0.1386,
+              "mean_diff": -0.0694,
+              "ci95_diff": [
+                -0.2699,
+                0.131
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 1.9415,
+              "p": 0.0646,
+              "cohen_dz": 0.3963,
+              "mean_diff": 0.1944,
+              "ci95_diff": [
+                -0.0019,
+                0.3907
+              ]
+            }
+          },
+          "friedman_p": 0.134,
+          "eta_squared_pseudo_oneway": 0.011,
+          "trend": "역U(M2 정점 후 하락)"
+        }
+      }
+    },
+    "achievement": {
+      "label": "성취도",
+      "by_domain": {
+        "L1_NCS_v5.1": {
+          "means_by_month": {
+            "M1": 2.6111,
+            "M2": 3.3889,
+            "M3": 3.7917
+          },
+          "sds_by_month": {
+            "M1": 0.7904,
+            "M2": 0.936,
+            "M3": 0.7343
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 6.234,
+              "p": 0.0,
+              "cohen_dz": 1.2725,
+              "mean_diff": 0.7778,
+              "ci95_diff": [
+                0.5332,
+                1.0223
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 3.2153,
+              "p": 0.0038,
+              "cohen_dz": 0.6563,
+              "mean_diff": 0.4028,
+              "ci95_diff": [
+                0.1573,
+                0.6483
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 12.8461,
+              "p": 0.0,
+              "cohen_dz": 2.6222,
+              "mean_diff": 1.1805,
+              "ci95_diff": [
+                1.0004,
+                1.3607
+              ]
+            }
+          },
+          "friedman_p": 0.0,
+          "eta_squared_pseudo_oneway": 0.269,
+          "trend": "단조 상승"
+        },
+        "L2_NCS_v5.2": {
+          "means_by_month": {
+            "M1": 2.1389,
+            "M2": 3.3889,
+            "M3": 3.8611
+          },
+          "sds_by_month": {
+            "M1": 0.798,
+            "M2": 0.7334,
+            "M3": 0.8278
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 11.7212,
+              "p": 0.0,
+              "cohen_dz": 2.3926,
+              "mean_diff": 1.25,
+              "ci95_diff": [
+                1.041,
+                1.459
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 5.0274,
+              "p": 0.0,
+              "cohen_dz": 1.0262,
+              "mean_diff": 0.4722,
+              "ci95_diff": [
+                0.2881,
+                0.6563
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 15.2534,
+              "p": 0.0,
+              "cohen_dz": 3.1136,
+              "mean_diff": 1.7222,
+              "ci95_diff": [
+                1.5009,
+                1.9435
+              ]
+            }
+          },
+          "friedman_p": 0.0,
+          "eta_squared_pseudo_oneway": 0.471,
+          "trend": "단조 상승"
+        },
+        "L3_NCS_v5.3": {
+          "means_by_month": {
+            "M1": 1.9722,
+            "M2": 2.8056,
+            "M3": 3.6806
+          },
+          "sds_by_month": {
+            "M1": 0.8564,
+            "M2": 0.9776,
+            "M3": 0.9194
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 5.8738,
+              "p": 0.0,
+              "cohen_dz": 1.199,
+              "mean_diff": 0.8333,
+              "ci95_diff": [
+                0.5553,
+                1.1114
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 6.5145,
+              "p": 0.0,
+              "cohen_dz": 1.3298,
+              "mean_diff": 0.875,
+              "ci95_diff": [
+                0.6117,
+                1.1383
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 11.0556,
+              "p": 0.0,
+              "cohen_dz": 2.2567,
+              "mean_diff": 1.7083,
+              "ci95_diff": [
+                1.4055,
+                2.0112
+              ]
+            }
+          },
+          "friedman_p": 0.0,
+          "eta_squared_pseudo_oneway": 0.375,
+          "trend": "단조 상승"
+        },
+        "INT_통합실습": {
+          "means_by_month": {
+            "M1": 2.4583,
+            "M2": 3.2083,
+            "M3": 3.8333
+          },
+          "sds_by_month": {
+            "M1": 0.7929,
+            "M2": 1.0206,
+            "M3": 0.8928
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 4.7958,
+              "p": 0.0001,
+              "cohen_dz": 0.9789,
+              "mean_diff": 0.75,
+              "ci95_diff": [
+                0.4435,
+                1.0565
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 5.0,
+              "p": 0.0,
+              "cohen_dz": 1.0206,
+              "mean_diff": 0.625,
+              "ci95_diff": [
+                0.38,
+                0.87
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 8.5956,
+              "p": 0.0,
+              "cohen_dz": 1.7546,
+              "mean_diff": 1.375,
+              "ci95_diff": [
+                1.0615,
+                1.6885
+              ]
+            }
+          },
+          "friedman_p": 0.0,
+          "eta_squared_pseudo_oneway": 0.286,
+          "trend": "단조 상승"
+        },
+        "EV_평가능력": {
+          "means_by_month": {
+            "M1": 2.6944,
+            "M2": 3.2222,
+            "M3": 3.7361
+          },
+          "sds_by_month": {
+            "M1": 0.798,
+            "M2": 0.8663,
+            "M3": 0.7862
+          },
+          "paired_tests": {
+            "M1_to_M2": {
+              "n_pairs": 24,
+              "t": 5.0702,
+              "p": 0.0,
+              "cohen_dz": 1.035,
+              "mean_diff": 0.5278,
+              "ci95_diff": [
+                0.3238,
+                0.7318
+              ]
+            },
+            "M2_to_M3": {
+              "n_pairs": 24,
+              "t": 4.6016,
+              "p": 0.0001,
+              "cohen_dz": 0.9393,
+              "mean_diff": 0.5139,
+              "ci95_diff": [
+                0.295,
+                0.7328
+              ]
+            },
+            "M1_to_M3": {
+              "n_pairs": 24,
+              "t": 12.854,
+              "p": 0.0,
+              "cohen_dz": 2.6238,
+              "mean_diff": 1.0417,
+              "ci95_diff": [
+                0.8828,
+                1.2005
+              ]
+            }
+          },
+          "friedman_p": 0.0,
+          "eta_squared_pseudo_oneway": 0.22,
+          "trend": "단조 상승"
+        }
+      }
+    }
+  },
+  "r022_recovery_case": {
+    "respondent_id": "R022",
+    "anonymized_label": "익명-A (학습 부진→회복 사례)",
+    "satisfaction_by_month_domain": {
+      "M1": {
+        "dom1_수업진행": 1.0,
+        "dom2_교재자료": 1.3333,
+        "dom3_강사역량": 1.0,
+        "dom4_시설환경": 1.3333,
+        "dom5_운영지원": 1.0,
+        "dom6_종합만족": 1.6667,
+        "row_mean": 1.2222
+      },
+      "M2": {
+        "dom1_수업진행": 1.3333,
+        "dom2_교재자료": 1.3333,
+        "dom3_강사역량": 1.0,
+        "dom4_시설환경": 1.0,
+        "dom5_운영지원": 1.0,
+        "dom6_종합만족": 2.3333,
+        "row_mean": 1.3333
+      },
+      "M3": {
+        "dom1_수업진행": 1.0,
+        "dom2_교재자료": 1.6667,
+        "dom3_강사역량": 2.0,
+        "dom4_시설환경": 1.6667,
+        "dom5_운영지원": 1.3333,
+        "dom6_종합만족": 2.6667,
+        "row_mean": 1.7222
+      }
+    },
+    "achievement_by_month_domain": {
+      "M1": {
+        "L1_NCS_v5.1": 1.6667,
+        "L2_NCS_v5.2": 1.0,
+        "L3_NCS_v5.3": 1.0,
+        "INT_통합실습": 1.5,
+        "EV_평가능력": 1.3333,
+        "row_mean": 1.3
+      },
+      "M2": {
+        "L1_NCS_v5.1": 2.6667,
+        "L2_NCS_v5.2": 2.0,
+        "L3_NCS_v5.3": 1.3333,
+        "INT_통합실습": 1.0,
+        "EV_평가능력": 2.3333,
+        "row_mean": 1.8667
+      },
+      "M3": {
+        "L1_NCS_v5.1": 3.0,
+        "L2_NCS_v5.2": 1.6667,
+        "L3_NCS_v5.3": 2.6667,
+        "INT_통합실습": 2.0,
+        "EV_평가능력": 2.3333,
+        "row_mean": 2.3333
+      }
+    },
+    "narrative": "R022(익명-A)는 M1·M2 시점에서 만족도 row_mean이 IQR 하단 밖(1.22, 1.33)으로 이상치 플래그가 발생했으나, M3에 정상 수준으로 회복한 종단 회복 케이스. 발표 시 학습 부진 → 강사·기관 개입 효과 사례로 활용 가능."
+  },
+  "caveats": [
+    "N=24(시점당) → 검정력(power) 낮음. p값 단독 의존 금지, 효과크기·신뢰구간과 함께 해석.",
+    "30대(N=6) vs 그 외(N=18) 더미는 caveat 옵션 (b) 채택 결과로, 응답자 단위(N=24)에서 '20대 미만'(N=1)·'40대'(N=3)·'50대 이상'(N=3) 미세 비교는 검정력 한계로 보류. (참고: 관측 단위 N=72로 보면 동일 그룹이 각 3·9·9이나 통계 비교 단위는 응답자.)",
+    "H2 만족도 18문항 모두 정문항 → acquiescence 검출 불가. Cronbach α 해석 시 domain_pooled_sd 동반 확인 필요.",
+    "R022(익명-A) M1·M2 이상치 보존 상태로 통계 산출 — 종단 회복 케이스 가치 보존. 민감도 분석은 Step 5 시각화 시 별도 확인.",
+    "동일 응답자 3시점 반복 측정 풀링 상관은 독립성 위배 가능 → 시점별 상관을 우선 해석.",
+    "Friedman 비모수 + paired t-test 병행 — 정규성 가정 위배 가능 표본 크기에 대응."
+  ],
+  "learning_unit_insights": [
+    {
+      "learning_unit": "학습1 (NCS 능력단위 2001020231_23v5.1)",
+      "scope": "프로그래밍 기초 — 1개월차 중점",
+      "data_evidence": "M1=2.6111 → M2=3.3889 → M3=3.7917 (추이=단조 상승, M1→M3 d_z=2.6222, η²(유사)=0.269, Friedman p=0.0)",
+      "hrd_interpretation": "학습1 (NCS 능력단위 2001020231_23v5.1)은 시점이 진행될수록 평균이 단조 상승했으며 M1→M3 효과크기 d_z=2.6222(큰 효과). 훈련 설계의 누적 효과가 작동하고 있음을 시사.",
+      "recommended_action": "현재 운영 유지. 차수 표준 운영 케이스로 활용 가능.",
+      "raw": {
+        "trend": "단조 상승",
+        "M1_to_M3_dz": 2.6222,
+        "eta2_pseudo": 0.269,
+        "friedman_p": 0.0,
+        "means_by_month": {
+          "M1": 2.6111,
+          "M2": 3.3889,
+          "M3": 3.7917
+        }
+      }
+    },
+    {
+      "learning_unit": "학습2 (NCS 능력단위 2001020231_23v5.2)",
+      "scope": "응용·중급 — 2개월차 중점",
+      "data_evidence": "M1=2.1389 → M2=3.3889 → M3=3.8611 (추이=단조 상승, M1→M3 d_z=3.1136, η²(유사)=0.471, Friedman p=0.0)",
+      "hrd_interpretation": "학습2 (NCS 능력단위 2001020231_23v5.2)은 시점이 진행될수록 평균이 단조 상승했으며 M1→M3 효과크기 d_z=3.1136(큰 효과). 훈련 설계의 누적 효과가 작동하고 있음을 시사.",
+      "recommended_action": "현재 운영 유지. 차수 표준 운영 케이스로 활용 가능.",
+      "raw": {
+        "trend": "단조 상승",
+        "M1_to_M3_dz": 3.1136,
+        "eta2_pseudo": 0.471,
+        "friedman_p": 0.0,
+        "means_by_month": {
+          "M1": 2.1389,
+          "M2": 3.3889,
+          "M3": 3.8611
+        }
+      }
+    },
+    {
+      "learning_unit": "학습3 (NCS 능력단위 2001020231_23v5.3)",
+      "scope": "심화·통합 — 3개월차 중점",
+      "data_evidence": "M1=1.9722 → M2=2.8056 → M3=3.6806 (추이=단조 상승, M1→M3 d_z=2.2567, η²(유사)=0.375, Friedman p=0.0). 절대 도달 수준은 L1(3.79)·L2(3.86)보다 0.11~0.18점 낮음. 이전 경험 유무 비교에서 L3 d=1.29(p=0.027)로 5개 도메인 중 격차 최대.",
+      "hrd_interpretation": "학습3은 종단 효과는 확인되나(d_z=2.26) 최종 도달 평균이 다른 두 단계보다 낮고, 사전 프로그래밍 경험 유무가 결과를 가장 크게 좌우(L1 d=0.43, L2 d=0.12 vs L3 d=1.29). 심화 콘텐츠 자체보다 입과자 사전 역량 분포가 결과 격차의 주요 동인. N=8(무경험자) 한계로 효과크기 신뢰구간은 넓으므로 차기 차수 N 확보 후 재확인 필요.",
+      "recommended_action": "L1·L2와 차별화된 보강 액션 3건: ① 무경험자 대상 L3 진입 전 사전 코드 리뷰 세션(2~4시간) 신설, ② L3 내 페어 프로그래밍·경험자 멘토링 짝매칭 도입, ③ 차기 차수 모집 시 사전 경험 균형 비율을 입과 기준으로 명문화(현재 무경험자 비중 33%). 단, N=24·N=8 표본 한계로 가설 단계임을 차기 차수 1개월차에 재검정 권고.",
+      "raw": {
+        "trend": "단조 상승",
+        "M1_to_M3_dz": 2.2567,
+        "eta2_pseudo": 0.375,
+        "friedman_p": 0.0,
+        "means_by_month": {
+          "M1": 1.9722,
+          "M2": 2.8056,
+          "M3": 3.6806
+        }
+      }
+    }
+  ],
+  "key_figures": {
+    "satisfaction_total_mean_5pt": 3.5687,
+    "achievement_total_mean_5pt": 3.1194,
+    "sat_x_ach_pooled_r": 0.379,
+    "max_longitudinal_unit": "학습2 (NCS 능력단위 2001020231_23v5.2)",
+    "max_longitudinal_dz": 3.114,
+    "max_group_diff_label": "achievement_prior_experience / L3_NCS_v5.3",
+    "max_group_diff_d": 1.285
+  }
+}

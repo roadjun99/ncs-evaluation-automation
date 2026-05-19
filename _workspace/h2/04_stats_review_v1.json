@@ -1,0 +1,69 @@
+{
+  "reviewer": "stats-reviewer",
+  "produced_at": "2026-05-19",
+  "target": [
+    "_workspace/h2/04_stats_v1.py",
+    "_workspace/h2/04_stats_v1.json",
+    "output/h2/stats_report_v1.md"
+  ],
+  "verdict": "conditional",
+  "checks": [
+    {
+      "item": "1. 검정 선택 적절성",
+      "result": "pass",
+      "evidence": "종단 비교는 응답자 매칭된 paired t-test + Friedman 비모수 병행(N=24 정규성 가정 위배 대비). 집단 비교는 Levene 등분산 검정 후 Student/Welch 자동 선택 + 정규성(Shapiro) 위배 시 Mann-Whitney U 병행 산출. group_compare_prior_experience는 Welch 기본 적용. paired_test는 응답자 매칭(respondent_id pivot)으로 종단성 보존.",
+      "recommendation": "현행 유지. 단, prior_experience 분기는 Levene 검증 없이 Welch 고정인데 N=16 vs N=8 비대칭 대비 안전한 선택으로 수용 가능."
+    },
+    {
+      "item": "2. 효과크기 동반 보고",
+      "result": "conditional",
+      "evidence": "Cohen's d / d_z / η² 모두 p값과 함께 보고됨. d_z=3.11(L2 M1→M3)은 N=24 + 동일 응답자 paired 설계 특성상 분모(SD of diff)가 작아 과대 추정될 수 있는 값이나, 보고서 caveats #1에서 검정력 한계를 명시.",
+      "recommendation": "효과크기 자체의 신뢰구간(d, d_z의 부트스트랩 CI 등)이 없음. mean_diff CI95만 존재. v2 또는 차기 사이클에서 d_z bootstrap 95% CI 추가 권고(예: d_z=3.11일 때 CI [2.10, 4.20] 정도의 폭). 발표 BOX 1에서 d_z=3.11을 '압도적'이라 표기했는데, '응답자 매칭 paired 설계 + N=24의 분모 안정성 한계로 절대값보다 변화 일관성에 주목'이라는 단서 추가 권고."
+    },
+    {
+      "item": "3. 신뢰도 α + 도메인 SD 병기 (caveat b)",
+      "result": "pass",
+      "evidence": "reliability.satisfaction / achievement 모든 33개 셀(만족도 6도메인×3시점 + 성취도 5도메인×3시점)에 alpha + domain_pooled_sd 동반. M1 INT_통합실습 α=0.507 경고 1건 명시. α≥0.9 셀(M2 5건)은 '공선성 점검 권고' 라벨 자동 부여.",
+      "recommendation": "현행 충분. 다만 INT_통합실습 k=2 구조 한계는 보고서 §4.2 각주에 있으니 통계적 결함 아님(Spearman-Brown 보정 d_z를 제시하면 더 좋겠으나 사이클 부담 고려 시 차기로 이월 가능)."
+    },
+    {
+      "item": "4. 다중비교 보정",
+      "result": "conditional",
+      "evidence": "종단 6도메인(만족도)×3쌍 paired + 5도메인(성취도)×3쌍 paired = 33 paired tests, 집단비교 4블록×6/5도메인 = 22 t-tests, 상관행렬 6×5=30 셀×3시점=90 상관 등 다중 검정 수행. 그러나 Bonferroni/FDR 보정 미적용 + caveats에 다중비교 보정 누락 명시 없음.",
+      "recommendation": "[blocker는 아님, 강한 보강 권고] caveat에 '다중비교 보정 미적용 — 보고된 p값은 가족별 오류율 미보정. 본 분석은 탐색적(exploratory)이므로 효과크기 우선 해석' 명시 필수. 또는 핵심 종단 효과(L1/L2/L3 d_z) 3건에 한해 Bonferroni 보정 p값(α/3=0.0167) 동반 표기 권고. dom6_종합만족 M1→M3 p=0.0646은 보정 시 비유의 → 본문 §7.2 '역U' 해석 톤 다운 필요."
+    },
+    {
+      "item": "5. 표본 한계 + 검정력 명시",
+      "result": "conditional",
+      "evidence": "caveats #1에 'N=24 검정력 낮음, p값 단독 의존 금지, 효과크기·신뢰구간 함께' 명시. 보고서 §9 1항에서도 반복 언급. 단, 사전 검정력(power) 수치(예: paired d=0.5 검출 시 power≈0.45) 미산출.",
+      "recommendation": "발표용으로는 현재 caveat 수준 충분. 부록에 'paired t-test N=24에서 검출 가능 최소 d_z 추정: α=0.05·power=0.80 기준 d_z≈0.60' 1줄 정도 추가하면 검정력 한계의 정량성 강화. 효과크기 CI는 항목 2 참조."
+    },
+    {
+      "item": "6. 30대 더미 (caveat a 옵션 b)",
+      "result": "pass",
+      "evidence": "group_compare_30s_vs_others에서 is_30s = (age_group == '30대').astype(int)로 정확히 구현, n_30s=6 / n_others=18로 인구통계(30대=6, 합산 18)와 일치. policy 문자열에도 'caveat 권고 옵션 b' 명시. 보고서 §5.1 표 헤더에서 caveat 출처 적시.",
+      "recommendation": "현행 정확. 단 스크립트 caveats #2 문자열에서 '20대 미만(N=3)·40대(N=9)·50대 이상(N=9)'으로 표기되었는데 실제는 '20대 미만 N=1, 40대 N=3, 50대 이상 N=3'(보고서 §2와 일치)임. 머신리더블 JSON caveats 문자열의 N 수치 오타 1건 수정 필요(통계 산출 자체는 정확, 문서 일관성 결함)."
+    },
+    {
+      "item": "7. 상관 보고: r값 95% CI / 표본 한계 표기",
+      "result": "conditional",
+      "evidence": "correlations.by_month에 r, p, interpretation 보고. 풀링 상관에는 'note: 동일 응답자 반복 측정 풀링 → 독립성 위배 가능 (참고용)' 명시. 종단 자기상관(M1↔M2/M2↔M3/M1↔M3) 별도 산출. r에 대한 95% CI(Fisher z 변환) 미산출.",
+      "recommendation": "Fisher z 기반 r의 95% CI 추가 권고: N=24에서 r=0.47이면 CI≈[0.07, 0.74]로 폭이 넓음. 발표 BOX 2에서 r=0.37~0.47을 '보통 상관'으로 단정하는 톤은 신뢰구간 폭 감안 시 '보통 상관 가능성, 단 CI 폭 넓어 추정 불확실' 정도가 안전. 풀링 상관 r=0.38의 독립성 위배 단서는 적절히 처리됨."
+    },
+    {
+      "item": "8. 종단 자기상관 측정 방법",
+      "result": "pass",
+      "evidence": "correlations.autocorrelation에서 SAT_total / ACH_total 각각에 대해 (M1,M2)/(M2,M3)/(M1,M3) 응답자 단위 pivot 후 dropna 매칭 + Pearson r 산출. 보고서 §6.3에서 SAT r=0.97~0.98, ACH r=0.89~0.90으로 '상대 순위 안정성' 해석 적절.",
+      "recommendation": "Pearson 사용은 합당(척도 평균값=연속). 다만 SAT r=0.97~0.98은 매우 높아 응답자 특성(개인 기준선) 고정성을 시사하므로, 추후 ICC(intra-class correlation) 산출하면 신뢰도 관점에서 더 풍부한 해석 가능. 현 사이클에서는 Pearson 적정."
+    }
+  ],
+  "blockers": [],
+  "minor_issues": [
+    "caveat #2 문자열의 연령대 N 수치 오타: '20대 미만(N=3)·40대(N=9)·50대 이상(N=9)' → 실제 '20대 미만(N=1)·40대(N=3)·50대 이상(N=3)'. 04_stats_v1.json + 04_stats_v1.py 동시 수정 필요.",
+    "다중비교 보정 미적용을 caveats에 명시 누락. exploratory 분석 단서 1줄 추가 권고.",
+    "효과크기(d, d_z)의 신뢰구간(부트스트랩 또는 Hedges 근사) 미산출 — 발표 BOX 1의 d_z=3.11 절대값에 단서 필요.",
+    "상관계수 r의 Fisher z 기반 95% CI 미산출 — BOX 2의 'r=0.37~0.47' 단정 톤 완화 권고.",
+    "dom6_종합만족 M1→M3 p=0.0646은 다중비교 보정 시 비유의 → §7.2 '역U' 해석 톤 다운 권고(효과크기 d_z=0.40으로 작은~중간 효과는 유지 가능)."
+  ],
+  "summary": "통계 방법론 8개 항목 중 검정 선택·신뢰도 SD 병기·30대 더미 구현·종단 자기상관 측정은 pass, 효과크기 CI / 다중비교 보정 / 표본 한계 정량성 / 상관 CI 4건은 conditional(보강 권고)이며 blocker는 없음. 종단 paired t-test + Friedman 병행, Levene 후 Student/Welch 자동 선택, Shapiro 위배 시 Mann-Whitney 병행 산출 등 검정 선택 의사결정은 N=24 종단 데이터에 적합하게 설계되었고 33개 신뢰도 셀 모두 SD 동반 보고로 caveat (b) 완수. 다만 다중비교 보정 미적용 및 효과크기·상관계수의 신뢰구간 미산출은 발표 BOX 1·2의 단정 표현(특히 d_z=3.11 '압도적', r=0.37~0.47 '보통 상관')을 약화시킬 단서가 필요하고, JSON caveat #2 문자열의 연령대 N 수치 오타 1건은 즉시 수정 필요. Step 5(시각화) 진입은 가능하나, 다음 사이클에서 d_z bootstrap CI + Fisher z r CI + 다중비교 보정 단서를 보강하면 보고서의 통계적 신뢰성이 한 단계 상승."
+}

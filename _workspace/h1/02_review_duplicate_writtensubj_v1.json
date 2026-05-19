@@ -1,0 +1,121 @@
+{
+  "reviewer": "duplicate-filter",
+  "target": "01_producer_writtensubj_v1.json",
+  "verdict": "pass",
+  "method": "tfidf-cosine (word>=2 + char-bigram + char-trigram, joint IDF over L1v2+L2v2+WSv1)",
+  "threshold": 0.85,
+  "max_similarity": 0.3021,
+  "avg_pairwise_similarity": 0.1484,
+  "pairs_over_threshold": [],
+  "top_5_pairs": [
+    {
+      "a": "WS-MID-007",
+      "b": "WS-MID-008",
+      "similarity": 0.3021
+    },
+    {
+      "a": "WS-MID-008",
+      "b": "WS-MID-009",
+      "similarity": 0.2918
+    },
+    {
+      "a": "WS-MID-006",
+      "b": "WS-MID-007",
+      "similarity": 0.274
+    },
+    {
+      "a": "WS-MID-001",
+      "b": "WS-MID-005",
+      "similarity": 0.2664
+    },
+    {
+      "a": "WS-MID-006",
+      "b": "WS-MID-009",
+      "similarity": 0.2548
+    }
+  ],
+  "learning_unit_distribution": {
+    "학습1": 5,
+    "학습2": 5
+  },
+  "difficulty_distribution": {
+    "하": 2,
+    "중": 5,
+    "상": 3
+  },
+  "language_distribution": {
+    "C": 5,
+    "Java": 5
+  },
+  "total_items": 10,
+  "cross_check": {
+    "L1_v2": {
+      "target_other": "01_producer_checklist_L1_v2.json",
+      "pair_count": 100,
+      "cross_max_similarity": 0.0447,
+      "cross_avg_similarity": 0.0049,
+      "cross_top_5_pairs": [
+        {
+          "a": "CL-L1-008",
+          "b": "WS-MID-004",
+          "similarity": 0.0447
+        },
+        {
+          "a": "CL-L1-003",
+          "b": "WS-MID-002",
+          "similarity": 0.0264
+        },
+        {
+          "a": "CL-L1-004",
+          "b": "WS-MID-001",
+          "similarity": 0.0247
+        },
+        {
+          "a": "CL-L1-008",
+          "b": "WS-MID-008",
+          "similarity": 0.0213
+        },
+        {
+          "a": "CL-L1-008",
+          "b": "WS-MID-007",
+          "similarity": 0.0185
+        }
+      ],
+      "pairs_over_threshold": []
+    },
+    "L2_v2": {
+      "target_other": "01_producer_checklist_L2_v2.json",
+      "pair_count": 100,
+      "cross_max_similarity": 0.1665,
+      "cross_avg_similarity": 0.0205,
+      "cross_top_5_pairs": [
+        {
+          "a": "CL-L2-006",
+          "b": "WS-MID-007",
+          "similarity": 0.1665
+        },
+        {
+          "a": "CL-L2-008",
+          "b": "WS-MID-010",
+          "similarity": 0.1139
+        },
+        {
+          "a": "CL-L2-009",
+          "b": "WS-MID-010",
+          "similarity": 0.111
+        },
+        {
+          "a": "CL-L2-006",
+          "b": "WS-MID-006",
+          "similarity": 0.0845
+        },
+        {
+          "a": "CL-L2-005",
+          "b": "WS-MID-009",
+          "similarity": 0.0718
+        }
+      ],
+      "pairs_over_threshold": []
+    }
+  }
+}

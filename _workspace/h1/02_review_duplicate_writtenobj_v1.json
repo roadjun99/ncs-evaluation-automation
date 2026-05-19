@@ -1,0 +1,210 @@
+{
+  "reviewer": "duplicate-filter",
+  "target": "01_producer_writtenobj_v1.json",
+  "verdict": "pass",
+  "method": "tfidf-cosine (word>=2 + char-bigram + char-trigram, joint IDF over L1v2 + L2v2 + WSv1 + WOv1)",
+  "threshold": 0.85,
+  "conditional_band": [
+    0.5,
+    0.85
+  ],
+  "internal_max_similarity": 0.26,
+  "internal_avg_pairwise_similarity": 0.0773,
+  "internal_pairs_over_threshold": [],
+  "internal_pairs_near_threshold": [],
+  "internal_top_5_pairs": [
+    {
+      "a": "WO-MID-002",
+      "b": "WO-MID-003",
+      "similarity": 0.26
+    },
+    {
+      "a": "WO-MID-006",
+      "b": "WO-MID-010",
+      "similarity": 0.2358
+    },
+    {
+      "a": "WO-MID-003",
+      "b": "WO-MID-006",
+      "similarity": 0.2067
+    },
+    {
+      "a": "WO-MID-001",
+      "b": "WO-MID-002",
+      "similarity": 0.2
+    },
+    {
+      "a": "WO-MID-001",
+      "b": "WO-MID-003",
+      "similarity": 0.1813
+    }
+  ],
+  "cross_check": {
+    "L1_v2": {
+      "target_other": "01_producer_checklist_L1_v2.json",
+      "pair_count": 100,
+      "cross_max_similarity": 0.6688,
+      "cross_avg_similarity": 0.0568,
+      "cross_top_5_pairs": [
+        {
+          "a": "WO-MID-004",
+          "b": "CL-L1-003",
+          "similarity": 0.6688
+        },
+        {
+          "a": "WO-MID-003",
+          "b": "CL-L1-004",
+          "similarity": 0.459
+        },
+        {
+          "a": "WO-MID-005",
+          "b": "CL-L1-005",
+          "similarity": 0.4123
+        },
+        {
+          "a": "WO-MID-002",
+          "b": "CL-L1-002",
+          "similarity": 0.3839
+        },
+        {
+          "a": "WO-MID-001",
+          "b": "CL-L1-001",
+          "similarity": 0.3735
+        }
+      ],
+      "pairs_over_threshold": [],
+      "pairs_near_threshold": [
+        {
+          "a": "WO-MID-004",
+          "b": "CL-L1-003",
+          "similarity": 0.6688
+        }
+      ]
+    },
+    "L2_v2": {
+      "target_other": "01_producer_checklist_L2_v2.json",
+      "pair_count": 100,
+      "cross_max_similarity": 0.5457,
+      "cross_avg_similarity": 0.0678,
+      "cross_top_5_pairs": [
+        {
+          "a": "WO-MID-006",
+          "b": "CL-L2-002",
+          "similarity": 0.5457
+        },
+        {
+          "a": "WO-MID-010",
+          "b": "CL-L2-001",
+          "similarity": 0.4891
+        },
+        {
+          "a": "WO-MID-008",
+          "b": "CL-L2-004",
+          "similarity": 0.3403
+        },
+        {
+          "a": "WO-MID-007",
+          "b": "CL-L2-003",
+          "similarity": 0.3153
+        },
+        {
+          "a": "WO-MID-010",
+          "b": "CL-L2-002",
+          "similarity": 0.2511
+        }
+      ],
+      "pairs_over_threshold": [],
+      "pairs_near_threshold": [
+        {
+          "a": "WO-MID-006",
+          "b": "CL-L2-002",
+          "similarity": 0.5457
+        }
+      ]
+    },
+    "WS_v1": {
+      "target_other": "01_producer_writtensubj_v1.json",
+      "pair_count": 100,
+      "cross_max_similarity": 0.2011,
+      "cross_avg_similarity": 0.0294,
+      "cross_top_5_pairs": [
+        {
+          "a": "WO-MID-007",
+          "b": "WS-MID-009",
+          "similarity": 0.2011
+        },
+        {
+          "a": "WO-MID-010",
+          "b": "WS-MID-009",
+          "similarity": 0.1791
+        },
+        {
+          "a": "WO-MID-009",
+          "b": "WS-MID-008",
+          "similarity": 0.1712
+        },
+        {
+          "a": "WO-MID-006",
+          "b": "WS-MID-009",
+          "similarity": 0.1612
+        },
+        {
+          "a": "WO-MID-008",
+          "b": "WS-MID-009",
+          "similarity": 0.137
+        }
+      ],
+      "pairs_over_threshold": [],
+      "pairs_near_threshold": []
+    }
+  },
+  "spotlight_pairs": [
+    {
+      "focus": "WO-MID-006 (UML 3칸) vs CL-L2-002 (3칸 PlantUML)",
+      "a": "WO-MID-006",
+      "b": "CL-L2-002",
+      "similarity": 0.5457
+    },
+    {
+      "focus": "WO-MID-007 (UML 관계 화살표) vs CL-L2-003 (관계 화살표 표기)",
+      "a": "WO-MID-007",
+      "b": "CL-L2-003",
+      "similarity": 0.3153
+    },
+    {
+      "focus": "WO-MID-008 (SOLID SRP/OCP) vs CL-L2-004 (SRP·OCP 적용)",
+      "a": "WO-MID-008",
+      "b": "CL-L2-004",
+      "similarity": 0.3403
+    },
+    {
+      "focus": "WO-MID-008 (SOLID 정의) vs WS-MID-007 (캡슐화 코드)",
+      "a": "WO-MID-008",
+      "b": "WS-MID-007",
+      "similarity": 0.0637
+    },
+    {
+      "focus": "WO-MID-008 (SOLID 정의) vs WS-MID-008 (상속·오버라이딩 코드)",
+      "a": "WO-MID-008",
+      "b": "WS-MID-008",
+      "similarity": 0.0748
+    },
+    {
+      "focus": "WO-MID-010 (경계·실체·제어) vs CL-L2-001 (명사 분석 3유형 분류)",
+      "a": "WO-MID-010",
+      "b": "CL-L2-001",
+      "similarity": 0.4891
+    }
+  ],
+  "learning_unit_distribution": {
+    "학습1": 5,
+    "학습2": 5
+  },
+  "difficulty_distribution": {
+    "하": 3,
+    "중": 5,
+    "상": 2
+  },
+  "total_items": 10,
+  "summary_reason": "내부 10문항 45 pair 최대 유사도 0.2600, 평균 0.0773 — 임계 0.85 미달. L1 체크리스트 cross-check 100 pair 최대 0.6688, 평균 0.0568 — 임계 미달. L2 체크리스트 cross-check 100 pair 최대 0.5457, 평균 0.0678 — 임계 미달. 지필주관 WS cross-check 100 pair 최대 0.2011, 평균 0.0294 — 임계 미달. [Spotlight] WO-MID-006 (UML 3칸) vs CL-L2-002 (3칸 PlantUML) = 0.5457 (근접대(0.50~0.85)). [Spotlight] WO-MID-007 (UML 관계 화살표) vs CL-L2-003 (관계 화살표 표기) = 0.3153 (낮음). [Spotlight] WO-MID-008 (SOLID SRP/OCP) vs CL-L2-004 (SRP·OCP 적용) = 0.3403 (낮음). [Spotlight] WO-MID-008 (SOLID 정의) vs WS-MID-007 (캡슐화 코드) = 0.0637 (낮음). [Spotlight] WO-MID-008 (SOLID 정의) vs WS-MID-008 (상속·오버라이딩 코드) = 0.0748 (낮음). [Spotlight] WO-MID-010 (경계·실체·제어) vs CL-L2-001 (명사 분석 3유형 분류) = 0.4891 (낮음). WO는 개념·정의 선택형, WS/CL은 코드 빈칸/행동지표 — 평가 차원이 달라 표면 텍스트 유사도가 낮게 측정됨(설계 의도와 일치). 종합: 모든 페어가 임계 0.85 미만 — 중복 없음(pass)."
+}

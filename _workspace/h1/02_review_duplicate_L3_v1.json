@@ -1,0 +1,12 @@
+{
+  "reviewer": "duplicate-filter",
+  "target": "01_producer_checklist_L3_v1.json",
+  "verdict": "pass",
+  "method": "char-bigram cosine fallback",
+  "threshold": 0.85,
+  "internal_max_sim": 0.2552,
+  "internal_max_pair": ["CL-L3-007","CL-L3-010"],
+  "internal_pairs_over_threshold": [],
+  "summary": "내부 45쌍 중 0.85 이상 중복 없음. 최고 유사쌍은 CL-L3-007(변수·함수·return)과 CL-L3-010(외부 .js 연결)으로 일부 '스크립트/확인/수정' 공통어만 공유하며 평가 행동은 변수 범위 오류와 파일 연결 오류로 분리된다.",
+  "cross_check_note": "L1/L2 체크리스트와의 의미 중복은 없음. L3는 기능·화면·인터페이스 설계서와 스크립트 디버깅 중심이며, L1 구조적 설계·L2 객체지향 설계와 평가 차원이 다르다."
+}

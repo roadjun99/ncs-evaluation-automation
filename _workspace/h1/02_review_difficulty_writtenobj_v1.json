@@ -1,0 +1,200 @@
+{
+  "reviewer": "difficulty-validator",
+  "target": "01_producer_writtenobj_v1.json",
+  "batch_id": "written_objective_mid",
+  "sample_size": 10,
+  "verdict": "conditional",
+  "verdict_summary": "난이도 분포는 ±10%p 허용 한도 내 통과(보더라인). 그러나 정답 분포에서 ④번 정답 0개·③번 정답 5개의 심각한 편향이 발견되어 v2 재배치 필수. 또한 WO-MID-009(OOP 4대 특성)는 단순 정의 매칭 수준으로 '상' 라벨이 과대 — '중' 격하 권고.",
+  "distribution_check": {
+    "labeled_count": {"상": 2, "중": 5, "하": 3},
+    "estimated_count": {"상": 1, "중": 6, "하": 3},
+    "ratio_actual_labeled": {"상": 0.20, "중": 0.50, "하": 0.30},
+    "ratio_actual_estimated": {"상": 0.10, "중": 0.60, "하": 0.30},
+    "ratio_target": {"상": 0.20, "중": 0.50, "하": 0.30},
+    "deviation_pp_labeled": {"상": "0pp", "중": "0pp", "하": "0pp"},
+    "deviation_pp_estimated": {"상": "-10pp", "중": "+10pp", "하": "0pp"},
+    "ratio_check": "Producer 라벨 기준으로는 목표 분포에 완벽히 일치. 그러나 reviewer 추정 기준으로는 WO-MID-009를 '중'으로 재라벨링 시 상 비율 -10pp 경계 진입. 허용 한도 경계선이지만 통과 가능.",
+    "verdict": "pass(borderline)"
+  },
+  "answer_distribution_check": {
+    "raw_count": {"①": 2, "②": 3, "③": 5, "④": 0},
+    "items_per_choice": {
+      "①": ["WO-MID-001", "WO-MID-007"],
+      "②": ["WO-MID-002", "WO-MID-006", "WO-MID-010"],
+      "③": ["WO-MID-003", "WO-MID-004", "WO-MID-005", "WO-MID-008", "WO-MID-009"],
+      "④": []
+    },
+    "expected_uniform": 2.5,
+    "deviation_from_uniform": {
+      "①": "-0.5",
+      "②": "+0.5",
+      "③": "+2.5",
+      "④": "-2.5"
+    },
+    "chi_square_proxy": "Σ(O-E)²/E = (0.25+0.25+6.25+6.25)/2.5 = 5.20 — 4지선다 균등 가정 하에서 자유도 3 임계치(p=0.05) 7.815 이내이나 실용적 편향은 명백",
+    "verdict": "fail",
+    "severity": "high",
+    "issue": "④번 정답 0개로 응시자가 ④를 '정답 후보 0순위'로 학습할 우려. 동시에 ③번 정답 5개(50%)로 추측 시 ③ 선택만으로 50% 정답률 — 변별력 훼손.",
+    "recommendation": {
+      "minimum_required": "v2에서 최소 2개 문항의 정답을 ④로 재배치(③→④ 교체 권장)",
+      "preferred_target": "①:②:③:④ = 2:3:3:2 또는 3:2:3:2 수준의 균등화",
+      "swap_candidates": [
+        {
+          "item_id": "WO-MID-005",
+          "current_answer": "③",
+          "suggested_action": "정답(③ 의사코드 컴파일 실행 가능) 텍스트를 ④로 swap. 부정형 발문이라 ④로 옮겨도 문제 자연스러움.",
+          "swap_with": "④ '동일 알고리즘을 의사 코드와 순서도 두 형태로 함께 표현하면 가독성과 검토 효율이 향상된다'를 ③ 위치로 이동"
+        },
+        {
+          "item_id": "WO-MID-008",
+          "current_answer": "③",
+          "suggested_action": "정답(③ SRP 표준 정의) 텍스트를 ④로 swap. ③↔④ 두 distractor의 OCP/SRP 의미가 독립적이라 swap 가능.",
+          "swap_with": "④ 'OCP는 하위 클래스가 상위 클래스의 메서드를 모두 오버라이딩해야 한다는 원칙' 와 위치 교체"
+        },
+        {
+          "item_id": "WO-MID-009",
+          "current_answer": "③",
+          "suggested_action": "정답(③ 다형성 정의) 텍스트를 ④ 위치로 이동하고, ④의 '추상화 final' distractor를 ③ 위치로 이동",
+          "swap_with": "④ ↔ ③ 위치 교체"
+        }
+      ],
+      "minimum_swap_set": "WO-MID-005와 WO-MID-009 두 건만 ③↔④ swap해도 분포는 ①=2 / ②=3 / ③=3 / ④=2 가 되어 균등성 충족 (편차 ±0.5 이내)"
+    }
+  },
+  "per_item": [
+    {
+      "item_id": "WO-MID-001",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "answer": "①",
+      "notes": "요구사항 명세서 5대 항목 단순 회상. NCS 본문(p.20, 24) 직접 인용. distractor가 인접 산출물(상세설계·테스트·PM) 항목으로 명확히 구분 — '하' 적정."
+    },
+    {
+      "item_id": "WO-MID-002",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "answer": "②",
+      "notes": "입력 명세 핵심 3요소(타입·범위·단위) 회상. distractor가 UI·DB·운영 메타데이터로 명백히 다른 범주 — '하' 적정."
+    },
+    {
+      "item_id": "WO-MID-003",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "③",
+      "notes": "모듈 명세 3요소(입력파라미터·반환값·처리논리). distractor에 형식 명세(Hoare 논리) 같은 인접 개념이 끼어 변별 — '중' 적정."
+    },
+    {
+      "item_id": "WO-MID-004",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "③",
+      "notes": "기능 분해도 정의 + Level 방향 + 인접 다이어그램(DFD, 순서도) 변별. distractor가 정교(Level 역전·DFD 혼입) — '중' 적정."
+    },
+    {
+      "item_id": "WO-MID-005",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "③",
+      "notes": "부정형 발문('옳지 않은') + 의사코드 비실행 특성. 부정형이 인지부담을 가산하나 4지 중 명백한 오류진술(③ 컴파일러 실행) 식별 자체는 어렵지 않음. 부정형 +0.5등급, 비실행 특성 회상 -0.5등급으로 상쇄 → '중' 적정. 단, ④ 정답 부재 해소를 위해 ③↔④ swap 강력 권고."
+    },
+    {
+      "item_id": "WO-MID-006",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "answer": "②",
+      "notes": "UML 클래스 3칸(클래스명·속성·메서드) 순서 회상. NCS 본문(p.53, 54) 직접 인용. distractor가 순서 역전·패키지 혼입 등 단순 변형 — '하' 적정."
+    },
+    {
+      "item_id": "WO-MID-007",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "①",
+      "notes": "UML 상속/구현 화살표 기호 변별. 점선/실선·삼각형/마름모 등 시각 기호 4종 구분 요구. distractor 정교성 높음(②는 의미 역전, ③·④는 연관/방향 혼입) — '중' 적정."
+    },
+    {
+      "item_id": "WO-MID-008",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "answer": "③",
+      "notes": "SRP 표준 정의 + OCP·LSP·ISP 교차 함정. 5원칙 중 2개(SRP, OCP) 정의를 정확히 구분해야 풀이 가능. distractor가 ISP·캡슐화·LSP로 잘 분산 — '중' 적정."
+    },
+    {
+      "item_id": "WO-MID-009",
+      "labeled": "상",
+      "estimated": "중",
+      "label_match": false,
+      "answer": "③",
+      "notes": "★ 라벨 격하 권고 ★ 다형성의 표준 정의(동일 메시지·타입별 다른 동작)는 NCS 본문에 직접 명시된 문장 회상에 가까움. distractor도 캡슐화↔상속 단순 정의 교차로 인지부담 낮음. 4대 특성 정의 매칭은 일반적으로 '중' 수준. '상' 라벨은 과대 — '중'으로 재조정 권고. (예외적으로 '상'을 유지하려면 다형성을 코드 예시로 적용하는 문항 형태로 변형 필요)"
+    },
+    {
+      "item_id": "WO-MID-010",
+      "labeled": "상",
+      "estimated": "상",
+      "label_match": true,
+      "answer": "②",
+      "notes": "명사 분석 3유형(경계·실체·제어) 3대3 매핑. 단순 정의 회상이 아니라 세 역할을 동시에 짝짓는 복합 매칭이라 인지부담 큼. distractor가 세 역할 순환 교차로 정교 — '상' 적정."
+    }
+  ],
+  "label_mismatches": [
+    {
+      "item_id": "WO-MID-009",
+      "claimed": "상",
+      "actual_estimate": "중",
+      "reason": "OOP 4대 특성 중 다형성의 표준 정의 매칭은 NCS 본문 직접 인용 수준의 회상. distractor도 캡슐화·상속·추상화 정의 단순 교차로 인지부담이 '중' 범위. '상' 기준(복합 개념 결합·학습 미직접 응용)에 미달.",
+      "options_to_resolve": [
+        "옵션 A(권장): 라벨을 '중'으로 격하 → 분포는 상1/중6/하3 (상 -10pp, 중 +10pp 경계선)",
+        "옵션 B: 문항을 코드 예시 적용형으로 변형(예: Animal a = new Dog(); a.sound() 결과 추론)하여 '상' 유지",
+        "옵션 C: 4대 특성 모두 정의 매칭형(2×2 또는 4×4 매트릭스)으로 복합화하여 '상' 유지"
+      ]
+    }
+  ],
+  "violations": [
+    {
+      "issue_id": "ANS-DIST-001",
+      "category": "answer_distribution",
+      "severity": "high",
+      "issue": "정답 분포 ①2/②3/③5/④0 — ④번 정답 0개로 응시자 학습 편향 유발 + ③번 정답 50%로 추측 변별력 훼손",
+      "suggestion": "WO-MID-005, WO-MID-009 두 문항의 ③↔④ 옵션 swap으로 ①2/②3/③3/④2 달성. 정답 해설은 텍스트 그대로 옮기고 id만 ④로 변경하면 됨."
+    },
+    {
+      "issue_id": "LBL-001",
+      "category": "label_mismatch",
+      "severity": "medium",
+      "issue": "WO-MID-009 OOP 4대 특성 문항 '상' 라벨 과대",
+      "suggestion": "라벨을 '중'으로 격하하거나(권장), 코드 적용형으로 문항 보강. 격하 시 WO-MID-010만 '상' 단독이 되어 분포 보강을 위해 1문항 추가 '상' 생성 또는 WO-MID-007/008 중 1건 '상' 승격 검토."
+    }
+  ],
+  "stats": {
+    "language_split": "N/A (객관식 — 코드 출제 없음)",
+    "learning_unit_split": {"학습1": 5, "학습2": 5},
+    "ncs_code_split": {"2001020231_23v5.1": 5, "2001020231_23v5.2": 5},
+    "negative_stem_count": 1,
+    "negative_stem_items": ["WO-MID-005"],
+    "source_page_coverage": "p.20~30(학습1) 5문항, p.51~73(학습2) 5문항 — NCS 본문 분산 양호"
+  },
+  "distribution_hierarchy_summary": {
+    "difficulty_within_tolerance": true,
+    "answer_distribution_within_tolerance": false,
+    "borderline_items": 1,
+    "comment": "난이도 분포는 Producer 라벨 기준 목표 일치, reviewer 추정 기준 경계선. 그러나 정답 분포의 ④번 부재가 운영상 치명적이므로 종합 verdict는 conditional. v2에서 (1) ③↔④ swap 2건, (2) WO-MID-009 라벨 격하 또는 보강 두 항목 반영 필수."
+  },
+  "rework_directive": {
+    "version_target": "v2",
+    "must_fix": [
+      "정답 분포 균등화 — 최소 2건 ③→④ swap (WO-MID-005, WO-MID-009 권장)",
+      "WO-MID-009 라벨 격하 '상'→'중' 또는 문항을 코드 적용형으로 보강"
+    ],
+    "should_fix": [
+      "라벨 격하로 '상' 1건만 남는 경우 학습2 범위에서 '상' 1건 추가(예: SOLID 원칙 위반 코드 식별, 다형성 출력 추론)"
+    ],
+    "estimated_rework_scope": "small — 옵션 텍스트 swap 2건 + 라벨/문항 1건 조정. 신규 생성은 보강 시에만 1건."
+  }
+}

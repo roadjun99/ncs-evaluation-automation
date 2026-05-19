@@ -1,0 +1,107 @@
+{
+  "reviewer": "difficulty-validator",
+  "target": "01_producer_checklist_L2_v1.json",
+  "verdict": "pass",
+  "distribution": {
+    "상": 2,
+    "중": 5,
+    "하": 3,
+    "ratio_actual": {"상": 0.20, "중": 0.50, "하": 0.30},
+    "ratio_target": {"상": 0.20, "중": 0.50, "하": 0.30},
+    "ratio_check": "2:5:3 ±10%p OK (편차 0%p)"
+  },
+  "per_item": [
+    {
+      "item_id": "CL-L2-001",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "criteria_hierarchy_ok": true,
+      "notes": "명사 분석 후 경계·실체·제어 3유형 분류는 학습한 절차 직접 적용 + 1차 변형(제거 사유). 상(전부 분류+제거 사유) → 중(일부 누락) → 하(분류 미수행) 위계 명확"
+    },
+    {
+      "item_id": "CL-L2-002",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "criteria_hierarchy_ok": true,
+      "notes": "3칸 구조 클래스 다이어그램 표기는 기초 도식화. 위계는 '3개+접근제어자/3칸만/1개·이름만'으로 점진적이며 5초 판정 가능"
+    },
+    {
+      "item_id": "CL-L2-003",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "criteria_hierarchy_ok": true,
+      "notes": "상속·연관·구현 3관계 화살표 구분은 학습 직접 적용 + 다중성·역할 명 추가 변형. 상(3관계+다중성) → 중(2관계, 다중성 누락) → 하(미구분)로 위계 명확"
+    },
+    {
+      "item_id": "CL-L2-004",
+      "labeled": "상",
+      "estimated": "상",
+      "label_match": true,
+      "criteria_hierarchy_ok": true,
+      "notes": "SOLID 2원칙(SRP+OCP) 통합 적용은 식별+책임 분리+확장 지점 설계의 다중 요소 결합. 종합 설계 능력 요구로 상 적정"
+    },
+    {
+      "item_id": "CL-L2-005",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "criteria_hierarchy_ok": true,
+      "notes": "추상 클래스/인터페이스 정의 + 하위 클래스 오버라이딩 골격은 학습 절차 직접 적용. 상(2개 하위+abstract 오버라이딩) → 중(1개 골격) → 하(추상 키워드 미사용)로 위계 명확"
+    },
+    {
+      "item_id": "CL-L2-006",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "criteria_hierarchy_ok": true,
+      "notes": "캡슐화 위반 식별 + private 변환 + getter/setter 추가 + 외부 호출 수정의 다단계 절차이나 표준 변환 기법. 상(전체)/중(일부 누락)/하(미식별 또는 접근제어만) 위계 명확"
+    },
+    {
+      "item_id": "CL-L2-007",
+      "labeled": "중",
+      "estimated": "중",
+      "label_match": true,
+      "criteria_hierarchy_ok": true,
+      "notes": "오버라이딩 시그니처 4항목 대조는 정형 점검 기법. 식별+수정 결합이나 절차 명확. 위계는 '4항목 대조표 전체/1~2개만/이름만 변경'으로 5초 판정 가능"
+    },
+    {
+      "item_id": "CL-L2-008",
+      "labeled": "상",
+      "estimated": "상",
+      "label_match": true,
+      "criteria_hierarchy_ok": true,
+      "notes": "3종 예외 지점 식별 + Checked/Unchecked 구분 + try-catch-finally + 로그까지 다중 요소 통합. 예외 유형 분류는 학습 시점 직접 다루지 않은 응용 수준으로 상 적정"
+    },
+    {
+      "item_id": "CL-L2-009",
+      "labeled": "하",
+      "estimated": "하",
+      "label_match": true,
+      "criteria_hierarchy_ok": true,
+      "notes": "@Test 어노테이션 + assert문 작성은 기초 도구 사용. 위계는 '정상·경계·예외 3시나리오+실패표/1~2개+표 누락/println만'으로 점진적이며 하 적정"
+    },
+    {
+      "item_id": "CL-L2-010",
+      "labeled": "하",
+      "estimated": "중",
+      "label_match": false,
+      "criteria_hierarchy_ok": true,
+      "notes": "Extract Method + Extract Superclass 2기법 적용 + 변경 전·후 비교는 다중 절차 결합. 라벨은 '하'이나 행동 지표 부담은 '중'에 더 가까움. 위계는 명확하고 분포 균형상 수용 가능 — 경계선 케이스"
+    }
+  ],
+  "violations": [
+    {
+      "item_id": "CL-L2-010",
+      "issue": "라벨은 '하'이나 행동 지표(2개 리팩토링 기법 + 변경 전·후 비교표 + 분리 근거)는 다중 요소 결합으로 '중' 수준에 가까움. 리팩토링은 학습2 후반부 응용 주제로 단순 회상 수준 아님",
+      "suggestion": "라벨 유지 시 '하' 기준을 'Extract Method 1회 적용하고 변경 후 코드만 제출'로 단순화하거나, 라벨을 '중'으로 재조정. 분포 균형(2:5:3)이 깨지므로 기준 단순화 권장 — 조건부 통과"
+    }
+  ],
+  "criteria_hierarchy_summary": {
+    "all_items_no_inversion": true,
+    "all_items_5sec_judgable": true,
+    "comment": "10문항 전체에서 상/중/하 기준이 정량 기준(개수·항목 수·줄 수) 또는 누락 요소로 명시되어 강사 판정이 신속·일관됨. 객체지향 도메인 특성상 SOLID·예외 유형·시그니처 등 추상 개념을 정량 산출물(다이어그램·코드·표)로 환원한 점이 강점"
+  }
+}

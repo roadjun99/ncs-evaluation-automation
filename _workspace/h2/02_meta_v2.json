@@ -1,0 +1,115 @@
+{
+  "seed": 2026,
+  "version": "v2",
+  "n_respondents": 24,
+  "missing_rate_target": 0.05,
+  "policy": {
+    "latent_correlation": 0.55,
+    "respondent_latent_sd": 1.0,
+    "category_latent_sd": 0.4,
+    "item_noise_sd": 0.6
+  },
+  "produced_by": "data-simulator (v2 재호출)",
+  "satisfaction": {
+    "csv": "02_dummy_satisfaction_v2.csv",
+    "likert_items": [
+      "SAT-1.1",
+      "SAT-1.2",
+      "SAT-1.3",
+      "SAT-2.1",
+      "SAT-2.2",
+      "SAT-2.3",
+      "SAT-3.1",
+      "SAT-3.2",
+      "SAT-3.3",
+      "SAT-4.1",
+      "SAT-4.2",
+      "SAT-4.3",
+      "SAT-5.1",
+      "SAT-5.2",
+      "SAT-5.3",
+      "SAT-6.1",
+      "SAT-6.2",
+      "SAT-6.3"
+    ],
+    "categories": {
+      "1": [
+        "SAT-1.1",
+        "SAT-1.2",
+        "SAT-1.3"
+      ],
+      "2": [
+        "SAT-2.1",
+        "SAT-2.2",
+        "SAT-2.3"
+      ],
+      "3": [
+        "SAT-3.1",
+        "SAT-3.2",
+        "SAT-3.3"
+      ],
+      "4": [
+        "SAT-4.1",
+        "SAT-4.2",
+        "SAT-4.3"
+      ],
+      "5": [
+        "SAT-5.1",
+        "SAT-5.2",
+        "SAT-5.3"
+      ],
+      "6": [
+        "SAT-6.1",
+        "SAT-6.2",
+        "SAT-6.3"
+      ]
+    },
+    "n_missing_injected": 22
+  },
+  "achievement": {
+    "csv": "02_dummy_achievement_v2.csv",
+    "likert_items": [
+      "ACH-L1.1",
+      "ACH-L1.2",
+      "ACH-L1.3",
+      "ACH-L2.1",
+      "ACH-L2.2",
+      "ACH-L2.3",
+      "ACH-L3.1",
+      "ACH-L3.2",
+      "ACH-L3.3",
+      "ACH-INT.1",
+      "ACH-INT.2",
+      "ACH-EV.1",
+      "ACH-EV.2",
+      "ACH-EV.3"
+    ],
+    "categories": {
+      "L1": [
+        "ACH-L1.1",
+        "ACH-L1.2",
+        "ACH-L1.3"
+      ],
+      "L2": [
+        "ACH-L2.1",
+        "ACH-L2.2",
+        "ACH-L2.3"
+      ],
+      "L3": [
+        "ACH-L3.1",
+        "ACH-L3.2",
+        "ACH-L3.3"
+      ],
+      "INT": [
+        "ACH-INT.1",
+        "ACH-INT.2"
+      ],
+      "EV": [
+        "ACH-EV.1",
+        "ACH-EV.2",
+        "ACH-EV.3"
+      ]
+    },
+    "n_missing_injected": 17
+  }
+}
